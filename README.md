@@ -67,7 +67,7 @@ tabs:
   - sh
   - name: outs
     run: intent expl outs
-roots: [~/Devel/prj, ~/Devel/client/zeop, ~/Devel/client/zeop/initiatives]
+roots: [~/Devel/prj, ~/Devel/client/acme, ~/Devel/client/acme/initiatives]
 ```
 
 `~/Devel/prj/Molt/.hrdrcfg/dft.hrdrcfg`:
