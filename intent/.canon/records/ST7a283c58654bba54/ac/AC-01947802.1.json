@@ -3,7 +3,7 @@
   "text": "Before the release, every ctl recipe passes a live run on scratch Claudes, on the code that ships.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied",
-    "note": "Failed on 2026-12-04, and the cause is found (design.md, The cause): stage types before the shell reads input after exit, and --when idle waits the full limit on a Claude that is already ready. vc fixes both on branch ctl, with tests, and runs the live run again."
+    "is": "satisfied",
+    "evidence": "ctl 3a1e4ba: all 14 live calls ok on scratch Claudes, 19:51Z to 19:53Z, after all 38 ok on cd36e00, 19:39Z to 19:44Z (design.md, The second live run)"
   }
 }

@@ -170,10 +170,18 @@
       "node": "vc",
       "kind": "doing",
       "seq": 5,
-      "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 passed. AC .1 failed, and on hv's decision 15 vc found the cause: stage types before the shell reads input after exit, and --when idle waits the full limit on a ready Claude. Next: fix both on branch ctl with tests, run the live run again, then ask hv before the cut.",
+      "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. ctl's two faults are fixed on branch ctl (cd36e00, 3a1e4ba; not pushed), and the live run passed on 3a1e4ba. Hold 8 holds the cut for hv's word. Then: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3).",
       "state": "live",
       "recorded_at": "2026-12-04T18:29:56.585Z",
-      "edited_at": "2026-12-04T18:54:49.352Z"
+      "edited_at": "2026-12-04T19:54:15.484Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 8,
+      "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv rules on the cut, and on two cfg faults that 0.4.0 has too: cfg up sorts every open space, and cfg down reads Herdr's stale app field. Released by an hv decision after decision 15 that names the cut.",
+      "state": "live",
+      "recorded_at": "2026-12-04T19:54:15.534Z"
     }
   ],
   "sent": [],

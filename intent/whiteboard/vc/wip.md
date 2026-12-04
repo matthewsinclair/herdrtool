@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 passed. AC .1 failed, and on hv's decision 15 vc found the cause: stage types before the shell reads input after exit, and --when idle waits the full limit on a ready Claude. Next: fix both on branch ctl with tests, run the live run again, then ask hv before the cut. (edited)
+- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. ctl's two faults are fixed on branch ctl (cd36e00, 3a1e4ba; not pushed), and the live run passed on 3a1e4ba. Hold 8 holds the cut for hv's word. Then: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3). (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv rules on the cut, and on two cfg faults that 0.4.0 has too: cfg up sorts every open space, and cfg down reads Herdr's stale app field. Released by an hv decision after decision 15 that names the cut.
 
 ## Watch-outs
 

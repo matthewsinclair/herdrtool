@@ -1,0 +1,14 @@
+{
+  "id": "01M919Y3MQJB5HBRZREJKHTCJC",
+  "ts": "2026-12-04T19:54:09.943Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-01947802.1"
+  },
+  "payload": {
+    "evidence": "ctl 3a1e4ba: all 14 live calls ok on scratch Claudes, 19:51Z to 19:53Z, after all 38 ok on cd36e00, 19:39Z to 19:44Z (design.md, The second live run)"
+  }
+}

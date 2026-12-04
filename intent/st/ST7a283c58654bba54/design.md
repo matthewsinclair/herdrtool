@@ -132,3 +132,32 @@ The fix, on branch ctl, with tests in test/ctl.zsh against the stand-in for `hc`
 - `wait_idle` reads the status first, and goes on at once when it is idle or done. It waits for `hc` in short steps, and reads the status again after each step, so that it does not miss a stop that comes before `hc wait` starts.
 - `stage` types nothing until the shell reads input. hc gives no direct sign of this, so `stage` presses a key that the shell's line editor and the terminal's cooked mode show in different ways, eg Ctrl+L, and types the line only after the line editor has answered it.
 - Then vc runs the whole live run again, with `exit then stage` many times, and asks hv again before the cut.
+
+### The fix, 2026-12-04
+
+The fix is two commits on branch ctl, cd36e00 and 3a1e4ba. They are not pushed.
+
+- `stage` presses Ctrl+L, and waits until the screen is still. When that screen shows no `^L`, the shell reads keys: the terminal echoes `^L`, and a line editor clears the screen and draws its prompt again. Otherwise `stage` presses Ctrl+L again, while `hc` still names a shell. Then it presses Ctrl+E and Ctrl+U, and types the line.
+- `stage` takes only zsh, bash, fish, tcsh and nu, the shells whose Ctrl+L clears the screen. It refuses another shell before any key.
+- `wait_idle` reads the status first. It goes on when Claude is idle or done, or when the terminal runs another program. Otherwise it waits with `hc wait` in steps of at most 10 s, and reads the status again after each step. A dialog holds Claude until the limit, as before. `hc wait` 0.1.23 exits 0 at the end of a step, with the reason timeout.
+- The stand-in for `hc` acts out a shell that reads keys some seconds after `/exit`, and a program that starts there first. Its plain wait takes its full timeout when no stop comes, as `hc`'s does.
+
+The suite gives 143 passed and 0 failed. On 8b04a9f, 9 of the new and changed checks fail. On cd36e00, the 3 checks that 3a1e4ba adds fail. The shell critic reviewed cd36e00, and then the change after it. vc acted on each finding.
+
+### The second live run, 2026-12-04
+
+AC-01947802.1 passes. vc opened scratch/herdrtool-live again, and named only its two shells in each ctl call. The run was the first run's recipe sequence: `stage claude`, `start`, `message` with `--jobs 1`, `compact then slash clear` with `--when idle`, `exit`, `stage claude then start`, and `exit then stage claude then start then exit` with `--when idle`. Then it ran rounds of `stage claude then start` and `exit then stage claude` with `--when idle`.
+
+- On cd36e00, from 19:39:29Z to 19:44:11Z on t10h and t10j, 15 rounds: all 38 ctl calls exited 0, with each terminal ok. That is 32 stages right after `/exit` with no fault.
+- On 3a1e4ba, from 19:51:29Z to 19:53:04Z on t10k and t10m, 3 rounds: all 14 calls exited 0, with each terminal ok.
+- Each call with `--when idle` took 7 to 16 s. The times come in steps of about 2 s, one for each wait for a still screen.
+- Each scratch Claude ended with `/exit` by keys, and `cfg down` closed the space, at 19:47Z and 19:53Z.
+
+### Two cfg faults, 2026-12-04
+
+The live runs showed two faults in `cfg`. Both are in 0.4.0, which runs now, so 0.5.0 does not make them worse.
+
+- `cfg up` moves every open space to its configured place. The README, and hrdrcfg 0.3.0's commit da9c289, say that `up` puts only the new space in its place, and that `sort` moves every open space. `cmd_up` calls `sort_spaces`. So each `cfg up` can change hv's Herdr layout. At 18:33Z it moved matts@rhadamanth to place 1.
+- `cfg down` asks for `--yes` when only shells run. It reads the `app` field of `herdr-app ls`, and Herdr keeps `claude-code` there after Claude ends. `hc ls` names the shell.
+
+hv decides whether vc fixes them before the cut or after it.

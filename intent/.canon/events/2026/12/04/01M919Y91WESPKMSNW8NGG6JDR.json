@@ -1,0 +1,16 @@
+{
+  "id": "01M919Y91WESPKMSNW8NGG6JDR",
+  "ts": "2026-12-04T19:54:15.484Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. ctl's two faults are fixed on branch ctl (cd36e00, 3a1e4ba; not pushed), and the live run passed on 3a1e4ba. Hold 8 holds the cut for hv's word. Then: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3)."
+  }
+}
