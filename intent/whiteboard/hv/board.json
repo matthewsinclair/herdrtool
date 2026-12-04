@@ -139,6 +139,15 @@
       "text": "hv, in vc's window just before 18:29Z on 2026-12-04, to vc directly, as a choice among vc's options; hv's choice: \"Push with that file (Recommended)\". The question, in vc's words, said that after hold 6's edits one file in the tree still names the client release: the whiteboard event that added hold 6 at 14:49Z (intent/.canon/events/2026/12/04/01M90RH2FMVHN9VEEBHFF1XPTZ.json), as Intent's event log only grows and no Intent verb removes text from an event. The other option was to keep main local until Intent has such a verb. For Herdrtool: vc pushes main to both remotes with that file, and then starts the 0.5.0 release.",
       "state": "live",
       "recorded_at": "2026-12-04T18:29:56.474Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 15,
+      "text": "hv, in vc's window just before 18:40Z on 2026-12-04, to vc directly, as a choice among vc's options; hv's choice: \"Find the cause first (Recommended)\". The question, in vc's words, said that herdrtool 0.5.0 is stopped by decision 13, because the live ctl run failed once: on one scratch terminal, exit passed, and stage then typed its line into a new Claude that had started there. The other options were to re-run once and cut if clean, and to stop 0.5.0 for today. The option, in vc's words: \"vc runs `exit then stage` again and again on new scratch terminals, and reads hc's events, until the cause is found. If it is ctl's fault, vc fixes stage with a test, eg stage waits until hc shows a shell and checks the prompt before it types, and runs the whole live run again. Then vc asks you again before the cut.\" For Herdrtool: the 0.5.0 cut waits for vc's finding and hv's next word.",
+      "state": "live",
+      "recorded_at": "2026-12-04T18:40:52.872Z",
+      "edited_at": "2026-12-04T18:41:01.784Z"
     }
   ],
   "sent": [],

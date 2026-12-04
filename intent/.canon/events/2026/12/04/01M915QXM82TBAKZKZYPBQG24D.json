@@ -1,0 +1,15 @@
+{
+  "id": "01M915QXM82TBAKZKZYPBQG24D",
+  "ts": "2026-12-04T18:40:52.872Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window just before 18:40Z on 2026-12-04, to vc directly, as a choice among vc's options; hv's choice: \"Find the cause first (Recommended)\". The question, in vc's words, said that herdrtool 0.5.0 is stopped by decision 13, because the live ctl run failed once: on one scratch terminal, exit passed, and stage then typed its line into a new Claude that had started there. The other options were to re-run once and cut if clean, and to stop 0.5.0 for today. The option, in vc's words: \"vc runs `exit then stage` again and again on new scratch terminals, and reads hc's events, until the cause is found. If it is ctl's fault, vc fixes stage with a test, eg stage waits until hc shows a shell and checks the prompt before it types, and runs the whole live run again. Then vc asks you again before the cut.\" For Herdrtool: the 0.5.0 cut waits for vc's finding and hv's next word."
+  }
+}

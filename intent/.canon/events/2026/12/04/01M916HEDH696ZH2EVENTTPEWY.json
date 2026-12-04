@@ -1,0 +1,14 @@
+{
+  "id": "01M916HEDH696ZH2EVENTTPEWY",
+  "ts": "2026-12-04T18:54:49.265Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-01947802.1"
+  },
+  "payload": {
+    "note": "Failed on 2026-12-04, and the cause is found (design.md, The cause): stage types before the shell reads input after exit, and --when idle waits the full limit on a Claude that is already ready. vc fixes both on branch ctl, with tests, and runs the live run again."
+  }
+}

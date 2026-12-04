@@ -117,3 +117,18 @@ AC-01947802.1 fails. vc made `~/Devel/scratch/herdrtool-live`, with a config for
 - At 18:37:44Z and 18:37:47Z the two shells exited with code 0, and the space was gone from Herdr. vc sent nothing to them after 18:35Z, so someone else closed them.
 
 The cut stops here, by decision 13.
+
+### The cause, 2026-12-04
+
+hv's decision 15 has vc find the cause before the cut. vc opened scratch/herdrtool-live again at 18:41Z, with the shells t10f and t10g. No other person or seat touched them. vc followed each one with `hc events`, and found two faults in ctl.
+
+- `stage` types before the shell reads input. The fault came again in the first round, on t10g. `exit` passed, and `stage` failed after 30 s. The screen showed `^Cclear`, then `claud%`, then the shell's prompt with `de`. hc names the shell as the foreground program as soon as Claude's process ends. hc gives no sign of when the shell starts to read input. In three runs, the empty prompt came 2.3 s, 1.0 s and 1.9 s after `exit` passed. `stage` waits only until the screen is still for 2 s, and the screen is still in that gap. So the keys can come while the terminal is in its cooked mode. The terminal then echoes them, and the interrupt of Ctrl+C drops some of them. The new Claude in t10b is another result of the same race, but vc has not repeated its exact course.
+- `--when idle` waits the full limit on a Claude that is already ready. `hc wait` waits for the next time that a Claude stops working. On an idle Claude, `hc wait --timeout 5` came back after 5.01 s, with the reason timeout and the status idle. `wait_idle` calls `hc wait` without a check of the status first. So on a ready Claude it waits 900 s, and then it refuses with "Claude still works". At 18:45Z a `ctl exit --when idle` waited for more than 5 minutes. Each earlier pass with `--when idle` came while Claude still worked.
+
+The first space's two shells ended at 18:37:44Z and 18:37:47Z with the reason "exited" and the code 0. `cfg down` ends a terminal with the reason "killed" and the code 1, as at 18:54Z. So a person or a program closed those two shells by hand. The Desk says that it did not.
+
+The fix, on branch ctl, with tests in test/ctl.zsh against the stand-in for `hc`:
+
+- `wait_idle` reads the status first, and goes on at once when it is idle or done. It waits for `hc` in short steps, and reads the status again after each step, so that it does not miss a stop that comes before `hc wait` starts.
+- `stage` types nothing until the shell reads input. hc gives no direct sign of this, so `stage` presses a key that the shell's line editor and the terminal's cooked mode show in different ways, eg Ctrl+L, and types the line only after the line editor has answered it.
+- Then vc runs the whole live run again, with `exit then stage` many times, and asks hv again before the cut.

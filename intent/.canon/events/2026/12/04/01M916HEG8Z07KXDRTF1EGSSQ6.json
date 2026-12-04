@@ -1,0 +1,16 @@
+{
+  "id": "01M916HEG8Z07KXDRTF1EGSSQ6",
+  "ts": "2026-12-04T18:54:49.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 passed. AC .1 failed, and on hv's decision 15 vc found the cause: stage types before the shell reads input after exit, and --when idle waits the full limit on a ready Claude. Next: fix both on branch ctl with tests, run the live run again, then ask hv before the cut."
+  }
+}

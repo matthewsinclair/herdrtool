@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release, on hv's decision 13. AC .4 passed at 18:31Z. AC .1 failed at 18:36Z on scratch terminal t10b: stage typed its line into a new Claude, after exit had passed. So the cut stops, by decision 13, and waits for hv's word. The tap and brew steps also wait for the Desk's END of devbin-dc's brew run. (edited)
+- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 passed. AC .1 failed, and on hv's decision 15 vc found the cause: stage types before the shell reads input after exit, and --when idle waits the full limit on a ready Claude. Next: fix both on branch ctl with tests, run the live run again, then ask hv before the cut. (edited)
 
 ## TODO
 
