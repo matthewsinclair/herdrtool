@@ -1,0 +1,15 @@
+{
+  "id": "01M908RYFP5K0MN5FX0JT20XG5",
+  "ts": "2026-12-04T10:14:37.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in intent-vc's window just before 10:12Z on 2026-12-04, relayed by the Desk at 10:12Z; hv's words: \"Ask teams to upgrade\". The option hv chose, in intent-vc's words: \"Through the Desk, ask each project team's vc to run `intent upgrade` in its own project and commit it.\" For Herdrtool: vc runs `intent upgrade` with brew's Intent 3.6.2 on main, commits exactly the paths it prints, and does not push."
+  }
+}

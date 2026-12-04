@@ -74,17 +74,19 @@
       "node": "vc",
       "kind": "hold",
       "seq": 3,
-      "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window.",
+      "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, a Molt with the herdr liberator change is cut (molt-vc proposes Molt 1.5.5, and hv rules on it in molt-vc's window), and hv gives the word for the window.",
       "state": "live",
-      "recorded_at": "2026-12-04T08:30:59.827Z"
+      "recorded_at": "2026-12-04T08:30:59.827Z",
+      "edited_at": "2026-12-04T10:05:07.816Z"
     },
     {
       "node": "vc",
       "kind": "doing",
       "seq": 2,
-      "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/prj/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.",
+      "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.",
       "state": "live",
-      "recorded_at": "2026-12-04T08:36:06.948Z"
+      "recorded_at": "2026-12-04T08:36:06.948Z",
+      "edited_at": "2026-12-04T10:05:07.973Z"
     },
     {
       "node": "vc",

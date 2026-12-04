@@ -59,6 +59,14 @@
       "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"3: No / 2: Ok, do this / 1: No\". The question, in vc's wording: how ctl treats text in Claude's prompt line. Claude Code shows a greyed-out prompt suggestion there, and hc read gives no colour, so ctl cannot tell a suggestion from a person's draft. 1: keep the strict check, and refuse any text. 2: test with one key: ctl types the first key of its command and reads the prompt line; if the line holds only that key, the text was a suggestion and ctl goes on; if it holds more, the text was a draft, so ctl presses Backspace once to restore it, and refuses. The premise: a typed key removes a suggestion; vc tests it on a scratch Claude before ctl relies on it. 3: turn prompt suggestions off in every Claude session, in Molt-matts. hv chose 2.",
       "state": "live",
       "recorded_at": "2026-12-04T09:18:58.268Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 5,
+      "text": "hv, in intent-vc's window just before 10:12Z on 2026-12-04, relayed by the Desk at 10:12Z; hv's words: \"Ask teams to upgrade\". The option hv chose, in intent-vc's words: \"Through the Desk, ask each project team's vc to run `intent upgrade` in its own project and commit it.\" For Herdrtool: vc runs `intent upgrade` with brew's Intent 3.6.2 on main, commits exactly the paths it prints, and does not push.",
+      "state": "live",
+      "recorded_at": "2026-12-04T10:14:37.814Z"
     }
   ],
   "sent": [],

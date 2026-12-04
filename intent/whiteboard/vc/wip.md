@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/prj/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.
+- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout. (edited)
 
 ## TODO
 
@@ -22,7 +22,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## Holds
 
-- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window.
+- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, a Molt with the herdr liberator change is cut (molt-vc proposes Molt 1.5.5, and hv rules on it in molt-vc's window), and hv gives the word for the window. (edited)
 
 ## Watch-outs
 
