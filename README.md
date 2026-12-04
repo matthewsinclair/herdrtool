@@ -142,9 +142,9 @@ ctl never answers a permission prompt. `--dry-run` checks what each terminal nee
 
 ### Output
 
-ctl prints a table with a line for each terminal: its team, seat, terminal, result and detail, sorted by team and seat. The result is `ok`, `refused` or `failed`, or `would` in a dry run. `ls` prints the team, seat, terminal, agent and status of each terminal, and puts each refusal on stderr. `--json` prints one JSON object a line in place of the table.
+ctl prints a table with a line for each terminal: its team, seat, terminal, result and detail, sorted by team and seat. The result is `ok`, `refused` or `failed`, or `would` in a dry run. `ls` prints the team, seat, terminal, agent and status of each terminal, and puts each refusal on stderr. `--json` prints one JSON object a line in place of the table. Each object has the keys `team`, `seat`, `terminal`, `ok`, `result`, `step`, `detail` and `at`, the time of the result in UTC.
 
-The exit status is 0 when every terminal passes, 1 when a terminal is refused or fails, and 2 for a usage error.
+The exit status is 0 when every terminal passes. It is 1 when a terminal is refused or fails, and when a recipe that acts matches no terminal. It is 2 for a usage error.
 
 ## Example
 

@@ -8,7 +8,8 @@
 # the program printed. Each call goes to $STUB_HC/calls, one JSON array a
 # line. The stand-in acts out what herdrtool needs from hc: Claude's prompt
 # with /compact, /exit, /rc and other commands; a shell where ctl stages and
-# starts a line; and the answers cfg reads (get's cwd, exec's home).
+# starts a line; and the answers cfg reads (get's cwd, exec's home). As hc
+# does, it writes an error as JSON to stderr.
 #
 # A terminal's file can also hold: placeholder (Claude Code's greyed-out
 # text, which the prompt line shows while it holds no input), deaf (keys
@@ -40,7 +41,7 @@ while (( $# )); do
 done
 
 tf() { print -r -- $D/terms/${1//\//+}.json; }
-not_found() { print -r -- "{\"error\":{\"kind\":\"not_found\",\"message\":\"no terminal $1\"}}"; exit 3; }
+not_found() { print -ru2 -- "{\"error\":{\"kind\":\"not_found\",\"message\":\"no terminal $1\"}}"; exit 3; }
 # Change a terminal's file: jqw <file> <jq args>. ctl's worker can run a wait
 # and a keys on one terminal at once, so each change holds the file's lock.
 zmodload zsh/system
@@ -125,13 +126,13 @@ case $verb in
   keys)
     f=$(tf $pos[1]); [[ -f $f ]] || not_found $pos[1]
     for k in $pos[2,-1]; do
-      key $f $k || { print -r -- "{\"error\":{\"kind\":\"invalid_params\",\"message\":\"unknown key $k\"}}"; exit 6; }
+      key $f $k || { print -ru2 -- "{\"error\":{\"kind\":\"invalid_params\",\"message\":\"unknown key $k\"}}"; exit 6; }
     done
     jq -c '{status, turn}' $f ;;
   send)
     f=$(tf $pos[1]); [[ -f $f ]] || not_found $pos[1]
     if [[ $(jq -r .status $f) == blocked ]]; then
-      print -r -- '{"error":{"kind":"blocked","message":"the program is blocked"}}'
+      print -ru2 -- '{"error":{"kind":"blocked","message":"the program is blocked"}}'
       exit 1
     fi
     jqw $f --arg t $pos[2] '.lines += ["❯ " + $t] | .stream += ["❯ " + $t] | .turn += 1 | .status = "done"'
@@ -180,6 +181,6 @@ case $verb in
     # Not hc's: the tests' term helper writes a terminal's file through it.
     cat >$(tf $pos[1]) ;;
   *)
-    print -r -- "{\"error\":{\"kind\":\"invalid_params\",\"message\":\"the stand-in has no verb $verb\"}}"
+    print -ru2 -- "{\"error\":{\"kind\":\"invalid_params\",\"message\":\"the stand-in has no verb $verb\"}}"
     exit 2 ;;
 esac

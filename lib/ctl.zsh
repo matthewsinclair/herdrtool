@@ -14,6 +14,8 @@ typeset -gA CTL_RECIPE_LIMIT=(slash 60 compact 900 exit 60 stage 30 start 120 me
 # How long --when idle waits for Claude to be ready, in seconds.
 CTL_IDLE_LIMIT=900
 CTL_JOBS=8
+# The program, as hc ls names it, that is Claude Code.
+CTL_CLAUDE=claude-code
 # The programs, as hc ls names them, that are shells.
 CTL_SHELLS=(zsh bash sh dash ksh mksh fish tcsh csh nu)
 # The marks hc keys can type. It types letters (capitals with shift),
@@ -85,8 +87,8 @@ Options:
   --jobs <n>      terminals at once (default 8)
   --timeout <s>   every limit, in seconds (default: each recipe's own)
 
-Exit status: 0 when every terminal passes, 1 when a terminal is refused or
-fails, 2 for a usage error.
+Exit status: 0 when every terminal passes. 1 when a terminal is refused or
+fails, or when no terminal matches a recipe that acts. 2 for a usage error.
 
 ctl never answers a permission prompt, never types /exit into a shell and
 never types a line into a running Claude. It answers a dialog only when the
@@ -114,10 +116,12 @@ ctl_bad() {
   exit 2
 }
 
-# The globs in a file, one a line, less blank lines and # comments.
+# The globs in a file, one a line, less blank lines and # comments. It fails
+# when the file cannot be read.
 read_globs() {
-  [[ -r $1 ]] || ctl_bad "cannot read $1"
-  grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' $1 || true
+  [[ -r $1 ]] || return 1
+  # grep exits 1 when every line is blank or a comment: no globs, and no error.
+  grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' -- $1 || (( $? == 1 ))
 }
 
 # --- teams and roles -----------------------------------------------------------
@@ -129,14 +133,15 @@ typeset -gi CTL_MAPPED=0
 
 ctl_map_teams() {
   (( CTL_MAPPED )) && return 0
-  local item cfg team short
-  for item in ${(f)"$(all_targets)"}; do
+  local items item cfg team short
+  items=$(all_targets) || die "cannot list the targets that the config describes"
+  for item in ${(f)items}; do
     load_listed $item
-    cfg=$(config_json)
-    team=$(space_name $cfg)
+    cfg=$(config_json) || die "cannot read the config of $item"
+    team=$(space_name $cfg) || die "cannot read the space name of $item"
     [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] && continue
     CTL_TEAM_ITEM[$team]=$item
-    CTL_TEAM_MACHINE[$team]=$(jq -r '.machine // ""' <<<$cfg)
+    CTL_TEAM_MACHINE[$team]=$(jq -r '.machine // ""' <<<$cfg) || die "cannot read the machine of $item"
     case $item in
       project:*) short=${(L)${item#project:}:t} ;;
       space:*)   short=${${item#space:}:t:r} ;;
@@ -147,35 +152,62 @@ ctl_map_teams() {
 }
 
 # Set reply to the roles a team's config lists. It fails when no config
-# describes the team.
+# describes the team, and stops ctl when that config cannot be read.
 team_roles() {
-  local team=$1
+  local team=$1 cfg roles
+  [[ -n $team ]] || return 1
   ctl_map_teams
   [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] || return 1
   if (( ! ${+CTL_TEAM_ROLES[$team]} )); then
     load_listed $CTL_TEAM_ITEM[$team]
-    CTL_TEAM_ROLES[$team]=$(roles_list "$(config_json)")
+    cfg=$(config_json) || die "cannot read the config of $team"
+    roles=$(roles_list $cfg) || die "cannot read the roles of $team (roles_cmd)"
+    CTL_TEAM_ROLES[$team]=$roles
   fi
   reply=(${(f)CTL_TEAM_ROLES[$team]})
 }
 
+# is_role <team> <seat>: the team's config lists the seat as a role.
 is_role() {
-  team_roles $1 || return 1
+  team_roles "$1" || return 1
   (( ${reply[(Ie)$2]} ))
+}
+
+# --- results -----------------------------------------------------------------
+
+# One result, as a line of JSON: ctl_row <team> <seat> <terminal> <result>
+# <step> <detail>. ok is true for the results ok and would. step is kept for
+# refused and failed only. at is the time of the result, in UTC. ctl and its
+# worker make every result here, so each one has the same keys.
+ctl_row() {
+  jq -cn --arg team "$1" --arg seat "$2" --arg t "$3" --arg r "$4" --arg s "$5" --arg d "$6" \
+    --arg at "$(date -u +%H:%M:%SZ)" \
+    '{team: $team, seat: $seat, terminal: $t, ok: ($r == "ok" or $r == "would"), result: $r,
+      step: (if $r == "refused" or $r == "failed" then $s else "" end), detail: $d, at: $at}'
+}
+
+# Lines of JSON on stdin, sorted by team, seat and terminal: as JSON lines
+# when <json> is 1, else as a table of the columns. ctl_render <json> <column>...
+ctl_render() {
+  local -i as_json=$1
+  shift
+  if (( as_json )); then
+    jq -c -s 'sort_by(.team, .seat, .terminal) | .[]'
+  else
+    jq -c -s 'sort_by(.team, .seat, .terminal) | .[]' | ctl_table "$@"
+  fi
 }
 
 # --- the verb ----------------------------------------------------------------
 
-# Add a refusal of a terminal or a seat that --terminal or --seat names to
-# cmd_ctl's refused list: refuse_row <team> <seat> <terminal> <why>.
-refuse_row() {
-  refused+=("$(jq -cn --arg team "$1" --arg seat "$2" --arg t "$3" --arg d "$4" \
-    '{team: $team, seat: $seat, terminal: $t, ok: false, result: "refused", step: "", detail: $d}')")
-}
+# Add a refusal to cmd_ctl's refused list: refuse_row <team> <seat> <terminal>
+# <why>. ctl refuses a terminal or a seat that --terminal or --seat names, and
+# a terminal for which a field in a recipe's word cannot be filled in.
+refuse_row() { refused+=("$(ctl_row "$1" "$2" "$3" refused "" "$4")"); }
 
 cmd_ctl() {
-  local -a steps names seats wheres roles excludes picked rows jobs_in results
-  local agent= machine= when= timeout= recipe word first expect=recipe
+  local -a steps recipes names seats wheres roles excludes picked rows jobs_in results job_team job_seat job_term
+  local agent= machine= when= timeout= recipe word first expect=recipe globs
   local -i dry=0 json=0 jobs=$CTL_JOBS i n
   while (( $# )); do
     case $1 in
@@ -191,7 +223,9 @@ cmd_ctl() {
           --role)         roles+=(${(s:,:)2}) ;;
           --agent)        agent=$2 ;;
           --machine)      machine=$2 ;;
-          --exclude-file) excludes+=(${(f)"$(read_globs $2)"}) ;;
+          --exclude-file)
+            globs=$(read_globs "$2") || ctl_bad "cannot read the exclude file '$2'"
+            excludes+=(${(f)globs}) ;;
           --when)         [[ $2 == idle ]] || ctl_bad "--when takes idle, not $2"; when=$2 ;;
           --jobs)         [[ $2 == <1-> ]] || ctl_bad "--jobs takes a whole number above 0, not $2"; jobs=$2 ;;
           --timeout)      [[ $2 == <1-> ]] || ctl_bad "--timeout takes a whole number of seconds above 0, not $2"; timeout=$2 ;;
@@ -214,14 +248,15 @@ cmd_ctl() {
         if (( n )); then
           word=$1
           shift
+          [[ -n $word ]] || ctl_bad "$recipe takes a word that is not empty"
         fi
         steps+=("$(jq -cn --arg r $recipe --arg w "$word" '{recipe: $r, arg: $w}')")
+        recipes+=$recipe
         expect=then ;;
     esac
   done
   (( $#steps )) || { ctl_usage >&2; exit 2; }
   [[ $expect == then ]] || ctl_bad "'then' needs a recipe after it"
-  local -a recipes=(${(f)"$(print -l $steps | jq -r .recipe)"})
   first=$recipes[1]
   if (( $#recipes > 1 && ${recipes[(Ie)ls]} )); then
     ctl_bad "ls stands alone"
@@ -230,23 +265,27 @@ cmd_ctl() {
   # From the user's config, before any target is loaded: the places to
   # leave out (with each --exclude-file's), and the dialogs ctl may answer.
   local user_cfg dialogs
-  user_cfg=$(config_json)
-  excludes+=(${(f)"$(jq -r '.exclude // [] | .[]' <<<$user_cfg)"})
-  dialogs=$(jq -c '.dialogs // []' <<<$user_cfg)
+  user_cfg=$(config_json) || die "cannot read the user's config"
+  globs=$(jq -r '.exclude // [] | .[]' <<<$user_cfg) || die "config.yaml: exclude must be a list of globs"
+  excludes+=(${(f)globs})
+  dialogs=$(jq -c '.dialogs // []' <<<$user_cfg) || die "config.yaml: cannot read its dialogs list"
 
   # Herdr's terminals, from one hc ls: address, agent, status, team, seat, place.
-  local ls_json
+  local ls_json live_lines line
   local -a label_args
   [[ $first == start ]] && (( ! $#names && ! $#seats )) && label_args=(--label $CTL_STAGED=1)
   ls_json=$($HC ls --json $label_args) || die "hc ls failed"
-  typeset -A live
-  local t ag st team seat where
-  while IFS=$'\x1f' read -r t ag st team seat where; do
-    live[$t]=$ag$'\x1f'$st$'\x1f'$team$'\x1f'$seat$'\x1f'$where
-  done < <(jq -r '.terminals[] | (.where // "") as $w | ($w | split(" / ")) as $p |
+  live_lines=$(jq -r '.terminals[] | (.where // "") as $w | ($w | split(" / ")) as $p |
       [.address, (.agent // ""), (.status // ""),
        (if ($p | length) > 1 then $p[:-1] | join(" / ") else "" end),
-       (if ($p | length) > 1 then $p[-1] else "" end), $w] | join("\u001f")' <<<$ls_json)
+       (if ($p | length) > 1 then $p[-1] else "" end), $w] | join("\u001f")' <<<$ls_json) ||
+    die "hc ls: cannot read its answer"
+  typeset -A live
+  local t ag st team seat where
+  for line in ${(f)live_lines}; do
+    IFS=$'\x1f' read -r t ag st team seat where <<<$line
+    live[$t]=$ag$'\x1f'$st$'\x1f'$team$'\x1f'$seat$'\x1f'$where
+  done
 
   local -a refused
 
@@ -257,15 +296,15 @@ cmd_ctl() {
   if (( $#names || $#seats )); then
     explicit=1
     for t in $names; do
-      if (( ${+live[$t]} )); then candidates+=$t; else refuse_row "" "" $t "no live terminal $t"; fi
+      if (( ${+live[$t]} )); then candidates+=$t; else refuse_row "" "" "$t" "no live terminal $t"; fi
     done
     for s in $seats; do
-      if [[ $s != */* ]]; then refuse_row "" $s "" "write a seat as <team>/<seat>, not $s"; continue; fi
       team=${s%/*} seat=${s##*/}
+      if [[ $s != */* || -z $team || -z $seat ]]; then refuse_row "" "$s" "" "write a seat as <team>/<seat>, not $s"; continue; fi
       ctl_map_teams
       [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] || team=${CTL_SHORT_TEAM[$team]:-$team}
-      if [[ -z ${CTL_TEAM_ITEM[$team]:-} ]]; then refuse_row ${s%/*} $seat "" "no config describes the team ${s%/*}"; continue; fi
-      if ! is_role $team $seat; then refuse_row $team $seat "" "$seat is not a role in the config of $team"; continue; fi
+      if [[ -z ${CTL_TEAM_ITEM[$team]:-} ]]; then refuse_row "${s%/*}" "$seat" "" "no config describes the team ${s%/*}"; continue; fi
+      if ! is_role "$team" "$seat"; then refuse_row "$team" "$seat" "" "$seat is not a role in the config of $team"; continue; fi
       mach=$CTL_TEAM_MACHINE[$team]
       hit=0
       for t in ${(k)live}; do
@@ -274,7 +313,7 @@ cmd_ctl() {
         (( ${candidates[(Ie)$t]} )) || candidates+=$t
         hit=1
       done
-      (( hit )) || refuse_row $team $seat "" "no live terminal at $team / $seat"
+      (( hit )) || refuse_row "$team" "$seat" "" "no live terminal at $team / $seat"
     done
   else
     candidates=(${(k)live})
@@ -313,7 +352,7 @@ cmd_ctl() {
     if [[ -z $why && $#roles -gt 0 ]]; then
       if (( ! ${roles[(Ie)$seat]} )); then
         why="its seat $seat is not one of the roles asked for"
-      elif ! is_role $team $seat; then
+      elif ! is_role "$team" "$seat"; then
         why="$seat is not a role in the config of $team"
       fi
     fi
@@ -323,12 +362,12 @@ cmd_ctl() {
       elif (( ! explicit )); then
         case $first in
           stage|start) (( ${CTL_SHELLS[(Ie)$ag]} )) || why="the program is ${ag:-unknown}, not a shell" ;;
-          *)           [[ $ag == claude-code ]] || why="the program is ${ag:-unknown}, not Claude" ;;
+          *)           [[ $ag == $CTL_CLAUDE ]] || why="the program is ${ag:-unknown}, not Claude" ;;
         esac
       fi
     fi
     if [[ -n $why ]]; then
-      (( explicit )) && refuse_row "$team" "$seat" $t $why
+      (( explicit )) && refuse_row "$team" "$seat" "$t" "$why"
       continue
     fi
     picked+=$t
@@ -342,8 +381,7 @@ cmd_ctl() {
         '{team: $team, seat: $seat, terminal: $t, agent: $ag, status: $st}')")
     done
     if (( $#rows )); then
-      if (( json )); then print -rl -- $rows | jq -c -s 'sort_by(.team, .seat, .terminal) | .[]'
-      else print -rl -- $rows | jq -c -s 'sort_by(.team, .seat, .terminal) | .[]' | ctl_table team seat terminal agent status; fi
+      print -rl -- $rows | ctl_render $json team seat terminal agent status
     fi
     for s in $refused; do
       print -ru2 -- "$TOOL ctl: $(jq -r '[.team, .seat, .terminal] | map(select(. != "")) | join(" ")' <<<$s): $(jq -r .detail <<<$s)"
@@ -359,13 +397,24 @@ cmd_ctl() {
   i=0
   for t in $picked; do
     fields=("${(@ps:\x1f:)live[$t]}")
-    team=${fields[3]:-} seat=${fields[4]:-}
+    team=${fields[3]:-} seat=${fields[4]:-} where=${fields[5]:-}
     filled=()
     why=
     for step in $steps; do
       arg=$(jq -r .arg <<<$step)
       if [[ $arg == *'{role}'* ]]; then
-        if is_role $team $seat; then role=$seat; else why="{role}: $seat is not a role in the config of $team"; break; fi
+        if [[ -z $where ]]; then
+          why="{role}: $t is in no Herdr space"
+          break
+        elif [[ -z $team || -z $seat ]]; then
+          why="{role}: $t has no seat in its Herdr place, $where"
+          break
+        elif is_role "$team" "$seat"; then
+          role=$seat
+        else
+          why="{role}: $seat is not a role in the config of $team"
+          break
+        fi
       fi
       arg=${arg//\{terminal\}/$t}
       arg=${arg//\{team\}/$team}
@@ -374,10 +423,11 @@ cmd_ctl() {
       filled+=("$(jq -c --arg a "$arg" '.arg = $a' <<<$step)")
     done
     if [[ -n $why ]]; then
-      refuse_row "$team" "$seat" $t $why
+      refuse_row "$team" "$seat" "$t" "$why"
       continue
     fi
     (( ++i ))
+    job_team+=("$team") job_seat+=("$seat") job_term+=("$t")
     jobs_in+=("$(jq -cn --arg out $run/$i.json --arg t $t --arg team "$team" --arg seat "$seat" \
       --argjson steps "[${(j:,:)filled}]" --arg when "$when" --arg timeout "$timeout" \
       --argjson dry $dry --argjson dialogs $dialogs \
@@ -394,21 +444,18 @@ cmd_ctl() {
     if [[ -s $run/$i.json ]]; then
       results+=("$(<$run/$i.json)")
     else
-      results+=("$(jq -c '{team, seat, terminal, ok: false, result: "failed", step: "", detail: "its worker wrote no result"}' <<<$jobs_in[i])")
+      results+=("$(ctl_row "$job_team[i]" "$job_seat[i]" "$job_term[i]" failed "" "its worker wrote no result")")
     fi
   done
   rm -rf $run
 
+  # An act that matches no terminal did nothing, so it does not pass.
   rows=($refused $results)
   if (( ! $#rows )); then
     print -ru2 -- "$TOOL ctl: no terminal matches the selection"
-    return 0
+    return 1
   fi
-  if (( json )); then
-    print -rl -- $rows | jq -c -s 'sort_by(.team, .seat, .terminal) | .[]'
-  else
-    print -rl -- $rows | jq -c -s 'sort_by(.team, .seat, .terminal) | .[]' | ctl_table team seat terminal result detail
-  fi
+  print -rl -- $rows | ctl_render $json team seat terminal result detail
   [[ $(print -rl -- $rows | jq -s 'all(.ok)') == true ]]
 }
 

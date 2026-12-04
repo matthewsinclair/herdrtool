@@ -6,9 +6,12 @@
 # hold, so the step did not act. (The test of text in the prompt line types
 # one key, and takes it out again before a refusal.) Failed: the step acted,
 # and its postcondition did not come in time. The worker writes one JSON
-# result to the file that the job names, and always exits 0.
+# result to the file that the job names, and exits 0.
 
 emulate -R zsh
+# No err_exit: each step checks what it runs, and the worker must write a
+# result however a step ends. A zsh error can still end the worker before
+# finish, so the EXIT trap below writes a failed result then.
 setopt no_unset pipe_fail extended_glob
 zmodload zsh/datetime
 
@@ -16,66 +19,91 @@ HERDRTOOL_HOME=${0:A:h:h}
 source $HERDRTOOL_HOME/lib/common.zsh
 source $HERDRTOOL_HOME/lib/ctl.zsh
 
+# The job. A worker that cannot read it cannot write a result, and ctl shows
+# that terminal as failed: its worker wrote no result.
 JOB=$1
-T=$(jq -r .terminal <<<$JOB)
-OUT=$(jq -r .out <<<$JOB)
-DRY=$(jq -r 'if .dry_run then 1 else 0 end' <<<$JOB)
-WHEN=$(jq -r '.when // ""' <<<$JOB)
-LIMIT_ALL=$(jq -r '.timeout // ""' <<<$JOB)
-DIALOGS=$(jq -c '.dialogs // []' <<<$JOB)
+if ! job_fields=$(jq -r '[.terminal, .out, .team, .seat, (if .dry_run then "1" else "0" end),
+    (.when // ""), (.timeout // "")] | join("\u001f")' <<<$JOB) ||
+  ! DIALOGS=$(jq -c '.dialogs // []' <<<$JOB); then
+  print -ru2 -- "$TOOL ctl: a worker cannot read its job: $JOB"
+  exit 0
+fi
+IFS=$'\x1f' read -r T OUT TEAM SEAT DRY WHEN LIMIT_ALL <<<$job_fields
+# hc's stderr for the last hc call, kept apart from its answer, which is JSON.
+ERR=${OUT%.json}.err
 
 # What the run knows now: its step, the passed steps, the terminal's hc ls
-# line, its screen, hc's answer to the last keys, the keys for a text, and
-# the prompt line that prompt_is read last (SEEN is 0 when there was none).
-STEP= ROW= SCREEN= PRESSED= WAIT_JOB= WAIT_FILE= SHOWN=
-typeset -i SEEN=0
+# line, its screen, hc's last answer, hc's answer to the last keys, the keys
+# for a text, and the prompt line that prompt_is read last (SEEN is 0 when
+# there was none).
+STEP= ROW= SCREEN= ANSWER= PRESSED= WAIT_JOB= WAIT_FILE= SHOWN=
+typeset -i SEEN=0 FINISHED=0
 typeset -a DONE KEYS ANSWERED
 
-# Write the result and end the run: finish <result> <why>.
-finish() {
+# Write the result to OUT: write_result <result> [why]. The detail is each
+# step that passed, then the reason, with its step.
+write_result() {
   local result=$1 why=${2:-}
   local -a detail=($DONE)
   [[ -n $why ]] && detail+=("${STEP:+$STEP: }$why")
+  ctl_row "$TEAM" "$SEAT" "$T" $result "$STEP" "${(j:; :)detail}" >$OUT
+}
+
+# Write the result and end the run: finish <result> [why].
+finish() {
+  FINISHED=1
+  # The wait for Compacted can have ended already, and then kill fails.
   [[ -n $WAIT_JOB ]] && kill $WAIT_JOB 2>/dev/null
-  [[ -n $WAIT_FILE ]] && rm -f $WAIT_FILE
-  jq -c --arg r $result --arg s "$STEP" --arg d "${(j:; :)detail}" --arg at "$(date -u +%H:%M:%SZ)" \
-    '{team, seat, terminal, ok: ($r == "ok" or $r == "would"), result: $r,
-      step: (if $r == "refused" or $r == "failed" then $s else "" end), detail: $d, at: $at}' <<<$JOB >$OUT
+  write_result "$@"
   exit 0
 }
-refuse() { finish refused $1; }
-fail() { finish failed $1; }
+refuse() { finish refused "$1"; }
+fail() { finish failed "$1"; }
 passed() { DONE+=("$STEP: $1"); }
+
+# A zsh error ends the worker without finish. zsh runs this trap then, and
+# not in a $(...): a TRAPEXIT function would run in each one.
+trap '(( FINISHED )) || write_result failed "the worker stopped at a zsh error, which ctl prints above the results"; exit 0' EXIT
 
 step_limit() { print -r -- ${LIMIT_ALL:-$CTL_RECIPE_LIMIT[$1]}; }
 
 # --- what hc says --------------------------------------------------------------
 
-# hc's error message from its JSON answer, or the answer as it came.
-hc_error() {
-  local msg
-  msg=$(jq -r '.error.message // empty' <<<$1 2>/dev/null)
-  print -r -- ${msg:-${1:-no answer}}
+# Run hc, with its answer in ANSWER: hc_run <hc args>. hc's stderr goes to
+# the file ERR, so that a notice there cannot spoil the answer.
+hc_run() { ANSWER=$($HC "$@" 2>$ERR); }
+
+# hc's error message, from the file that holds its stderr (ERR by default):
+# the message in hc's JSON error, else the text as it came.
+hc_why() {
+  local text msg
+  text=$(<${1:-$ERR})
+  # Text that is not JSON shows as it came, so jq's own error is not wanted.
+  msg=$(jq -r '.error.message // empty' <<<$text 2>/dev/null)
+  print -r -- ${msg:-${text:-no answer}}
 }
 
-# The terminal's line from hc ls, in ROW. It fails when the terminal is not live.
+# The terminal's line from hc ls, in ROW. It fails when hc's answer does not
+# list the terminal. When hc fails, or its answer is not JSON, the step
+# fails: a broken answer must not read as a terminal that has ended.
 read_row() {
-  local out
-  out=$($HC ls --json 2>&1) || fail "hc ls: $(hc_error $out)"
-  ROW=$(jq -c --arg t $T 'first(.terminals[] | select(.address == $t)) // empty' <<<$out)
+  hc_run ls --json || fail "hc ls: $(hc_why)"
+  ROW=$(jq -c --arg t $T 'first(.terminals[] | select(.address == $t)) // empty' <<<$ANSWER) ||
+    fail "hc ls: cannot read its answer"
   [[ -n $ROW ]]
 }
 row_field() { jq -r --arg k $1 '.[$k] // ""' <<<$ROW; }
 
+# The terminal's screen, in SCREEN. An answer with no text fails the step.
 read_screen() {
-  local out
-  out=$($HC read --json -- $T 2>&1) || fail "hc read: $(hc_error $out)"
-  SCREEN=$(jq -r '.text // ""' <<<$out)
+  hc_run read --json -- $T || fail "hc read: $(hc_why)"
+  SCREEN=$(jq -er '.text | strings' <<<$ANSWER) || fail "hc read: cannot read its answer"
 }
 
 # Press keys, with hc's answer in PRESSED.
 press() {
-  PRESSED=$($HC keys --json -- $T "$@" 2>&1) || fail "hc keys $*: $(hc_error $PRESSED)"
+  hc_run keys --json -- $T "$@" || fail "hc keys $*: $(hc_why)"
+  PRESSED=$ANSWER
 }
 
 # --- what the screen shows -----------------------------------------------------
@@ -222,13 +250,13 @@ answer_dialog() {
 # wait, so a wait that ends for a message starts again.
 wait_idle() {
   local -i limit=${LIMIT_ALL:-$CTL_IDLE_LIMIT} deadline left
-  local out reason
+  local reason
   deadline=$(( EPOCHSECONDS + limit ))
   while :; do
     left=$(( deadline - EPOCHSECONDS ))
     (( left > 0 )) || refuse "Claude still works after ${limit}s (--when idle)"
-    out=$($HC wait --json --timeout $left -- $T 2>&1) || refuse "hc wait: $(hc_error $out)"
-    reason=$(jq -r '.reason // ""' <<<$out)
+    hc_run wait --json --timeout $left -- $T || refuse "hc wait: $(hc_why)"
+    reason=$(jq -r '.reason // ""' <<<$ANSWER) || refuse "hc wait: cannot read its answer"
     case $reason in
       message) continue ;;
       timeout) refuse "Claude still works after ${limit}s (--when idle)" ;;
@@ -270,15 +298,15 @@ need_claude() {
   local mode=$1 why st text
   if [[ $WHEN == idle ]]; then
     read_row || refuse "no live terminal $T"
-    if [[ $(row_field agent) == claude-code ]]; then
+    if [[ $(row_field agent) == $CTL_CLAUDE ]]; then
       if (( DRY )); then [[ $mode == ready ]] && mode=any; else wait_idle; fi
     fi
   fi
   read_row || refuse "no live terminal $T"
-  [[ $(row_field agent) == claude-code ]] || refuse "the program is $(row_field agent), not Claude"
+  [[ $(row_field agent) == $CTL_CLAUDE ]] || refuse "the program is $(row_field agent), not Claude"
   read_screen
   why=$(held_why)
-  [[ -z $why ]] || refuse $why
+  [[ -z $why ]] || refuse "$why"
   st=$(row_field status)
   [[ $mode == ready && $st != (idle|done) ]] && refuse "Claude is ${st:-without a status}, not ready (--when idle waits)"
   text=$(prompt_text $SCREEN) || refuse "Claude's prompt is not on the screen"
@@ -287,7 +315,7 @@ need_claude() {
     passed "the prompt line holds text, and a real run tests it with one key first: $text"
     return 0
   fi
-  test_prompt $text
+  test_prompt "$text"
 }
 
 need_shell() {
@@ -344,26 +372,28 @@ step_slash() {
 }
 
 # compact ends on the screen line Compacted, not on idle: a wait for idle
-# returns while /compact runs. The wait starts before the Enter, so the line
-# cannot come first. hc wait --output is for programs, not agents, so a
-# screen that shows a new Compacted line also passes.
+# returns while /compact runs. hc wait --output starts before the Enter, but
+# it can begin to watch after the line came, and it is for programs, not
+# agents. So a screen that shows a new Compacted line also passes. The wait
+# writes its answer and its stderr to files beside the result.
 step_compact() {
   local reason out seen_before=0
   local -i limit=$(step_limit compact) deadline left
   need_claude ready
   (( DRY )) && return 0
   [[ $SCREEN == *Compacted* ]] && seen_before=1
+  WAIT_FILE=${OUT%.json}.wait
   type_into_claude /compact
-  WAIT_FILE=$(mktemp "${TMPDIR:-/tmp}/$TOOL-wait.XXXXXX")
   deadline=$(( EPOCHSECONDS + limit ))
-  $HC wait --json --output Compacted --timeout $limit -- $T >$WAIT_FILE 2>&1 &
+  $HC wait --json --output Compacted --timeout $limit -- $T >$WAIT_FILE 2>$WAIT_FILE.err &
   WAIT_JOB=$!
   press enter
   while :; do
     wait $WAIT_JOB
     WAIT_JOB=
     out=$(<$WAIT_FILE)
-    reason=$(jq -r '.reason // ""' <<<$out 2>/dev/null)
+    # A wait that failed has no answer. Its stderr says why, below.
+    reason=$(jq -r '.reason // ""' <<<$out) || reason=
     if [[ $reason == output ]]; then
       passed Compacted
       return 0
@@ -375,11 +405,11 @@ step_compact() {
     fi
     left=$(( deadline - EPOCHSECONDS ))
     if [[ $reason == message ]] && (( left > 0 )); then
-      $HC wait --json --output Compacted --timeout $left -- $T >$WAIT_FILE 2>&1 &
+      $HC wait --json --output Compacted --timeout $left -- $T >$WAIT_FILE 2>$WAIT_FILE.err &
       WAIT_JOB=$!
       continue
     fi
-    fail "no Compacted line (hc wait: ${reason:-$(hc_error $out)})"
+    fail "no Compacted line (hc wait: ${reason:-$(hc_why $WAIT_FILE.err)})"
   done
 }
 
@@ -398,7 +428,7 @@ step_exit() {
       return 0
     fi
     ag=$(row_field agent)
-    if [[ $ag != claude-code ]]; then
+    if [[ $ag != $CTL_CLAUDE ]]; then
       passed "Claude stopped; ${ag:-no program} runs now"
       return 0
     fi
@@ -408,7 +438,7 @@ step_exit() {
 }
 
 step_stage() {
-  local line=$1 out
+  local line=$1
   local -i limit=$(step_limit stage) deadline
   local -a line_keys
   need_shell
@@ -423,8 +453,8 @@ step_stage() {
   while :; do
     read_screen
     if [[ $(last_line $SCREEN) == *"$line"* ]]; then
-      out=$($HC label --json -- $T "$CTL_STAGED=1" "$CTL_LINE=$line" 2>&1) ||
-        fail "the line is on the screen, but hc label failed: $(hc_error $out)"
+      hc_run label --json -- $T "$CTL_STAGED=1" "$CTL_LINE=$line" ||
+        fail "the line is on the screen, but hc label failed: $(hc_why)"
       passed "staged '$line'"
       return 0
     fi
@@ -434,24 +464,25 @@ step_stage() {
 }
 
 step_start() {
-  local out line
+  local labels line
   local -i limit=$(step_limit start) deadline
   need_shell
-  out=$($HC get --json -- $T 2>&1) || refuse "hc get: $(hc_error $out)"
-  [[ $(jq -r --arg k $CTL_STAGED '.labels[$k] // ""' <<<$out) == 1 ]] || refuse "ctl stage typed no line here"
-  line=$(jq -r --arg k $CTL_LINE '.labels[$k] // ""' <<<$out)
+  hc_run get --json -- $T || refuse "hc get: $(hc_why)"
+  labels=$(jq -c '.labels // {}' <<<$ANSWER) || refuse "hc get: cannot read its answer"
+  [[ $(jq -r --arg k $CTL_STAGED '.[$k] // ""' <<<$labels) == 1 ]] || refuse "ctl stage typed no line here"
+  line=$(jq -r --arg k $CTL_LINE '.[$k] // ""' <<<$labels)
   read_screen
   [[ $(last_line $SCREEN) == *"$line"* ]] || refuse "the line that stage typed, '$line', is not on the screen now"
   (( DRY )) && return 0
   press enter
-  out=$($HC label --json -- $T "$CTL_STAGED=" "$CTL_LINE=" 2>&1) ||
-    passed "Enter pressed, but hc label left the stage labels on: $(hc_error $out)"
+  hc_run label --json -- $T "$CTL_STAGED=" "$CTL_LINE=" ||
+    passed "Enter pressed, but hc label left the stage labels on: $(hc_why)"
   deadline=$(( EPOCHSECONDS + limit ))
   while :; do
     read_row || fail "the terminal is gone"
     read_screen
     handle_dialog && continue
-    if [[ $(row_field agent) == claude-code ]]; then
+    if [[ $(row_field agent) == $CTL_CLAUDE ]]; then
       if prompt_text $SCREEN >/dev/null; then
         passed "Claude runs, and its prompt is on the screen ($line)"
         return 0
@@ -465,11 +496,17 @@ step_start() {
 }
 
 step_message() {
-  local text=$1 out
+  local text=$1
   need_claude any
   (( DRY )) && return 0
-  out=$($HC send --json -- $T $text 2>&1) || fail "hc send: $(hc_error $out)"
-  passed "delivered$(jq -r 'if .started == true then ", and Claude works on it" else "" end' <<<$out 2>/dev/null)"
+  hc_run send --json -- $T "$text" || fail "hc send: $(hc_why)"
+  # hc delivered the text. An answer that jq cannot read loses only the note
+  # that Claude works on it, and jq's error shows on stderr.
+  if [[ $(jq -r '.started // false' <<<$ANSWER) == true ]]; then
+    passed "delivered, and Claude works on it"
+  else
+    passed delivered
+  fi
 }
 
 # --- the run -------------------------------------------------------------------
@@ -481,12 +518,12 @@ for (( i = 0; i < n; i++ )); do
   arg=$(jq -r --argjson i $i '.steps[$i].arg' <<<$JOB)
   ANSWERED=()
   case $recipe in
-    slash)   STEP="slash /$arg"; step_slash $arg ;;
+    slash)   STEP="slash /$arg"; step_slash "$arg" ;;
     compact) STEP=compact; step_compact ;;
     exit)    STEP=exit; step_exit ;;
-    stage)   STEP=stage; step_stage $arg ;;
+    stage)   STEP=stage; step_stage "$arg" ;;
     start)   STEP=start; step_start ;;
-    message) STEP=message; step_message $arg ;;
+    message) STEP=message; step_message "$arg" ;;
     *)       STEP=$recipe; fail "no such recipe" ;;
   esac
   if (( DRY )); then

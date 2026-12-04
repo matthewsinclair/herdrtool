@@ -61,6 +61,8 @@ $HERDRTOOL ctl ls then compact >/dev/null 2>&1
 check "ctl: ls stands alone" 2 $?
 $HERDRTOOL ctl dance >/dev/null 2>&1
 check "ctl: an unknown recipe is a usage error" 2 $?
+$HERDRTOOL ctl message '' >/dev/null 2>&1
+check "ctl: an empty word after a recipe is a usage error" 2 $?
 
 # --- the selection -------------------------------------------------------------
 
@@ -82,6 +84,16 @@ check "--terminal: the caller's own terminal is refused" "herdrtool ctl: devel/d
 print -r -- $'# a comment\n\ndevel/demo / c*' >$C/exclude
 check "--exclude-file: its globs leave places out" "t3 t4 t1" "$($HERDRTOOL ctl ls --exclude-file $C/exclude | terms_of)"
 check "--json: one object a line" "t2 t3 t4 t1" "$($HERDRTOOL ctl ls --json | jq -r .terminal | paste -sd ' ' -)"
+got=$($HERDRTOOL ctl ls --seat /vc,demo/ 2>&1 >/dev/null); rc=$?
+check "--seat: a seat with no team or no seat name is refused" \
+  "herdrtool ctl: /vc: write a seat as <team>/<seat>, not /vc|herdrtool ctl: demo/: write a seat as <team>/<seat>, not demo/, exit 1" \
+  "$(paste -sd '|' - <<<$got), exit $rc"
+$HERDRTOOL ctl ls --exclude-file $C/no-such-file >/dev/null 2>&1
+check "--exclude-file: a file that cannot be read is a usage error, so ctl takes no terminal" 2 $?
+$HERDRTOOL ctl ls --where 'nowhere*' >/dev/null 2>&1
+check "ls: no terminal matches, exit 0" 0 $?
+got=$($HERDRTOOL ctl compact --where 'nowhere*' 2>&1); rc=$?
+check "an act that matches no terminal: it says so, exit 1" "herdrtool ctl: no terminal matches the selection, exit 1" "$got, exit $rc"
 
 # --- compact -------------------------------------------------------------------
 
@@ -139,9 +151,10 @@ check "a draft: the test key goes in and comes out again, and nothing more" "key
 check "a draft: the prompt line holds what the person left there" "half a thought" "$(input_of t1)"
 term t2 '{"where": "devel/demo / cc", "placeholder": "carry on"}'
 out=$($HERDRTOOL ctl compact --terminal t2 --timeout 5 --json)
+# hc wait can miss a line that came before it watched; the screen then passes compact.
 check "a placeholder in the prompt line: the test passes, and compact goes on" \
   "ok: compact: the text in the prompt line was Claude Code's placeholder, not a draft: carry on; compact: Compacted" \
-  "$(jq -r '.result + ": " + .detail' <<<$out)"
+  "$(jq -r '.result + ": " + (.detail | sub(" \\(on the screen\\)$"; ""))' <<<$out)"
 check "a placeholder: /, Backspace, then the command" "keys /|keys backspace|keys / c o m p a c t|keys enter" "$(acts t2)"
 term t3 '{"where": "devel/demo / dc", "input": "half a thought"}'
 out=$($HERDRTOOL ctl message hello --terminal t3 --json)
@@ -191,6 +204,37 @@ out=$($HERDRTOOL ctl start --terminal t5 --json)
 check "start: a shell with no line from stage is refused" "refused:" "$(jq -r .result <<<$out):$(acts t5)"
 out=$($HERDRTOOL ctl stage 'intent claude start {role}' --terminal t5 --json)
 check "stage {role}: a seat that is not a role is refused before any key" "refused:" "$(jq -r .result <<<$out):$(acts t5)"
+out=$($HERDRTOOL ctl stage 'echo a\c' --dry-run --json); rc=$?
+check "stage: a line with a backslash takes the shells, and is quoted whole" \
+  "t5 would: would stage 'echo a\c', exit 0" "$(jq -r '.terminal + " " + .result + ": " + .detail' <<<$out), exit $rc"
+
+# hc can put a notice on stderr and exit 0. This stand-in for hc drops
+# Enter, so Claude stays. After that, each call puts a notice on stderr,
+# and with WRAP_MODE=garbled, hc ls answers with text that is not JSON.
+WRAP=$TMP/hc-wrap
+cat >$WRAP <<EOF
+#!/usr/bin/env zsh
+if [[ \$1 == keys && \${@[-1]} == enter ]]; then
+  touch $TMP/hc-wrap.on
+  print -r -- '{"status":"idle","turn":1}'
+  exit 0
+fi
+if [[ -f $TMP/hc-wrap.on ]]; then
+  print -ru2 -- "hc: a newer hc is out"
+  [[ \$1 == ls && \$WRAP_MODE == garbled ]] && { print -r -- "not JSON"; exit 0; }
+fi
+exec $HERDRTOOL_HC "\$@"
+EOF
+chmod +x $WRAP
+demo
+rm -f $TMP/hc-wrap.on
+out=$(HERDRTOOL_HC=$WRAP WRAP_MODE=notice $HERDRTOOL ctl exit --terminal t1 --timeout 2 --json 2>/dev/null)
+check "exit: a notice on hc's stderr does not read as the end of the terminal" \
+  "failed: exit: Claude still runs after 2s" "$(jq -r '.result + ": " + .detail' <<<$out)"
+rm -f $TMP/hc-wrap.on
+out=$(HERDRTOOL_HC=$WRAP WRAP_MODE=garbled $HERDRTOOL ctl exit --terminal t2 --timeout 2 --json 2>/dev/null)
+check "exit: an answer from hc ls that is not JSON fails the step" \
+  "failed: exit: hc ls: cannot read its answer" "$(jq -r '.result + ": " + .detail' <<<$out)"
 
 # --- message, --dry-run and the table ------------------------------------------
 
@@ -198,6 +242,14 @@ demo
 out=$($HERDRTOOL ctl message 'look at {team} now' --terminal t2 --json)
 check "message: delivered" "ok" "$(jq -r .result <<<$out)"
 check "message: hc send, with the fields filled in" "send look at devel/demo now" "$(acts t2)"
+term t8 '{"where": ""}'
+out=$($HERDRTOOL ctl message 'hi {role}' --terminal t8 --json)
+check "{role}: a terminal in no Herdr space is refused, and nothing is sent" \
+  "refused: {role}: t8 is in no Herdr space|" "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t8)"
+out=$($HERDRTOOL ctl compact --terminal t1,t9 --dry-run --json)
+check "--json: a refusal has the keys of any other result" \
+  "team seat terminal ok result step detail at|team seat terminal ok result step detail at" \
+  "$(jq -r 'keys_unsorted | join(" ")' <<<$out | paste -sd '|' -)"
 
 demo
 out=$($HERDRTOOL ctl compact then slash in-session --dry-run --json); rc=$?
