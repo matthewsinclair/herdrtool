@@ -21,14 +21,14 @@ herdrtool 0.5.0 ships ctl, after the rename ships alone as 0.4.0 (ST35d95d8e3c38
 
 Each recipe has a precondition, a postcondition and a timeout. The `compact` row has vc's correction (review item 1), which hv agreed on 2026-12-04.
 
-| Recipe    | Precondition         | Act                               | Postcondition                  |
-| --------- | -------------------- | --------------------------------- | ------------------------------ |
-| `slash`   | Claude, idle         | type `/<cmd>` by keys, then Enter | the screen shows the result    |
-| `compact` | Claude, idle         | type `/compact`, then Enter       | the screen shows `Compacted`   |
-| `exit`    | Claude               | Escape, `/exit`, Enter            | the agent is not claude-code   |
-| `stage`   | a shell              | `clear`, type a line, no Enter    | the line is on the screen      |
-| `start`   | a shell, line staged | Enter                             | the agent is claude-code       |
-| `message` | Claude               | `hc send`                         | the text is delivered          |
+| Recipe    | Precondition         | Act                               | Postcondition                |
+| --------- | -------------------- | --------------------------------- | ---------------------------- |
+| `slash`   | Claude, idle         | type `/<cmd>` by keys, then Enter | the screen shows the result  |
+| `compact` | Claude, idle         | type `/compact`, then Enter       | the screen shows `Compacted` |
+| `exit`    | Claude               | Escape, `/exit`, Enter            | the agent is not claude-code |
+| `stage`   | a shell              | `clear`, type a line, no Enter    | the line is on the screen    |
+| `start`   | a shell, line staged | Enter                             | the agent is claude-code     |
+| `message` | Claude               | `hc send`                         | the text is delivered        |
 
 ## Output
 
@@ -61,3 +61,26 @@ Read against the Desk's scripts and `hc` 0.1.23.
 6. `hc ls` gives each terminal's `agent` and `status`. The precondition comes from these, and ctl reads the screen only to find a dialog.
 7. vc proposes that a seat resolves through cfg: the project's folder under `roots`, its config's `space`, then the tab whose name is the seat's moniker.
 8. vc proposes zsh, with one worker process per terminal under `xargs -P` for the bound. Each worker prints one JSON line, and ctl builds the table or the JSON from these lines.
+
+## As built, 2026-12-04
+
+vc built ctl on the branch `ctl`, for herdrtool 0.5.0. This section says where the build differs from the design above, and what it adds.
+
+- The syntax is `herdrtool ctl <recipe> [arg] [then <recipe> [arg]]... [selectors] [options]` (review item 2). `ls` stands alone.
+- A team is a Herdr space, and a seat is one of its tabs. `--seat <team>/<seat>` takes a team by a project folder's name in lowercase, a `spaces/` file's name, or the Herdr space. The seat must be a role in the team's config (point 2).
+- A text can hold the fields `{terminal}`, `{team}`, `{seat}` and `{role}` (review item 3). ctl fills in `{role}` only for a seat that is a role.
+- With no `--terminal` and no `--seat`, ctl takes the Claude terminals on this machine. For a chain that starts with `stage` or `start`, it takes shells, and for `start` only the shells that `stage` labelled. A terminal that `--terminal` or `--seat` names is taken whatever program it runs, and the recipe checks the program.
+- The exclude list is zsh globs on `<team> / <seat>`, in `config.yaml`'s `exclude` key and in each `--exclude-file` (point 4). ctl refuses an excluded terminal that `--terminal` or `--seat` names.
+- Ready means that `hc ls` shows `idle` or `done` (review item 4). The precondition reads the screen too (this changes review item 6): it refuses a permission prompt, and it tests text in Claude's prompt line.
+- `slash`, `compact`, `exit` and `stage` type with `hc keys`. It types only letters, digits, spaces and the marks `` - = [ ] \ ; ' , . / ` ``, so ctl refuses a text with another character before it presses a key.
+- ctl presses Enter only after the prompt line shows exactly the typed text. It waits up to 2 s for Claude to draw the keys.
+- Text in Claude's prompt line gets the one-key test of hv's decision 4. Claude Code shows greyed-out placeholder text there: "Try ..." in a new session, and a suggested prompt after a turn. ctl presses `/` and reads the line. A placeholder gives way to the `/`, and a draft keeps it. Backspace takes the `/` out again. ctl goes on after a placeholder, and refuses a draft. If the line does not change, ctl presses nothing more, and the step fails.
+- `stage` puts the labels `herdrtool.staged` and `herdrtool.line` on the terminal. `start` presses Enter only where the labels are and the line is still on the screen, and then takes the labels off.
+- `stage` waits until the screen has not changed for 2 s before its first key. In the live run, right after Claude's `/exit`, the shell lost the keys of `clear` and Enter.
+- `start` passes only when Claude runs and its prompt line is on the screen. Until then it answers a listed dialog.
+- Dialogs: `config.yaml`'s `dialogs` list holds `{name, match, keys}` entries, and none ships, because the exact text of Remote Control's dialog is not known (safety item 2). After an act, a permission prompt fails the step, a listed dialog gets its keys, and any other dialog that `hc` shows as `blocked` fails the step. ctl waits 2 s after a listed dialog shows before it answers. In the live run, the folder-trust dialog lost a key that came at once. Before an act, ctl answers no dialog.
+- The results are `ok`, `refused` (a precondition does not hold), `failed` (ctl acted, and the postcondition did not come in time) and `would` (a dry run). The exit status is 0, 1, or 2 for a usage error. The table has the columns team, seat, terminal, result and detail. `--json` gives one line for each terminal: `{team, seat, terminal, ok, result, step, detail, at}`.
+- The limits are: `slash` 60 s, `compact` 900 s, `exit` 60 s, `stage` 30 s, `start` 120 s, `message` 120 s, and 900 s for `--when idle`. `--timeout` sets every limit. `--jobs` (default 8) is the bound.
+- `hc send` wraps a message as `<hc from="<the caller's terminal>">...</hc>`, so the receiving Claude can see who sent it.
+- test/ctl.zsh runs ctl against test/stub-hc.zsh, a stand-in for `hc`. vc also ran every recipe on scratch Claudes in `~/Devel/scratch`, and each one passed after three fixes: the 2 s dialog wait, the prompt line in `start`'s postcondition, and the still-screen wait in `stage`.
+- The live run found two races, and a wait in zsh fixed each of them. So vc does not bring Rust back to hv now.
