@@ -1,9 +1,9 @@
 ---
 st_id: ST35d95d8
 title: Move from hrdrcfg to herdrtool
-status: WIP
+status: Completed
 created: 2026-12-04
-completed:
+completed: 2026-12-04
 ---
 
 # ST35d95d8: Move from hrdrcfg to herdrtool

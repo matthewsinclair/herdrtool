@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-_(none)_
+- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release, on hv's decision 13. Order: AC .4's cfg runs on the real config, AC .1's live run of each ctl recipe on scratch Claudes, then VERSION 0.5.0, the merge of ctl, tag v0.5.0, the push and the tap, and brew upgrade here for AC .2. The Desk routes AC .3.
 
 ## TODO
 
@@ -21,9 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until hv gives the word for 0.5.0. The 0.4.0 window closed at 18:21Z. Branch ctl holds ctl and the cfg fixes (8b04a9f). Its criteria AC-01947802.1 to .4 say what the release must show: .1 and .4 are the live runs of ctl and cfg before the cut. (edited)
-- The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record named a client release (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041. (edited)
-- ST35d95d8e3c3813ca, the thread's close: until the Desk reports step 7 done (the memory notes of rhadamanth-sysadm and the Desk), and hv's choice on hold 6 is carried out, as that choice can change this thread's design record.
+_(none)_
 
 ## Watch-outs
 
