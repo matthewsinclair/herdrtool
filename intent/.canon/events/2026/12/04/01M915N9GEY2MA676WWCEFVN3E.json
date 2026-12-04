@@ -1,0 +1,14 @@
+{
+  "id": "01M915N9GEY2MA676WWCEFVN3E",
+  "ts": "2026-12-04T18:39:26.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-01947802.1"
+  },
+  "payload": {
+    "note": "Failed on 2026-12-04 (design.md, The checks before the cut): on scratch terminal t10b, stage ran right after exit and typed its line into a new Claude that ran there. Each recipe passed in the first pass on both terminals. The cause is not found."
+  }
+}

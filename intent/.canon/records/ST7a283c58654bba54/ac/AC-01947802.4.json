@@ -3,6 +3,7 @@
   "text": "Before the release, after the 0.4.0 window, herdrtool cfg ls, cfg show and cfg discover --all --dry-run run on rhadamanth's real config and Herdr, on the code that ships. Each exits 0, and its output is the same as that of 0.4.0 at the same time. cfg changed after 0.4.0, so it runs on its host before the cut.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "vc, 2026-12-04 18:31Z: the installed 0.4.0 and ctl 8b04a9f ran cfg ls, cfg show on each of the 13 listed targets, and cfg discover --all --dry-run on rhadamanth's real config and Herdr, in adjacent pairs; 15 of 15 pairs exit 0 with the same output (design.md, The checks before the cut)"
   }
 }

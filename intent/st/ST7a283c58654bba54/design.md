@@ -102,3 +102,18 @@ hv's decision 6 put the fixes of the shell critic's findings in cfg into 0.5.0. 
 - config_json takes its layers as arguments. all_targets passes none, so a project's own `roots` no longer changes what the sort after `up` sees.
 - The REMOTE_HOME cache never kept a value, because remote_home ran inside `$(...)`. machine_home runs in the main shell, so cfg asks hc for a machine's home once in a run.
 - test/cfg.zsh has 27 new tests. test/run.zsh gives 131 passed, 0 failed at 8b04a9f.
+
+## The checks before the cut, 2026-12-04
+
+hv's decision 13 starts the release. vc runs AC-01947802.4 and AC-01947802.1 on the code that ships, and stops if a check fails. The code that ships is ctl at 8b04a9f, because main has no change outside `intent/` since ctl branched.
+
+AC-01947802.4 passes. At 18:31Z vc ran the installed 0.4.0 and 8b04a9f in adjacent pairs on rhadamanth's real config and Herdr: `cfg ls`, `cfg show` on each of the 13 listed targets, and `cfg discover --all --dry-run`. All 15 pairs exit 0 with the same output.
+
+AC-01947802.1 fails. vc made `~/Devel/scratch/herdrtool-live`, with a config for the space scratch/herdrtool-live, the role tabs s1 and s2, and `tabs: []`. The `cfg up` of 8b04a9f opened it at 18:33Z, with the shells t10b and t10c. It also moved the space matts@rhadamanth to place 1, because `up` sorts the spaces. Each ctl call named `--terminal t10b,t10c`, and `ctl ls` showed only those two.
+
+- From 18:34Z each recipe passed on both terminals: `stage claude`, `start`, `ls --json`, `message` with `--jobs 1`, the chain `compact then slash clear` with `--when idle`, and `exit`. After `exit`, `ls` showed the two shells again.
+- vc then ran `stage claude then start`, which passed. Then vc ran the chain `exit then stage claude then start then exit` with `--when idle`, to test `stage` right after `/exit`. t10c passed it. On t10b, `exit` passed with "Claude stopped; zsh runs now", and then `stage` failed with "the line is not on the screen after 30s". hc then showed claude-code in t10b, and its screen showed a new Claude session with `claude` in Claude's prompt line.
+- So `stage` typed into a running Claude, and ctl's help says that ctl never does that. Before its keys, `stage` checks only that hc names a shell. It then presses Ctrl+C, `clear`, Enter and the line. vc has not found what started the new Claude. In `stage`, ctl presses no Enter after the line, and the chain stopped at `stage` on t10b.
+- At 18:37:44Z and 18:37:47Z the two shells exited with code 0, and the space was gone from Herdr. vc sent nothing to them after 18:35Z, so someone else closed them.
+
+The cut stops here, by decision 13.

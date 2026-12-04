@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release, on hv's decision 13. Order: AC .4's cfg runs on the real config, AC .1's live run of each ctl recipe on scratch Claudes, then VERSION 0.5.0, the merge of ctl, tag v0.5.0, the push and the tap, and brew upgrade here for AC .2. The Desk routes AC .3.
+- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release, on hv's decision 13. AC .4 passed at 18:31Z. AC .1 failed at 18:36Z on scratch terminal t10b: stage typed its line into a new Claude, after exit had passed. So the cut stops, by decision 13, and waits for hv's word. The tap and brew steps also wait for the Desk's END of devbin-dc's brew run. (edited)
 
 ## TODO
 

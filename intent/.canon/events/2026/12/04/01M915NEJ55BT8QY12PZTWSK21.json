@@ -1,0 +1,16 @@
+{
+  "id": "01M915NEJ55BT8QY12PZTWSK21",
+  "ts": "2026-12-04T18:39:31.909Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release, on hv's decision 13. AC .4 passed at 18:31Z. AC .1 failed at 18:36Z on scratch terminal t10b: stage typed its line into a new Claude, after exit had passed. So the cut stops, by decision 13, and waits for hv's word. The tap and brew steps also wait for the Desk's END of devbin-dc's brew run."
+  }
+}

@@ -3,6 +3,7 @@
   "text": "Before the release, every ctl recipe passes a live run on scratch Claudes, on the code that ships.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "unsatisfied",
+    "note": "Failed on 2026-12-04 (design.md, The checks before the cut): on scratch terminal t10b, stage ran right after exit and typed its line into a new Claude that ran there. Each recipe passed in the first pass on both terminals. The cause is not found."
   }
 }
