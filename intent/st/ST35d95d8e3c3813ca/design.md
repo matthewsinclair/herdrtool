@@ -82,3 +82,5 @@ The tap's change is ready as 3726ccf in a clone at `~/Devel/scratch/homebrew-her
 On hv's decision 10, vc moved the config file in the three projects with no live seat: Conflab (886f1796), Gtools (8ec3618f) and Utilz (6ddd82ef). Each commit holds only the two paths, and line 1 names `herdrtool cfg`. None is pushed. Gtools keeps its untracked `docs/prez/`.
 
 Line 1 is a YAML comment. So herdrtool reads a file the same way when line 1 still has the old text.
+
+The Desk routed the other projects to their vcs. Laksa (81294c92f), Devbin (8829ad41) and Intent (63da49d65) are done. Laksa-dc takes the rename by `git reset --keep`, and Laksa-dc18 by a commit from laksa-dc. Laksa-dcp10 is a landed worktree that laksa-dc removes, so it drops out of `herdrtool cfg ls` on purpose. Step 6 then expects 13 spaces: the 14 of step 1 less Laksa-dcp10.
