@@ -1,0 +1,15 @@
+{
+  "id": "01M90PB98XXF4ZX5C3GQ54GA9M",
+  "ts": "2026-12-04T14:11:50.174Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST7a283c58654bba54/3d242c5c"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Fix the shell critic's findings in cfg"
+  }
+}

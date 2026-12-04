@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-_(none)_
+- ST7a283c58654bba54/3d242c5c: fix the shell critic's findings in cfg on branch ctl, for 0.5.0 (hv's decision 6). Each fault that vc reproduces gets a test that fails first; one suite run proves the batch.
 
 ## TODO
 
@@ -22,8 +22,7 @@ _(none)_
 ## Holds
 
 - ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. (edited)
-- cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds hv's ruling on where their fixes go: 0.5.0, 0.5.1, or an issue only. The Desk's bounce, which relays hv's word of 14:02Z, says that the Desk has put the question to hv. (edited)
-- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, hv's board holds a ruling on hold 4 (the cfg faults), and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show.
+- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, the cfg fixes (doing item, hv's decision 6) are on branch ctl, and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show. (edited)
 
 ## Watch-outs
 

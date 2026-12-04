@@ -1,0 +1,8 @@
+{
+  "id": "AC-3d242c5c.1",
+  "text": "cfg stops when a read fails, and never goes on with empty data. A failed roles_cmd, yq, herdr-app ls, hc get or hc exec stops the command with its reason and exit 1, and discover writes nothing after one. Each fault of this kind that vc reproduced has a test that failed before its fix.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

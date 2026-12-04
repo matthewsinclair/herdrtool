@@ -112,7 +112,8 @@
       "kind": "hold",
       "seq": 4,
       "text": "cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds hv's ruling on where their fixes go: 0.5.0, 0.5.1, or an issue only. The Desk's bounce, which relays hv's word of 14:02Z, says that the Desk has put the question to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T14:12:41.865Z",
       "recorded_at": "2026-12-04T11:13:39.590Z",
       "edited_at": "2026-12-04T14:06:28.265Z"
     },
@@ -120,9 +121,18 @@
       "node": "vc",
       "kind": "hold",
       "seq": 5,
-      "text": "ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, hv's board holds a ruling on hold 4 (the cfg faults), and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show.",
+      "text": "ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, the cfg fixes (doing item, hv's decision 6) are on branch ctl, and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show.",
       "state": "live",
-      "recorded_at": "2026-12-04T11:41:29.076Z"
+      "recorded_at": "2026-12-04T11:41:29.076Z",
+      "edited_at": "2026-12-04T14:12:41.980Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 3,
+      "text": "ST7a283c58654bba54/3d242c5c: fix the shell critic's findings in cfg on branch ctl, for 0.5.0 (hv's decision 6). Each fault that vc reproduces gets a test that fails first; one suite run proves the batch.",
+      "state": "live",
+      "recorded_at": "2026-12-04T14:12:41.881Z"
     }
   ],
   "sent": [],

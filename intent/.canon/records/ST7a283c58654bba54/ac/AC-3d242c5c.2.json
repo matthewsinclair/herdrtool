@@ -1,0 +1,8 @@
+{
+  "id": "AC-3d242c5c.2",
+  "text": "cfg keeps every value whole. A tab name or an argv word that holds a space reaches herdr-app as one word, and an empty value is not dropped. discover writes every value back unchanged, backslashes included, and finds a tab by its name, not by the text of its JSON. Each fault of this kind that vc reproduced has a test that failed before its fix.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

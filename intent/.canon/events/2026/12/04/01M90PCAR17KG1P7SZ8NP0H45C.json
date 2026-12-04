@@ -1,0 +1,15 @@
+{
+  "id": "01M90PCAR17KG1P7SZ8NP0H45C",
+  "ts": "2026-12-04T14:12:24.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.rescope",
+  "subject": {
+    "type": "wp",
+    "id": "ST7a283c58654bba54/3d242c5c"
+  },
+  "payload": {
+    "from": "S",
+    "to": "M"
+  }
+}

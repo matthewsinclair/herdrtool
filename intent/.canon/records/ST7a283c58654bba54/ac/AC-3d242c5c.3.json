@@ -1,0 +1,8 @@
+{
+  "id": "AC-3d242c5c.3",
+  "text": "Each concern in cfg has one home (IN-AG-HIGHLANDER-001, IN-AG-PFIC-001). Every verb reports a usage error through one helper, on stderr with exit 2. One filter turns a configured tab into an object, and one tilde_home shows every path in ~ form. Pure functions make discover's changes to the tab list, and discover_known only asks and writes. config_json takes its layers as arguments, and cfg reads a machine's home once for each run.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

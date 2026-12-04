@@ -1,0 +1,10 @@
+{
+  "id": "3d242c5c",
+  "origin": "01M90PB98XXF4ZX5C3GQ54GA9M",
+  "title": "Fix the shell critic's findings in cfg",
+  "scope": "M",
+  "status": "wip",
+  "objective": "Fix the findings that the shell critic made on cfg's code, lib/cfg.zsh and lib/common.zsh, for herdrtool 0.5.0, as hv's decision 6 rules. The usage-error finding that cfg shares with ctl is in scope too. Each fault that vc reproduces gets a test that fails before its fix. The criteria of this package name what the fixes must show, and design.md's As built section records each finding and its fix.",
+  "body": "",
+  "preamble": ""
+}
