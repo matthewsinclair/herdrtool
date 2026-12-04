@@ -93,4 +93,32 @@ molt-vc renamed `config/hrdrcfg` to `config/herdrtool` in Molt-matts (6232553), 
 
 ### Step 5
 
-hv was away from 15:45Z. hv gave decision 11 in vc's window just before 18:09Z, and step 2 closed. Step 5 is hv's next step. The tap it installs from is in place.
+hv was away from 15:45Z. hv gave decision 11 in vc's window just before 18:09Z, and step 2 closed.
+
+hv ran `brew uninstall hrdrcfg` in vc's window, which removed hrdrcfg 0.3.0. hv sent the next commands to vc as messages, and vc ran them: `brew untap matthewsinclair/hrdrcfg`, then `brew tap matthewsinclair/herdrtool`. The install then stopped, because this Homebrew refuses a formula from a tap that it does not trust. The plan did not have this step. vc's session refused `brew trust`. hv then sent vc `brew trust --formula matthewsinclair/herdrtool/herdrtool` and `brew install herdrtool`, and vc ran them. This trusts the one formula, the same way as hv's other formulae, eg `matthewsinclair/devbin/devbin`. By 18:16Z herdrtool 0.4.0 was installed, `brew test herdrtool` passed, and hrdrcfg was not on the PATH.
+
+hv then ran `molt upgrade && rm ~/.config/hrdrcfg`, as the Desk reported. Molt went from 1.5.4 to 1.5.5, and its herdr liberator linked `~/.config/herdrtool` to Molt-matts' `config/herdrtool`. At 18:21Z vc found the new link, and `~/.config/hrdrcfg` was gone.
+
+### Step 6
+
+vc ran `herdrtool cfg ls` on rhadamanth at 18:21Z, with herdrtool 0.4.0 from brew. It exited 0 and listed 13 lines:
+
+```
+open    devel/conflab                        ~/Devel/prj/Conflab
+open    devel/devbin                         ~/Devel/prj/Devbin
+open    devel/gtools                         ~/Devel/prj/Gtools
+open    devel/intent                         ~/Devel/prj/Intent
+open    devel/laksa                          ~/Devel/prj/Laksa
+open    devel/laksa                          ~/Devel/prj/Laksa-dc
+open    devel/laksa                          ~/Devel/prj/Laksa-dc18
+open    devel/molt                           ~/Devel/prj/Molt
+open    devel/utilz                          ~/Devel/prj/Utilz
+closed  estate                               ~/.config/herdrtool/spaces/estate.herdrtool
+open    matts@gyges                          ~/.config/herdrtool/spaces/matts@gyges.herdrtool
+open    matts@kovacs                         ~/.config/herdrtool/spaces/matts@kovacs.herdrtool
+open    matts@rhadamanth                     ~/.config/herdrtool/spaces/matts@rhadamanth.herdrtool
+```
+
+vc made the expected list from step 1's record: its lines less Laksa-dcp10, with each spaces/ file under `~/.config/herdrtool/spaces/` and with the suffix `.herdrtool`. The output is the same as that list, byte for byte. The 11 spaces, and the state of each, are the same as in step 1. The one line that is gone is Laksa-dcp10, a folder of devel/laksa that step 4 removed. So AC-b6a55f7f.1 is satisfied, and the window is closed.
+
+Step 7 comes after the window, and it is for rhadamanth-sysadm and the Desk.

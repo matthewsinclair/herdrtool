@@ -1,0 +1,15 @@
+{
+  "id": "01M914V489ZT35TZK2932AWXNB",
+  "ts": "2026-12-04T18:25:09.385Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST35d95d8e3c3813ca, the thread's close: until the Desk reports step 7 done (the memory notes of rhadamanth-sysadm and the Desk), and hv's choice on hold 6 is carried out, as that choice can change this thread's design record."
+  }
+}

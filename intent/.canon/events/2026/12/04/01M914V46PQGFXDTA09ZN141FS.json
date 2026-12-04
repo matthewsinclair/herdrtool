@@ -1,0 +1,16 @@
+{
+  "id": "01M914V46PQGFXDTA09ZN141FS",
+  "ts": "2026-12-04T18:25:09.334Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until hv gives the word for 0.5.0. The 0.4.0 window closed at 18:21Z. Branch ctl holds ctl and the cfg fixes (8b04a9f). Its criteria AC-01947802.1 to .4 say what the release must show: .1 and .4 are the live runs of ctl and cfg before the cut."
+  }
+}

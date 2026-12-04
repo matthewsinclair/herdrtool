@@ -3,6 +3,7 @@
   "text": "After the cut-over window, herdrtool cfg ls on rhadamanth lists the same spaces, open or closed, as hrdrcfg ls did before it.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "herdrtool cfg ls on rhadamanth at 18:21Z (herdrtool 0.4.0 from brew) lists the same 11 spaces, each open or closed as in step 1's hrdrcfg ls at 15:30Z. Its 13 lines equal step 1's 14 less Laksa-dcp10, which step 4 removed (design.md, Step 6) (vc, 2026-12-04)"
   }
 }

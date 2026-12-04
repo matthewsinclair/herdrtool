@@ -1,0 +1,14 @@
+{
+  "id": "01M914V0RK54JJ8Y0370MMASE1",
+  "ts": "2026-12-04T18:25:05.811Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST35d95d8e3c3813ca/AC-b6a55f7f.1"
+  },
+  "payload": {
+    "evidence": "herdrtool cfg ls on rhadamanth at 18:21Z (herdrtool 0.4.0 from brew) lists the same 11 spaces, each open or closed as in step 1's hrdrcfg ls at 15:30Z. Its 13 lines equal step 1's 14 less Laksa-dcp10, which step 4 removed (design.md, Step 6) (vc, 2026-12-04)"
+  }
+}
