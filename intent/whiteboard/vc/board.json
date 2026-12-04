@@ -74,10 +74,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 3,
-      "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2, devbin 0.1.40 and Molt 1.5.5 have ended (Molt 1.5.5 by hv's Molt decision 76), and hv gives the word for the window.",
+      "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z.",
       "state": "live",
       "recorded_at": "2026-12-04T08:30:59.827Z",
-      "edited_at": "2026-12-04T10:16:10.353Z"
+      "edited_at": "2026-12-04T11:38:43.271Z"
     },
     {
       "node": "vc",

@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2, devbin 0.1.40 and Molt 1.5.5 have ended (Molt 1.5.5 by hv's Molt decision 76), and hv gives the word for the window. (edited)
+- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. (edited)
 - cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes.
 
 ## Watch-outs
