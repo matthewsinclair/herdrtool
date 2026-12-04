@@ -1,0 +1,15 @@
+{
+  "id": "01M90RH2FMVHN9VEEBHFF1XPTZ",
+  "ts": "2026-12-04T14:49:56.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record has \"before Papillon 3.1\" (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041."
+  }
+}
