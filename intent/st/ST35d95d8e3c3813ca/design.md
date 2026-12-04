@@ -4,6 +4,8 @@ hv ruled on 2026-12-04: the rename ships alone as herdrtool 0.4.0, in one cut-ov
 
 ## In this repo
 
+vc committed this part as 270c296 on 2026-12-04, with no push.
+
 - `bin/hrdrcfg` becomes `bin/herdrtool`, and it takes a verb. Each verb has a short name and a long name:
   - `cfg` or `config`: today's commands, up, down, show, ls, sort, discover and init.
   - `ctl` or `control`: in 0.4.0 it stops with "ctl is not in this release" and exit code 2. ST7a283c58654bba54 builds it.
@@ -21,11 +23,16 @@ The release reads only the new names. So the release, the Molt-matts config and 
 
 The window opens on hv's word, after the cuts of Intent 3.6.2 and devbin 0.1.40 end: until each cut ends, no Intent or Devbin seat may write. The Desk says when both have ended, and routes each project's part to its vc.
 
-1. Before the window: vc builds and commits the rename here, with no push. Each Mac records the output of `hrdrcfg ls`. vc records rhadamanth's.
-2. In the window, on hv's word:
-   - hv pushes, tags v0.4.0, and renames the tap to matthewsinclair/homebrew-herdrtool. vc edits the tap's formula and README.
-   - molt-vc changes Molt-matts (config/herdrtool/, the suffix of the spaces/ files, gitignore_global and molt.toml) and Molt (liberators/herdr.sh, its bats test, README.md, CHANGELOG.md, intent/llm/MODULES.md and .herdrtool/dft.herdrtool).
-   - Each other project's vc moves `.hrdrcfg/dft.hrdrcfg` to `.herdrtool/dft.herdrtool`: Conflab, Devbin, Gtools, Intent, Laksa and Utilz. laksa-vc also moves the one in Laksa-dc, which is laksa-dc's worktree of Laksa.
-   - hv, on each Mac: uninstall hrdrcfg, untap the old tap, tap the new one, install herdrtool, and run Molt's herdr liberator to link `~/.config/herdrtool`.
-3. The window's check, on each Mac: `herdrtool cfg ls` lists the same spaces, open or closed, as the recorded `hrdrcfg ls`.
-4. After the window: each owner updates its notes. A Herdr space takes its new name at its next `herdrtool cfg up`.
+On rhadamanth, hrdrcfg is installed by brew from the tap matthewsinclair/hrdrcfg. Molt links its config only on rhadamanth: the herdr liberator is enabled only in rhadamanth's molt.toml, and gyges is later. The spaces on kovacs and gyges are built from rhadamanth, through `hc` and the `machine` key. So "each host" below means rhadamanth, and any other host where hv installed hrdrcfg by hand.
+
+1. Before the window: vc builds and commits the rename here, with no push. Each host records the output of `hrdrcfg ls`. vc records rhadamanth's.
+2. hv pushes, tags v0.4.0, and renames the tap to matthewsinclair/homebrew-herdrtool. vc edits the tap's formula and README.
+3. molt-vc changes Molt-matts and Molt:
+   - Molt-matts: config/hrdrcfg/ becomes config/herdrtool/, and spaces/*.hrdrcfg become spaces/*.herdrtool; config/git/gitignore_global lines 37 to 40 name `.herdrtool/*` and `!.herdrtool/dft.herdrtool`; instances/rhadamanth/molt.toml line 61.
+   - Molt: liberators/herdr.sh links `~/.config/herdrtool`, with its bats test, README.md, CHANGELOG.md and intent/llm/MODULES.md; and Molt's own `.herdrtool/dft.herdrtool`.
+4. Each other project's vc runs `git mv .hrdrcfg/dft.hrdrcfg .herdrtool/dft.herdrtool`, and changes "hrdrcfg" in the file's comment line to "herdrtool cfg": Conflab, Devbin, Gtools, Intent, Laksa and Utilz. laksa-vc also moves the one in Laksa-dc, which is laksa-dc's worktree of Laksa.
+5. hv, on each host: `brew uninstall hrdrcfg`, `brew untap matthewsinclair/hrdrcfg`, `brew tap matthewsinclair/herdrtool`, `brew install herdrtool`, then run Molt's herdr liberator.
+6. The window's check, on each host: `herdrtool cfg ls` lists the same spaces, open or closed, as the recorded `hrdrcfg ls`.
+7. After the window: each sysadm and the Desk update their own notes: rhadamanth-sysadm's memory (herdr-keys-and-spaces.md, ignore-dev-project-fleet-orders.md and emacs-not-in-herdr.md) and gladstone-desk's desk-notes.md. Archived notes stay as they are. A Herdr space takes its new name at its next `herdrtool cfg up`.
+
+The estate-fold skill names no hrdrcfg, so the window does not change it. Its scripts become calls to `herdrtool ctl` after 0.5.0, by the skill's owner. Its source is Molt-matts config/claude/skills/estate-fold.
