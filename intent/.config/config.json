@@ -1,14 +1,14 @@
 {
-  "intent_version": "3.6.1",
-  "project_name": "Herdrtool",
   "author": "matts",
-  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "backup": {
+    "schedule": "daily"
+  },
   "created": "2026-12-04T07:56:17.668Z",
   "intent_dir": "intent",
+  "intent_version": "3.6.2",
   "languages": [
     "shell"
   ],
-  "backup": {
-    "schedule": "daily"
-  }
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "project_name": "Herdrtool"
 }
