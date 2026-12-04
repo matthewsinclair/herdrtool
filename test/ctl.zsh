@@ -1,0 +1,186 @@
+# herdrtool's tests for ctl. test/run.zsh sources this file: it gives
+# $HERDRTOOL, $TMP, the check helpers, and the stand-in for hc with its term
+# helper. demo writes a fresh set of stand-in terminals for each group.
+
+# The caller's own terminal, so that no test depends on where it runs.
+export HC_TERMINAL_ID=t0
+
+# A config of its own: roles vc, cc and dc; one project; an exclude glob; and
+# one dialog that ctl may answer.
+C=$TMP/ctl
+mkdir -p $C/prj/Demo/.herdrtool $C/spaces
+export HERDRTOOL_CONFIG=$C/config.yaml HERDRTOOL_SPACES=$C/spaces
+cat >$HERDRTOOL_CONFIG <<EOF
+roles_cmd: printf 'vc\ncc\ndc\n'
+roots: [$C/prj]
+exclude: ['estate*']
+dialogs:
+  - name: remote control
+    match: Connect this session to Remote Control?
+    keys: [enter]
+EOF
+print -r -- 'space: devel/demo' >$C/prj/Demo/.herdrtool/dft.herdrtool
+print -r -- $'space: me@box\nmachine: box\nroles_cmd: ""\ntabs: [box-sysadm]' >$C/spaces/box.herdrtool
+
+# Claude at the seats vc, cc, dc and ic of devel/demo (ic is not a role in the
+# config), a shell, an excluded place, another machine, and the caller's own.
+demo() {
+  rm -f $STUB_HC/terms/*.json(N) $STUB_HC/calls
+  term t1 '{"where": "devel/demo / vc"}'
+  term t2 '{"where": "devel/demo / cc", "status": "done"}'
+  term t3 '{"where": "devel/demo / dc", "status": "working"}'
+  term t4 '{"where": "devel/demo / ic"}'
+  term t5 '{"where": "devel/demo / sh", "agent": "zsh", "status": null, "mode": "shell"}'
+  term t6 '{"where": "estate / estate-x"}'
+  term box/t7 '{"where": "me@box / box-sysadm"}'
+  term t0 '{"where": "devel/demo / 1"}'
+}
+# The terminals in a table, in its order.
+terms_of() { awk 'NR > 1 {print $3}' | paste -sd ' ' -; }
+# What ctl did to a terminal: each hc keys, send or label call that names it.
+acts() {
+  [[ -f $STUB_HC/calls ]] || return 0
+  jq -r --arg t $1 'select(.[0] | test("^(keys|send|label)$")) | select(index($t)) |
+    .[0] + " " + (.[index($t) + 1:] | join(" "))' $STUB_HC/calls | paste -sd '|' -
+}
+# The last line on a stand-in terminal's screen.
+screen_end() { $HERDRTOOL_HC read $1 | jq -r .text | tail -1; }
+# A run's JSON lines as "<terminal> <result>", joined.
+results() { jq -r '.terminal + " " + .result' | paste -sd '|' -; }
+
+# --- the verb ----------------------------------------------------------------
+
+$HERDRTOOL ctl >/dev/null 2>&1
+check "ctl: with no recipe, a usage error" 2 $?
+check "control is the long name of ctl" "$($HERDRTOOL ctl --help)" "$($HERDRTOOL control --help)"
+$HERDRTOOL ctl compact exit >/dev/null 2>&1
+check "ctl: two recipes need then between them" 2 $?
+$HERDRTOOL ctl ls then compact >/dev/null 2>&1
+check "ctl: ls stands alone" 2 $?
+$HERDRTOOL ctl dance >/dev/null 2>&1
+check "ctl: an unknown recipe is a usage error" 2 $?
+
+# --- the selection -------------------------------------------------------------
+
+demo
+check "ls: the Claude terminals here, less the excluded and the caller's own" "t2 t3 t4 t1" "$($HERDRTOOL ctl ls | terms_of)"
+check "ls --agent any: the shell too" "t2 t3 t4 t5 t1" "$($HERDRTOOL ctl ls --agent any | terms_of)"
+check "ls --machine: that machine's terminals" "box/t7" "$($HERDRTOOL ctl ls --machine box | terms_of)"
+check "ls --where: a zsh glob on the place" "t2" "$($HERDRTOOL ctl ls --where 'devel/demo / c*' | terms_of)"
+check "ls --role: a seat that the config lists as a role" "t1" "$($HERDRTOOL ctl ls --role vc | terms_of)"
+check "ls --role: a seat that the config does not list is left out" "" "$($HERDRTOOL ctl ls --role ic | terms_of)"
+check "--seat: a project's name finds its team through its config" "t1" "$($HERDRTOOL ctl ls --seat demo/vc | terms_of)"
+check "--seat: a Herdr space's name finds the team too" "t1" "$($HERDRTOOL ctl ls --seat devel/demo/vc | terms_of)"
+got=$($HERDRTOOL ctl ls --seat demo/ic 2>&1 >/dev/null); rc=$?
+check "--seat: a seat that is not a role is refused" "herdrtool ctl: devel/demo ic: ic is not a role in the config of devel/demo, exit 1" "$got, exit $rc"
+got=$($HERDRTOOL ctl ls --terminal t6 2>&1 >/dev/null)
+check "--terminal: an excluded place is refused" "herdrtool ctl: estate estate-x t6: the exclude glob estate* leaves it out" "$got"
+got=$($HERDRTOOL ctl ls --terminal t0 2>&1 >/dev/null)
+check "--terminal: the caller's own terminal is refused" "herdrtool ctl: devel/demo 1 t0: it is the caller's own terminal" "$got"
+print -r -- $'# a comment\n\ndevel/demo / c*' >$C/exclude
+check "--exclude-file: its globs leave places out" "t3 t4 t1" "$($HERDRTOOL ctl ls --exclude-file $C/exclude | terms_of)"
+check "--json: one object a line" "t2 t3 t4 t1" "$($HERDRTOOL ctl ls --json | jq -r .terminal | paste -sd ' ' -)"
+
+# --- compact -------------------------------------------------------------------
+
+demo
+out=$($HERDRTOOL ctl compact --terminal t1 --timeout 5 --json); rc=$?
+check "compact: passes on the Compacted line, exit 0" "ok, exit 0" "$(jq -r .result <<<$out), exit $rc"
+check "compact: types /compact, then Enter" "keys / c o m p a c t|keys enter" "$(acts t1)"
+out=$($HERDRTOOL ctl compact --terminal t3 --timeout 5 --json); rc=$?
+check "compact: a working Claude is refused, exit 1" "refused, exit 1" "$(jq -r .result <<<$out), exit $rc"
+check "compact: no key goes into a working Claude" "" "$(acts t3)"
+term t3 '{"where": "devel/demo / dc", "status": "working", "finish_on_wait": true}'
+out=$($HERDRTOOL ctl compact --terminal t3 --when idle --timeout 5 --json)
+check "compact --when idle: waits for Claude, then compacts" "ok" "$(jq -r .result <<<$out)"
+term t1 '{"where": "devel/demo / vc", "message_once": true}'
+out=$($HERDRTOOL ctl compact --terminal t1 --timeout 5 --json); rc=$?
+check "compact: a wait that a message ends does not fail it" "ok" "$(jq -r .result <<<$out)"
+
+# --- safety --------------------------------------------------------------------
+
+# Each of these shows Claude's prompt line, so the permission check alone refuses it.
+demo
+term t1 '{"where": "devel/demo / vc", "status": "blocked"}'
+term t2 '{"where": "devel/demo / cc", "lines": ["Bash command", "Do you want to proceed?"]}'
+out=$($HERDRTOOL ctl exit --terminal t1,t2 --json)
+check "hc shows blocked: refused" \
+  "refused: exit: a dialog waits for an answer (hc shows blocked), and ctl never answers it" \
+  "$(jq -r 'select(.terminal == "t1") | .result + ": " + .detail' <<<$out)"
+check "a permission prompt on the screen: refused" \
+  "refused: exit: a permission prompt is on the screen, and ctl never answers it" \
+  "$(jq -r 'select(.terminal == "t2") | .result + ": " + .detail' <<<$out)"
+check "a permission prompt: no key goes in" "" "$(acts t1)$(acts t2)"
+# Here the prompt shows in place of Claude's prompt line, as it does in Claude.
+term t3 '{"where": "devel/demo / dc", "status": "blocked", "dialog": "Bash command\nDo you want to proceed?\n❯ 1. Yes\n  2. No"}'
+out=$($HERDRTOOL ctl message hello --terminal t3 --json)
+check "message: refused at a permission prompt too, and nothing is sent" "refused:" "$(jq -r .result <<<$out):$(acts t3)"
+
+demo
+term t1 '{"where": "devel/demo / vc", "input": "half a thought"}'
+out=$($HERDRTOOL ctl slash in-session --terminal t1 --json)
+check "a draft in the prompt: refused, and it says why" \
+  "refused: slash /in-session: the prompt holds text, maybe a person's draft: half a thought" "$(jq -r '.result + ": " + .detail' <<<$out)"
+check "a draft in the prompt: no key goes in" "" "$(acts t1)"
+out=$($HERDRTOOL ctl stage 'echo hi' --terminal t2 --json)
+check "stage: never types a line into a running Claude" "refused:" "$(jq -r .result <<<$out):$(acts t2)"
+out=$($HERDRTOOL ctl exit --terminal t5 --json)
+check "exit: never types /exit into a shell" "refused:" "$(jq -r .result <<<$out):$(acts t5)"
+term t4 '{"where": "devel/demo / ic", "deaf": true}'
+out=$($HERDRTOOL ctl compact --terminal t4 --timeout 5 --json)
+check "the prompt does not show what ctl typed: it fails, and presses no Enter" \
+  "failed|keys / c o m p a c t" "$(jq -r .result <<<$out)|$(acts t4)"
+
+# --- slash ---------------------------------------------------------------------
+
+demo
+out=$($HERDRTOOL ctl slash in-session --terminal t2 --json)
+check "slash: Claude takes it" "ok" "$(jq -r .result <<<$out)"
+check "slash: types /<cmd> by keys, then Enter" "keys / i n - s e s s i o n|keys enter" "$(acts t2)"
+out=$($HERDRTOOL ctl slash in_session --terminal t1 --json)
+check "slash: a character hc keys cannot type is refused before any key" "refused:" "$(jq -r .result <<<$out):$(acts t1)"
+out=$($HERDRTOOL ctl slash rc --terminal t1 --json)
+check "slash: a dialog that config.yaml lists is answered" \
+  "ok: slash /rc: answered the dialog remote control; slash /rc: Claude took it" "$(jq -r '.result + ": " + .detail' <<<$out)"
+demo
+yq 'del(.dialogs)' $HERDRTOOL_CONFIG >$C/no-dialogs.yaml
+out=$(HERDRTOOL_CONFIG=$C/no-dialogs.yaml $HERDRTOOL ctl slash rc --terminal t1 --timeout 1 --json)
+check "slash: a dialog that config.yaml does not list is left alone, and the step fails" \
+  "failed|keys / r c|keys enter" "$(jq -r .result <<<$out)|$(acts t1)"
+
+# --- exit, stage and start -----------------------------------------------------
+
+demo
+out=$($HERDRTOOL ctl exit then stage 'intent claude start {role}' --terminal t1 --json)
+check "exit then stage: Claude stops, and the start line waits in the shell" "ok" "$(jq -r .result <<<$out)"
+check "exit, then stage: the keys, then the labels for start" \
+  "keys escape|keys / e x i t|keys enter|keys ctrl+c|keys c l e a r enter|keys i n t e n t space c l a u d e space s t a r t space v c|label herdrtool.staged=1 herdrtool.line=intent claude start vc" \
+  "$(acts t1)"
+check "stage: the line is on the screen, not run" "% intent claude start vc" "$(screen_end t1)"
+rm -f $STUB_HC/calls
+out=$($HERDRTOOL ctl start --json)
+check "start: takes the shell that stage left, and Claude runs" "t1 ok" "$(results <<<$out)"
+check "start: Enter, then the stage labels come off" "keys enter|label herdrtool.staged= herdrtool.line=" "$(acts t1)"
+out=$($HERDRTOOL ctl start --terminal t5 --json)
+check "start: a shell with no line from stage is refused" "refused:" "$(jq -r .result <<<$out):$(acts t5)"
+out=$($HERDRTOOL ctl stage 'intent claude start {role}' --terminal t5 --json)
+check "stage {role}: a seat that is not a role is refused before any key" "refused:" "$(jq -r .result <<<$out):$(acts t5)"
+
+# --- message, --dry-run and the table ------------------------------------------
+
+demo
+out=$($HERDRTOOL ctl message 'look at {team} now' --terminal t2 --json)
+check "message: delivered" "ok" "$(jq -r .result <<<$out)"
+check "message: hc send, with the fields filled in" "send look at devel/demo now" "$(acts t2)"
+
+demo
+out=$($HERDRTOOL ctl compact then slash in-session --dry-run --json); rc=$?
+check "--dry-run: a ready Claude would run the chain; a working one is refused, exit 1" \
+  "t2 would|t3 refused|t4 would|t1 would, exit 1" "$(results <<<$out), exit $rc"
+check "--dry-run: it says what would run" "would compact, then slash /in-session" "$(jq -r 'select(.terminal == "t1") | .detail' <<<$out)"
+check "--dry-run: no key goes in anywhere" "" "$(acts t1)$(acts t2)$(acts t3)$(acts t4)"
+
+demo
+check "the table: a header, then a line for each terminal" \
+  "TEAM        SEAT  TERMINAL  RESULT  DETAIL|devel/demo  cc    t2        ok      slash /in-session: Claude started a turn" \
+  "$($HERDRTOOL ctl slash in-session --terminal t2 | cut -c1-200 | paste -sd '|' -)"

@@ -3,7 +3,7 @@
 Tools for [Herdr](https://herdr.dev). Each tool is a verb, and each verb has a short name and a long one:
 
 - `herdrtool cfg` (or `config`) opens a Herdr space from its own config: one command builds the space and its tabs, another closes it. Keep only the spaces you are working in open, instead of every project at once. And when you change a space by hand in Herdr, `discover` offers to write the change back.
-- `herdrtool ctl` (or `control`) acts on many Herdr terminals with one command, for an LLM or a skill. It comes in a later release.
+- `herdrtool ctl` (or `control`) acts on many Herdr terminals with one command. It compacts a team of Claude Code sessions, gives them a slash command, stops them and starts them again, or sends them a message. It checks each terminal before it acts, and checks the result after. An LLM, a skill or a person can use it.
 
 ```
 $ cd ~/Devel/prj/Molt
@@ -43,6 +43,8 @@ Keys:
 - `roles_order`: roles to put first, in this order; any others follow in the order printed.
 - `tabs`: tabs after the roles. Each is a name (a shell in the root), or `{name, run, folder}`: `run` is a command line (split as the shell splits words; no pipes) or a list of words; `folder` is relative to the root, absolute, or `~/...`.
 - `roots`: folders `ls` and `discover --all` search for projects: each folder itself, and its children, that hold `.herdrtool/`.
+- `exclude`: for ctl, in `config.yaml` only. zsh globs that ctl matches against a terminal's place in Herdr, `<team> / <seat>`. ctl never acts on a terminal whose place matches one.
+- `dialogs`: for ctl, in `config.yaml` only. The dialogs that ctl may answer, as a list of `{name, match, keys}`. When the screen holds an entry's `match` text, ctl presses its `keys` (`hc keys` names, eg `enter`). Default: none.
 
 On another machine, a folder is the same path under that machine's home, so it must sit under `$HOME` here.
 
@@ -59,6 +61,89 @@ It writes `tabs` whole, because lists replace rather than merge: to `.herdrtool/
 
 `herdrtool cfg discover --all` does this for every open space, and offers a new `spaces/` file for an open space no config describes: its folder is its first tab's, its tabs are Herdr's, each with its folder where that differs. A tab's folder is where its shell is now, which for an agent started from somewhere else may not be where it belongs: read what it proposes.
 
+## ctl
+
+```
+$ herdrtool ctl ls                                # the Claude terminals on this machine
+$ herdrtool ctl compact --seat molt/vc            # compact one seat
+$ herdrtool ctl compact then slash in-session --where 'devel/*'
+$ herdrtool ctl exit then stage 'intent claude start {role}' --where 'devel/molt / *'
+$ herdrtool ctl start                             # press Enter where stage left a line
+$ herdrtool ctl message 'fold now' --where 'devel/molt / *' --when idle
+$ herdrtool ctl compact --dry-run                 # say what would happen; act on nothing
+```
+
+### Teams and seats
+
+Herdr shows each terminal's place as `<space> / <tab>`. ctl calls the space a team and the tab a seat. A seat is a role when the team's config lists it, through `roles_cmd`. `--seat` takes a team by one of three names: a project folder's name in lowercase (`molt`), a `spaces/` file's name, or the Herdr space (`devel/molt`).
+
+### Which terminals
+
+With no `--terminal` and no `--seat`, ctl takes every Claude Code terminal on this machine. For `start`, it takes each shell where `stage` typed a line. A selector narrows the set, and a terminal must match each selector that is given:
+
+| Selector                     | Takes                                                               |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `--terminal <t>[,<t>...]`    | these terminals: `t4q`, or `kovacs/t12` on another machine          |
+| `--seat <team>/<seat>[,...]` | these seats; each seat must be a role in its team's config          |
+| `--where <glob>`             | the terminals whose place, `<team> / <seat>`, matches this zsh glob |
+| `--role <role>[,...]`        | the seats that are this role in their team's config                 |
+| `--agent <name>\|any`        | the program that `hc ls` shows, or `any`                            |
+| `--machine <name>`           | that machine's terminals, in place of this machine's                |
+| `--exclude-file <file>`      | more globs to leave out, one a line                                 |
+
+`--agent` defaults to `claude-code`, or to a shell when the first recipe is `stage` or `start`. A terminal that `--terminal` or `--seat` names is taken whatever program it runs, and the recipe then checks the program.
+
+ctl never takes its caller's own terminal (`$HC_TERMINAL_ID`), or a terminal whose place matches a glob in `exclude` or in an `--exclude-file`. When `--terminal` or `--seat` names one of these, ctl refuses it and says why.
+
+### Recipes
+
+A recipe is one act on a terminal. Join recipes with `then`: each terminal runs them in order, and stops at the first one that is refused or fails. ctl works on 8 terminals at once (`--jobs <n>`).
+
+| Recipe           | Needs first                      | Does                                                            | Checks after                 | Limit |
+| ---------------- | -------------------------------- | --------------------------------------------------------------- | ---------------------------- | ----- |
+| `ls`             | nothing                          | lists the selected terminals, and acts on none                  |                              |       |
+| `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                              | Claude takes it              | 60 s  |
+| `compact`        | Claude, ready                    | types `/compact`, then presses Enter                            | the screen shows `Compacted` | 900 s |
+| `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter               | Claude has stopped           | 60 s  |
+| `stage <line>`   | a shell                          | presses Ctrl+C, runs `clear`, then types the line with no Enter | the line is on the screen    | 30 s  |
+| `start`          | a shell with a line from `stage` | presses Enter                                                   | Claude runs                  | 120 s |
+| `message <text>` | Claude                           | sends the text with `hc send`                                   | `hc` delivered it            | 120 s |
+
+Ready means that `hc ls` shows `idle` or `done`. ctl refuses a Claude that is not ready. With `--when idle`, it waits up to 900 s for Claude to be ready before each act. `--timeout <s>` sets every limit.
+
+A `<cmd>`, `<line>` or `<text>` can hold the fields `{terminal}`, `{team}`, `{seat}` and `{role}`. `{role}` is the seat, and ctl fills it in only where the team's config lists the seat as a role. So `stage 'intent claude start {role}'` stages each seat's own start line.
+
+`slash`, `compact`, `exit` and `stage` type with `hc keys`, which types only letters, digits, spaces and the marks `` - = [ ] \ ; ' , . / ` ``. ctl refuses a text with another character before it presses a key.
+
+`stage` and `start` work as a pair. `stage` types the line into the shell, does not press Enter, and puts the labels `herdrtool.staged` and `herdrtool.line` on the terminal. `start` presses Enter only in a labelled terminal whose screen still shows the line, and then takes the labels off. So `exit then stage` stops a team and leaves each start line ready, and a later `start` starts the team again.
+
+### Safety
+
+ctl does not act on a terminal when:
+
+- a permission prompt or another dialog waits for an answer: `hc` shows `blocked`, or the screen shows "Do you want to proceed?";
+- Claude's prompt line holds text, which can be a person's draft. Claude Code's greyed-out prompt suggestion is text on the screen too, so ctl refuses it in the same way;
+- the terminal runs the wrong program for the recipe. ctl never types `/exit` into a shell, and never types a line into a running Claude.
+
+Before it presses Enter, ctl checks that the prompt line holds exactly the text it typed. If it does not, ctl does not press Enter, and the step fails.
+
+ctl answers a dialog only when the screen holds the `match` text of an entry in `dialogs`. It then presses that entry's keys, at most once in each step. An entry has this shape:
+
+```yaml
+dialogs:
+  - name: a name for the result's detail
+    match: the exact words the dialog shows
+    keys: [enter]
+```
+
+ctl never answers a permission prompt. `--dry-run` checks what each terminal needs first, and says what ctl would do. It presses no key.
+
+### Output
+
+ctl prints a table with a line for each terminal: its team, seat, terminal, result and detail, sorted by team and seat. The result is `ok`, `refused` or `failed`, or `would` in a dry run. `ls` prints the team, seat, terminal, agent and status of each terminal, and puts each refusal on stderr. `--json` prints one JSON object a line in place of the table.
+
+The exit status is 0 when every terminal passes, 1 when a terminal is refused or fails, and 2 for a usage error.
+
 ## Example
 
 `~/.config/herdrtool/config.yaml`, with roles from [Intent](https://github.com/matthewsinclair/intent)'s whiteboard:
@@ -71,6 +156,7 @@ tabs:
   - name: outs
     run: intent expl outs
 roots: [~/Devel/prj, ~/Devel/client/acme, ~/Devel/client/acme/initiatives]
+exclude: ["estate/*", "matts@*"]
 ```
 
 `~/Devel/prj/Molt/.herdrtool/dft.herdrtool`:
@@ -79,7 +165,7 @@ roots: [~/Devel/prj, ~/Devel/client/acme, ~/Devel/client/acme/initiatives]
 space: devel/molt
 ```
 
-`herdrtool cfg up` in Molt then opens `devel/molt` with tabs `vc dc cc ac sh outs`, each a shell in the Molt root, and `outs` running `intent expl outs`.
+`herdrtool cfg up` in Molt then opens `devel/molt` with tabs `vc dc cc ac sh outs`, each a shell in the Molt root, and `outs` running `intent expl outs`. `herdrtool ctl` acts on the Claude terminals in those tabs, and never on a space whose name starts with `estate/` or `matts@`.
 
 `~/.config/herdrtool/spaces/matts@box.herdrtool`, a machine's agents:
 
@@ -96,7 +182,7 @@ tabs:
 
 ## Requirements
 
-zsh, [jq](https://jqlang.org), [yq](https://github.com/mikefarah/yq) v4, and Herdr's `herdr-app` and `hc` on `PATH`. `HERDRTOOL_HERDR`, `HERDRTOOL_HC`, `HERDRTOOL_CONFIG` and `HERDRTOOL_SPACES` name others.
+zsh, [jq](https://jqlang.org), [yq](https://github.com/mikefarah/yq) v4, and Herdr's `herdr-app` and `hc` on `PATH`. ctl was built against `hc` 0.1.23. `HERDRTOOL_HERDR`, `HERDRTOOL_HC`, `HERDRTOOL_CONFIG` and `HERDRTOOL_SPACES` name others.
 
 ## Tests
 
@@ -104,7 +190,7 @@ zsh, [jq](https://jqlang.org), [yq](https://github.com/mikefarah/yq) v4, and Her
 $ zsh test/run.zsh
 ```
 
-They run herdrtool against stand-ins for `herdr-app` and `hc`, and never touch a real window.
+They run herdrtool against stand-ins for `herdr-app` and `hc`, and never touch a real window or terminal. `test/cfg.zsh` holds the tests for cfg, and `test/ctl.zsh` the tests for ctl.
 
 ## Licence
 
