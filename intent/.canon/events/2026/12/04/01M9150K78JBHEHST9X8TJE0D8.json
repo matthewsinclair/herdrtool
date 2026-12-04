@@ -1,0 +1,15 @@
+{
+  "id": "01M9150K78JBHEHST9X8TJE0D8",
+  "ts": "2026-12-04T18:28:08.552Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window just before 18:28Z on 2026-12-04, to vc directly, as a choice among vc's options; hv's choice: \"Release it now (Recommended)\". The question, in vc's words: \"Hold 5, the herdrtool 0.5.0 release: branch ctl adds `herdrtool ctl` and the cfg fixes (8b04a9f). Its push, tag and brew release need your word. It pushes main, so it comes after the hold 6 choice. What do I do?\" The option, in vc's words: \"vc runs the two checks that must pass before the cut: cfg ls, show and discover --dry-run on your real config (AC .4, reads only), and each ctl recipe on scratch Claudes in ~/Devel/scratch (AC .1). If both pass, vc sets VERSION to 0.5.0, merges ctl, tags v0.5.0, pushes, updates the tap and runs brew upgrade here (AC .2). The Desk routes AC .3, the exclude list in Molt-matts' config.yaml. vc stops if a check fails.\" For Herdrtool: hold 5 is released, and vc runs the 0.5.0 release (ST7a283c58654bba54/01947802) in that order, after hold 6's push."
+  }
+}

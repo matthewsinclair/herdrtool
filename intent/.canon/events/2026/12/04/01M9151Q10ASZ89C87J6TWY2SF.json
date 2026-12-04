@@ -1,0 +1,16 @@
+{
+  "id": "01M9151Q10ASZ89C87J6TWY2SF",
+  "ts": "2026-12-04T18:28:45.217Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 6,
+    "text": "The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record named a client release (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041."
+  }
+}

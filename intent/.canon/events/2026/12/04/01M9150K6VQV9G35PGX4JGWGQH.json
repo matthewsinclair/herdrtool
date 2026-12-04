@@ -1,0 +1,15 @@
+{
+  "id": "01M9150K6VQV9G35PGX4JGWGQH",
+  "ts": "2026-12-04T18:28:08.539Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window just before 18:28Z on 2026-12-04, to vc directly, as a choice among vc's options; hv's choice: \"Edit the tree, then push (Recommended)\". The question was vc's hold 6: what vc does before main's next push, as two client names are on Herdrtool's public repo, one in the current tree's design record since today's push and one in history only, since hrdrcfg 0.1.0. The other options were to also rewrite main since 29d7ebc, to rewrite all history, and to leave it and push main. For Herdrtool: vc rewords the design line and vc's own hold so that they name no client, commits, and pushes main to both remotes. History keeps both names."
+  }
+}

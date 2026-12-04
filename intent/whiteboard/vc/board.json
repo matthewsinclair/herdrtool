@@ -140,9 +140,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 6,
-      "text": "The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record has \"before Papillon 3.1\" (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041.",
+      "text": "The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record named a client release (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041.",
       "state": "live",
-      "recorded_at": "2026-12-04T14:49:56.980Z"
+      "recorded_at": "2026-12-04T14:49:56.980Z",
+      "edited_at": "2026-12-04T18:28:45.217Z"
     },
     {
       "node": "vc",
