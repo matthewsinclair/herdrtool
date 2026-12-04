@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "907d54d9-6340-4fd2-956d-e140a3b3ad86",
-    "heartbeat_at": "2026-12-04T11:41:29.092Z",
+    "session_id": "a032e0a8-20cb-43e0-9502-6482dd260c94",
+    "heartbeat_at": "2026-12-04T14:06:28.328Z",
     "status": "active",
-    "focus": "ctl build done (WP c6a6d089, 104 tests pass, on branch ctl); 0.5.0 waits on the window, hv's cfg ruling and hv's word",
+    "focus": "0.4.0 window waits on devbin's cut and hv's word; cfg-faults question (hold 4) is with hv through the Desk; 0.5.0 after both; ctl done on branch ctl at 8092377",
     "claims": [
       "ST35d95d8e3c3813ca",
       "ST7a283c58654bba54"
@@ -111,9 +111,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 4,
-      "text": "cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes.",
+      "text": "cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds hv's ruling on where their fixes go: 0.5.0, 0.5.1, or an issue only. The Desk's bounce, which relays hv's word of 14:02Z, says that the Desk has put the question to hv.",
       "state": "live",
-      "recorded_at": "2026-12-04T11:13:39.590Z"
+      "recorded_at": "2026-12-04T11:13:39.590Z",
+      "edited_at": "2026-12-04T14:06:28.265Z"
     },
     {
       "node": "vc",

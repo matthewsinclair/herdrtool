@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 907d54d9-6340-4fd2-956d-e140a3b3ad86
-heartbeat_at: 2026-12-04 11:41Z
+session_id: a032e0a8-20cb-43e0-9502-6482dd260c94
+heartbeat_at: 2026-12-04 14:06Z
 status: active
-focus: "ctl build done (WP c6a6d089, 104 tests pass, on branch ctl); 0.5.0 waits on the window, hv's cfg ruling and hv's word"
+focus: "0.4.0 window waits on devbin's cut and hv's word; cfg-faults question (hold 4) is with hv through the Desk; 0.5.0 after both; ctl done on branch ctl at 8092377"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. (edited)
-- cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes.
+- cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds hv's ruling on where their fixes go: 0.5.0, 0.5.1, or an issue only. The Desk's bounce, which relays hv's word of 14:02Z, says that the Desk has put the question to hv. (edited)
 - ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, hv's board holds a ruling on hold 4 (the cfg faults), and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show.
 
 ## Watch-outs
