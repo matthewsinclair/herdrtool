@@ -2,7 +2,7 @@
 wp_id: WP-c6a6
 title: Build herdrtool ctl to the design
 scope: L
-status: WIP
+status: Done
 ---
 
 # WP-c6a6: Build herdrtool ctl to the design

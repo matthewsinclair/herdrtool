@@ -1,0 +1,9 @@
+{
+  "id": "AC-c6a6d089.1",
+  "text": "herdrtool ctl works as the As built section of design.md says: the recipes ls, slash, compact, exit, stage, start and message, chained with then; the selectors; --when idle, --dry-run, --json, --jobs and --timeout; and the exit status. test/ctl.zsh tests each one against the hc stand-in.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "test/run.zsh, which holds test/ctl.zsh: 104 passed, 0 failed, on branch ctl at 8092377; a live run on scratch Claudes passed every recipe at f10594a (vc, 2026-12-04)"
+  }
+}

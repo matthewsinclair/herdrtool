@@ -1,0 +1,9 @@
+{
+  "id": "AC-c6a6d089.2",
+  "text": "ctl keeps its safety rules. It never answers a permission prompt, never types /exit into a shell, and never types a line into a running Claude. It answers only a dialog that config.yaml lists. It never takes its caller's own terminal or an excluded place. It refuses a draft in Claude's prompt line (hv's decision 4). An hc answer that ctl cannot read fails the step, and never passes it.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "test/run.zsh: 104 passed, 0 failed, on branch ctl at 8092377; each safety test failed when vc broke its rule in a scratch copy; the hc stand-in that drops Enter and puts a notice on stderr gives failed, not ok (vc, 2026-12-04)"
+  }
+}

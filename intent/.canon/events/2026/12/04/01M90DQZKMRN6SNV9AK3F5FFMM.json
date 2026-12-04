@@ -1,0 +1,15 @@
+{
+  "id": "01M90DQZKMRN6SNV9AK3F5FFMM",
+  "ts": "2026-12-04T11:41:29.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, hv's board holds a ruling on hold 4 (the cfg faults), and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-01947802.1",
+  "text": "Before the release, every ctl recipe passes a live run on scratch Claudes, on the code that ships.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

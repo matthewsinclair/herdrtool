@@ -1,0 +1,14 @@
+{
+  "id": "01M90DQFXN827X5VASZQXXPDYR",
+  "ts": "2026-12-04T11:41:13.014Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-c6a6d089.2"
+  },
+  "payload": {
+    "evidence": "test/run.zsh: 104 passed, 0 failed, on branch ctl at 8092377; each safety test failed when vc broke its rule in a scratch copy; the hc stand-in that drops Enter and puts a notice on stderr gives failed, not ok (vc, 2026-12-04)"
+  }
+}

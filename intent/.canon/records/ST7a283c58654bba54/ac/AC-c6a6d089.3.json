@@ -1,0 +1,9 @@
+{
+  "id": "AC-c6a6d089.3",
+  "text": "README.md documents ctl in full: its recipes, selectors, fields, safety rules, output and config keys (hv's TODO, 2026-12-04).",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "README.md on branch ctl at 3695e05: the ctl sections, the config keys exclude and dialogs, and the exit status; prettier passes (vc, 2026-12-04)"
+  }
+}

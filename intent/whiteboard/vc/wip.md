@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 907d54d9-6340-4fd2-956d-e140a3b3ad86
-heartbeat_at: 2026-12-04 11:13Z
+heartbeat_at: 2026-12-04 11:41Z
 status: active
-focus: "ctl built on branch ctl (8092377, 104 tests pass); the cfg faults wait on hv's ruling; the 0.4.0 window waits on the cuts and hv"
+focus: "ctl build done (WP c6a6d089, 104 tests pass, on branch ctl); 0.5.0 waits on the window, hv's cfg ruling and hv's word"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. The build and the fixes for the critic's ctl findings are committed (8092377; 104 tests pass). Next: the thread's acceptance criteria. Intent verbs run only in the main checkout. (edited)
+_(none)_
 
 ## TODO
 
@@ -23,6 +23,7 @@ _(none)_
 
 - ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. (edited)
 - cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes.
+- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, hv's board holds a ruling on hold 4 (the cfg faults), and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show.
 
 ## Watch-outs
 

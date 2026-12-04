@@ -1,0 +1,14 @@
+{
+  "id": "01M90DQFY4AZDS7F1STMDBDHXN",
+  "ts": "2026-12-04T11:41:13.029Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-c6a6d089.3"
+  },
+  "payload": {
+    "evidence": "README.md on branch ctl at 3695e05: the ctl sections, the config keys exclude and dialogs, and the exit status; prettier passes (vc, 2026-12-04)"
+  }
+}

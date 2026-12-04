@@ -1,0 +1,14 @@
+{
+  "id": "01M90DQFYMNGBG9EZ1XR53MHBJ",
+  "ts": "2026-12-04T11:41:13.044Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-c6a6d089.4"
+  },
+  "payload": {
+    "evidence": "commits 3695e05 and 8092377 on branch ctl, each fix with a test that failed first; the cfg findings are vc's hold 4, for hv's ruling (vc, 2026-12-04)"
+  }
+}

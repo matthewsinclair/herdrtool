@@ -3,7 +3,7 @@
   "origin": "01M902GX29JZPGZZPG1B677XVM",
   "title": "Build herdrtool ctl to the design",
   "scope": "L",
-  "status": "wip",
+  "status": "done",
   "objective": "Build `herdrtool ctl` to this thread's design.md: its selectors, recipes, safety rules and output, with tests against a stand-in for `hc`.",
   "body": "",
   "preamble": ""
