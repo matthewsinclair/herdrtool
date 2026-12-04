@@ -21,19 +21,19 @@ vc committed this part as 270c296 on 2026-12-04, with no push.
 
 The release reads only the new names. So the release, the Molt-matts config and the 8 projects change in one window. hv agreed this order on 2026-12-04.
 
-The window opens on hv's word, after the cuts of Intent 3.6.2 and devbin 0.1.40 end: until each cut ends, no Intent or Devbin seat may write. The Desk says when both have ended, and routes each project's part to its vc.
+The window opens on hv's word, after the cuts of Intent 3.6.2 and devbin 0.1.40 end: until each cut ends, no Intent or Devbin seat may write. It also waits for the cut of Molt 1.5.5, below. The Desk says when the cuts have ended, and routes each project's part to its vc.
 
-Step 5 also depends on a Molt release. molt-vc found this on 2026-12-04, and the Desk relayed it. rhadamanth runs Molt from brew, and the installed herdr liberator links `~/.config/hrdrcfg` by name. So `molt upgrade` makes the new link only when the installed Molt has the liberator change of step 3. molt-vc puts to hv: cut Molt 1.5.5 with that change after devbin's cut, and run one `molt upgrade` in the window, after the brew swap. hv rules on this in molt-vc's window.
+Step 5 depends on a Molt release. rhadamanth runs Molt from brew, and the installed herdr liberator links `~/.config/hrdrcfg` by name. So `molt upgrade` makes the new link only when the installed Molt has the liberator change. molt-vc found this on 2026-12-04. hv ruled on it in molt-vc's window, as Molt's decision 76: Molt cuts 1.5.5, with the liberator change, after devbin's cut and before Papillon 3.1. In the window, after the brew swap, hv runs one `molt upgrade`.
 
 hrdrcfg is installed only on rhadamanth, by brew from the tap matthewsinclair/hrdrcfg. kovacs and gyges have no hrdrcfg on the PATH and no `~/.config/hrdrcfg` (vc checked by ssh on 2026-12-04). Molt links the config only on rhadamanth: the herdr liberator is enabled only in rhadamanth's molt.toml, and gyges is later. The spaces on kovacs and gyges are built from rhadamanth, through `hc` and the `machine` key. So steps 1, 5 and 6 run on rhadamanth only.
 
 1. Before the window: vc builds and commits the rename here, with no push. vc records the output of `hrdrcfg ls` on rhadamanth.
 2. hv pushes, tags v0.4.0, and renames the tap to matthewsinclair/homebrew-herdrtool. vc edits the tap's formula and README.
-3. molt-vc changes Molt-matts and Molt:
+3. After step 1, molt-vc changes Molt-matts and Molt's own space file:
    - Molt-matts: `config/hrdrcfg/` becomes `config/herdrtool/`, and `spaces/*.hrdrcfg` become `spaces/*.herdrtool`; `config/git/gitignore_global` lines 37 to 40 name `.herdrtool/*` and `!.herdrtool/dft.herdrtool`; `instances/rhadamanth/molt.toml` line 61.
-   - Molt: liberators/herdr.sh links `~/.config/herdrtool`, with its bats test, README.md, CHANGELOG.md and intent/llm/MODULES.md; and Molt's own `.herdrtool/dft.herdrtool`.
-4. Each other project's vc runs `git mv .hrdrcfg/dft.hrdrcfg .herdrtool/dft.herdrtool`, and changes "hrdrcfg" in the file's comment line to "herdrtool cfg": Conflab, Devbin, Gtools, Intent, Laksa and Utilz. laksa-vc also moves the one in Laksa-dc, which is laksa-dc's worktree of Laksa.
-5. hv, on rhadamanth: `brew uninstall hrdrcfg`, `brew untap matthewsinclair/hrdrcfg`, `brew tap matthewsinclair/herdrtool` and `brew install herdrtool`. Then hv runs the herdr liberator of a Molt that has the change of step 3: on molt-vc's proposal, one `molt upgrade` to Molt 1.5.5.
+   - Molt: its own `.herdrtool/dft.herdrtool`. The liberator change is not in the window: `liberators/herdr.sh` links `~/.config/herdrtool`, with its bats test, README.md, CHANGELOG.md and intent/llm/MODULES.md, in Molt 1.5.5.
+4. Each other project's vc runs `git mv .hrdrcfg/dft.hrdrcfg .herdrtool/dft.herdrtool`, and changes "hrdrcfg" in the file's comment line to "herdrtool cfg": Conflab, Devbin, Gtools, Intent, Laksa and Utilz. laksa-vc also moves the ones in two worktrees of Laksa: Laksa-dc, which is laksa-dc's, and Laksa-dc18, on branch dc-18.
+5. hv, on rhadamanth: `brew uninstall hrdrcfg`, `brew untap matthewsinclair/hrdrcfg`, `brew tap matthewsinclair/herdrtool` and `brew install herdrtool`. Then hv runs one `molt upgrade`, which asks for sudo once, and removes the old `~/.config/hrdrcfg` link by hand.
 6. The window's check, on rhadamanth: `herdrtool cfg ls` lists the same spaces, open or closed, as the recorded `hrdrcfg ls`.
 7. After the window:
    - rhadamanth-sysadm updates its memory notes herdr-keys-and-spaces.md, ignore-dev-project-fleet-orders.md and emacs-not-in-herdr.md.

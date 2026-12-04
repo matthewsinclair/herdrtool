@@ -1,0 +1,16 @@
+{
+  "id": "01M908VRVH838GYATYGH8M5CZ3",
+  "ts": "2026-12-04T10:16:10.353Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 3,
+    "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2, devbin 0.1.40 and Molt 1.5.5 have ended (Molt 1.5.5 by hv's Molt decision 76), and hv gives the word for the window."
+  }
+}

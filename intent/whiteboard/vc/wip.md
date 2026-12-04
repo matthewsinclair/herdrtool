@@ -22,7 +22,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## Holds
 
-- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, a Molt with the herdr liberator change is cut (molt-vc proposes Molt 1.5.5, and hv rules on it in molt-vc's window), and hv gives the word for the window. (edited)
+- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2, devbin 0.1.40 and Molt 1.5.5 have ended (Molt 1.5.5 by hv's Molt decision 76), and hv gives the word for the window. (edited)
 
 ## Watch-outs
 
