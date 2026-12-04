@@ -3,6 +3,7 @@
   "text": "Each concern in cfg has one home (IN-AG-HIGHLANDER-001, IN-AG-PFIC-001). Every verb reports a usage error through one helper, on stderr with exit 2. One filter turns a configured tab into an object, and one tilde_home shows every path in ~ form. Pure functions make discover's changes to the tab list, and discover_known only asks and writes. config_json takes its layers as arguments, and cfg reads a machine's home once for each run.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "commit 8b04a9f on branch ctl: usage_error, cfg_tabs and tilde_home each have one home; tabs_add, tabs_remove, tabs_open_order and tabs_order are pure jq functions; config_json takes its layers; machine_home keeps a machine's home for the run. The tests for usage errors on stderr with exit 2, a path beside the home folder, one hc exec for each machine, and roots from config.yaml alone failed in the red run and pass now. design.md, cfg's critic pass (vc, 2026-12-04)"
   }
 }

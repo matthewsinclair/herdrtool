@@ -3,6 +3,7 @@
   "text": "cfg stops when a read fails, and never goes on with empty data. A failed roles_cmd, yq, herdr-app ls, hc get or hc exec stops the command with its reason and exit 1, and discover writes nothing after one. Each fault of this kind that vc reproduced has a test that failed before its fix.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "commit 8b04a9f on branch ctl. The tests for a failed roles_cmd, a config and a spaces/ file that yq cannot read, a failed herdr-app ls, hc get and hc exec, an answer cfg cannot read, and a folder outside $HOME each failed in the red run and pass now. test/run.zsh: 131 passed, 0 failed at 8b04a9f (vc, 2026-12-04)"
   }
 }

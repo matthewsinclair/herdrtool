@@ -2,7 +2,7 @@
 wp_id: WP-3d24
 title: Fix the shell critic's findings in cfg
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-3d24: Fix the shell critic's findings in cfg

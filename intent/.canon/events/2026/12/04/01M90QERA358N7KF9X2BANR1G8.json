@@ -1,0 +1,14 @@
+{
+  "id": "01M90QERA358N7KF9X2BANR1G8",
+  "ts": "2026-12-04T14:31:12.452Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-3d242c5c.3"
+  },
+  "payload": {
+    "evidence": "commit 8b04a9f on branch ctl: usage_error, cfg_tabs and tilde_home each have one home; tabs_add, tabs_remove, tabs_open_order and tabs_order are pure jq functions; config_json takes its layers; machine_home keeps a machine's home for the run. The tests for usage errors on stderr with exit 2, a path beside the home folder, one hc exec for each machine, and roots from config.yaml alone failed in the red run and pass now. design.md, cfg's critic pass (vc, 2026-12-04)"
+  }
+}

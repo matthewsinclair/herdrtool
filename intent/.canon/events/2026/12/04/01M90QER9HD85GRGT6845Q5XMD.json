@@ -1,0 +1,14 @@
+{
+  "id": "01M90QER9HD85GRGT6845Q5XMD",
+  "ts": "2026-12-04T14:31:12.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-3d242c5c.2"
+  },
+  "payload": {
+    "evidence": "commit 8b04a9f on branch ctl. The tests for a tab name and an argv word that hold a space, a value with a backslash and a tab name with a quote failed in the red run, and a probe on the old code showed the empty argv word; each passes now. test/run.zsh: 131 passed, 0 failed at 8b04a9f (vc, 2026-12-04)"
+  }
+}

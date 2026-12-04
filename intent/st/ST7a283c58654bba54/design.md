@@ -87,3 +87,18 @@ vc built ctl on the branch `ctl`, for herdrtool 0.5.0. This section says where t
 - A zsh error in a worker gives a failed result that says so. The worker's EXIT trap writes it.
 - `cmd_ctl` calls one function for each step (IN-AG-THIN-COORD-001). `ctl_why` holds the rules of the selection, and reads no terminal.
 - The live run found two races, and a wait in zsh fixed each of them. So vc does not bring Rust back to hv now.
+
+## cfg's critic pass, 2026-12-04
+
+hv's decision 6 put the fixes of the shell critic's findings in cfg into 0.5.0. vc made them on branch `ctl` as 8b04a9f, in package 3d242c5c. This section lists each finding and its fix.
+
+- A failed read went on with empty data. err_return does not see the status of a `for` word list, a nested `$(...)`, a `local x=$(...)`, or an earlier substitution in an array assignment. Each substitution is now an assignment on its own line. Each read of roles_cmd, yq, herdr-app or hc stops cfg with exit 1 and a reason. The reads were in tabs_jsonl, all_targets, space_orders, cmd_ls, cmd_discover, sort_spaces, space_file, load_space, running_tabs and terminal_cwd.
+- `discover --yes` could empty a user's tab file. A failed running_tabs left no open tabs, so every configured tab looked closed. discover now stops before it asks.
+- `up` split a tab name or an argv word that holds a space, dropped an empty argv word, and passed an empty folder when on_machine failed. Each value is now quoted, `"${args[@]}"` keeps an empty word, and `up` resolves every folder before its first call to herdr-app.
+- `print -l` without `-r` changed each backslash in the JSON that discover wrote back. discover now changes the tab list only through jq, and finds a tab by its name, not by the text of its JSON.
+- discover_new's `A && B || C` gave `folder: ~` when hc could not reach the machine. It is an `if` now, and machine_home stops cfg first.
+- Each concern has one home. usage_error in lib/common.zsh reports a usage error for every verb, on stderr with exit 2; `cfg discover --to x` exited 1 before. cfg_tabs is the one tab filter. tilde_home, with an optional home, replaces five copies of the `~` form, two of which did not check for the `/` after the home.
+- PFIC: tabs_add, tabs_remove, tabs_open_order and tabs_order are pure jq functions on the tab list. discover_known asks and writes.
+- config_json takes its layers as arguments. all_targets passes none, so a project's own `roots` no longer changes what the sort after `up` sees.
+- The REMOTE_HOME cache never kept a value, because remote_home ran inside `$(...)`. machine_home runs in the main shell, so cfg asks hc for a machine's home once in a run.
+- test/cfg.zsh has 27 new tests. test/run.zsh gives 131 passed, 0 failed at 8b04a9f.

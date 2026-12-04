@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a032e0a8-20cb-43e0-9502-6482dd260c94
-heartbeat_at: 2026-12-04 14:06Z
+heartbeat_at: 2026-12-04 14:31Z
 status: active
-focus: "0.4.0 window waits on devbin's cut and hv's word; cfg-faults question (hold 4) is with hv through the Desk; 0.5.0 after both; ctl done on branch ctl at 8092377"
+focus: "cfg fixes done on branch ctl (8b04a9f, 131 tests pass); 0.4.0 window waits on devbin's cut and hv's word; 0.5.0 after it, on hv's word"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/3d242c5c: fix the shell critic's findings in cfg on branch ctl, for 0.5.0 (hv's decision 6). Each fault that vc reproduces gets a test that fails first; one suite run proves the batch.
+_(none)_
 
 ## TODO
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. (edited)
-- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed, the cfg fixes (doing item, hv's decision 6) are on branch ctl, and hv gives the word for 0.5.0. Its criteria AC-01947802.1 to .3 say what the release must show. (edited)
+- ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed and hv gives the word for 0.5.0. Branch ctl holds ctl and the cfg fixes (8b04a9f). Its criteria AC-01947802.1 to .4 say what the release must show: .1 and .4 are the live runs of ctl and cfg before the cut. (edited)
 
 ## Watch-outs
 
