@@ -1,0 +1,15 @@
+{
+  "id": "01M9141ZVC33H7DEREQQBVP17R",
+  "ts": "2026-12-04T18:11:25.676Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window just before 18:09Z on 2026-12-04, to vc directly; hv's words: \"ok  do the tap rename\". It answers vc's question on the part of step 2 that vc's session refused: hv runs the four commands that rename the tap and push 3726ccf, or hv tells vc to run them. For Herdrtool: vc renames the GitHub tap repo homebrew-hrdrcfg to homebrew-herdrtool, sets its description to \"Homebrew tap for herdrtool\", points the clone at the new name, and pushes 3726ccf. Step 2 of the cut-over window (ST35d95d8e3c3813ca/b6a55f7f) is then done."
+  }
+}

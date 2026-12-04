@@ -1,0 +1,16 @@
+{
+  "id": "01M91422PG0XHNQ982NV696RRB",
+  "ts": "2026-12-04T18:11:28.592Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Done: steps 1 to 4. Step 2 closed by 18:10Z on hv's decision 11: the tap is matthewsinclair/homebrew-herdrtool, and its main is 3726ccf. Waiting for hv: step 5 on rhadamanth. Then vc's check in step 6, which expects 13 spaces."
+  }
+}

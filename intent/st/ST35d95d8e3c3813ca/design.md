@@ -75,7 +75,7 @@ Step 4 names each project's own vc. Conflab, Gtools and Utilz have no live seat 
 
 vc pushed main and branch ctl before the window, on hv's decision 7. On hv's decision 9, vc tagged v0.4.0 on 270c296 at 15:41Z and pushed the tag to both remotes. GitHub resolves the tag to 270c2960a919b70ce6a333004fba5477eeb06f7a, the revision in the tap's formula.
 
-The tap's change is ready as 3726ccf in a clone at `~/Devel/scratch/homebrew-herdrtool`. `Formula/herdrtool.rb` takes the place of `Formula/hrdrcfg.rb`, and the README names the new tap. vc's session refused the command that renames the tap repo and pushes 3726ccf, so that part is with hv.
+The tap's change is ready as 3726ccf in a clone at `~/Devel/scratch/homebrew-herdrtool`. `Formula/herdrtool.rb` takes the place of `Formula/hrdrcfg.rb`, and the README names the new tap. vc's session refused the command that renames the tap repo and pushes 3726ccf, so that part went to hv. On hv's decision 11, vc ran it. By 18:10Z the tap was `matthewsinclair/homebrew-herdrtool`, with the description "Homebrew tap for herdrtool", and its main was 3726ccf. Its two files have the same blobs as the clone. GitHub redirects the old name to the new one. Step 2 is done.
 
 ### Step 4
 
@@ -93,4 +93,4 @@ molt-vc renamed `config/hrdrcfg` to `config/herdrtool` in Molt-matts (6232553), 
 
 ### Step 5
 
-hv was away from 15:45Z. So step 5 and the rest of step 2 wait for hv's return.
+hv was away from 15:45Z. hv gave decision 11 in vc's window just before 18:09Z, and step 2 closed. Step 5 is hv's next step. The tap it installs from is in place.

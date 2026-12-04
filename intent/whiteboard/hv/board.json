@@ -107,6 +107,14 @@
       "text": "hv, in the Desk's window at 15:38Z on 2026-12-04, relayed by the Desk; hv's words: \"herdrtool-vc (Recommended)\". The question, in the Desk's words: \"Herdrtool window, step 4: Conflab, Gtools and Utilz have no live seat to rename their .hrdrcfg/dft.hrdrcfg file. Without the rename, herdrtool cfg ls misses those spaces. Who does it?\" The option, in the Desk's words: git mv and line 1 in each, one commit of the two paths per repo, no push, Gtools' untracked docs/prez/ and its 7 commits left alone. For Herdrtool: vc makes the three changes.",
       "state": "live",
       "recorded_at": "2026-12-04T15:43:15.045Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 11,
+      "text": "hv, in vc's window just before 18:09Z on 2026-12-04, to vc directly; hv's words: \"ok  do the tap rename\". It answers vc's question on the part of step 2 that vc's session refused: hv runs the four commands that rename the tap and push 3726ccf, or hv tells vc to run them. For Herdrtool: vc renames the GitHub tap repo homebrew-hrdrcfg to homebrew-herdrtool, sets its description to \"Homebrew tap for herdrtool\", points the clone at the new name, and pushes 3726ccf. Step 2 of the cut-over window (ST35d95d8e3c3813ca/b6a55f7f) is then done.",
+      "state": "live",
+      "recorded_at": "2026-12-04T18:11:25.676Z"
     }
   ],
   "sent": [],
