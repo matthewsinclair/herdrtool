@@ -1,0 +1,16 @@
+{
+  "id": "01M90RCKRHJDWPF88X0FDVPZZJ",
+  "ts": "2026-12-04T14:47:30.833Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 3,
+    "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. On hv's decision 7, vc pushes main before the window, so step 2 keeps only its tag v0.4.0 and the tap's rename."
+  }
+}

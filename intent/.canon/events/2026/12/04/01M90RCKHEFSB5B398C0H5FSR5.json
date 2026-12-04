@@ -1,0 +1,15 @@
+{
+  "id": "01M90RCKHEFSB5B398C0H5FSR5",
+  "ts": "2026-12-04T14:47:30.606Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window just before 14:42Z on 2026-12-04, to vc directly; hv's words: \"push it all please\". It is hv's word for a push under vc's watchout 1. For Herdrtool: vc pushes main and branch ctl to both remotes, local and upstream. No tag and no brew release goes with the push. upstream is a public repo on GitHub. This push puts the 0.4.0 rename, branch ctl and the intent/ tree on it for the first time. The push of the cut-over window's step 2 is then done. Its tag v0.4.0 and the tap's rename stay in the window."
+  }
+}
