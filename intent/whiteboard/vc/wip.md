@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-_(none)_
+- ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5.
 
 ## TODO
 
@@ -21,7 +21,6 @@ _(none)_
 
 ## Holds
 
-- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says devbin 0.1.40's cut has ended, and hv gives the word for the window. The cuts of Intent 3.6.2 and Molt 1.5.5 have ended: the Desk reported Molt 1.5.5's release (tag ccf2a94c) at 11:38Z. On hv's decision 7, vc pushes main before the window, so step 2 keeps only its tag v0.4.0 and the tap's rename. (edited)
 - ST7a283c58654bba54/01947802, the herdrtool 0.5.0 release: until the 0.4.0 window has closed and hv gives the word for 0.5.0. Branch ctl holds ctl and the cfg fixes (8b04a9f). Its criteria AC-01947802.1 to .4 say what the release must show: .1 and .4 are the live runs of ctl and cfg before the cut. (edited)
 - The client release name on the public repo: until hv chooses to leave it, to edit the line, or to edit it and rewrite history. ST35d95d8e3c3813ca's design record has "before Papillon 3.1" (from 29d7ebc, Molt's decision 76), and upstream holds it since the push of 4fa7041.
 

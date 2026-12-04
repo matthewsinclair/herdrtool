@@ -1,0 +1,15 @@
+{
+  "id": "01M90TYZ4PKZBE8HQ6XNFR1DC3",
+  "ts": "2026-12-04T15:32:29.462Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window at 15:28Z on 2026-12-04, relayed by the Desk; hv's words: \"now\". The question, in the Desk's words: \"herdrtool's cut-over window: open it now, or later today?\" The Desk reported that devbin's cut ended green at 15:15Z. For Herdrtool: the cut-over window (ST35d95d8e3c3813ca/b6a55f7f) is open, in the order of the thread's design. vc's hold 3 is released, and vc starts with step 1."
+  }
+}

@@ -83,6 +83,14 @@
       "text": "hv, in vc's window just before 14:42Z on 2026-12-04, to vc directly; hv's words: \"push it all please\". It is hv's word for a push under vc's watchout 1. For Herdrtool: vc pushes main and branch ctl to both remotes, local and upstream. No tag and no brew release goes with the push. upstream is a public repo on GitHub. This push puts the 0.4.0 rename, branch ctl and the intent/ tree on it for the first time. The push of the cut-over window's step 2 is then done. Its tag v0.4.0 and the tap's rename stay in the window.",
       "state": "live",
       "recorded_at": "2026-12-04T14:47:30.606Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 8,
+      "text": "hv, in the Desk's window at 15:28Z on 2026-12-04, relayed by the Desk; hv's words: \"now\". The question, in the Desk's words: \"herdrtool's cut-over window: open it now, or later today?\" The Desk reported that devbin's cut ended green at 15:15Z. For Herdrtool: the cut-over window (ST35d95d8e3c3813ca/b6a55f7f) is open, in the order of the thread's design. vc's hold 3 is released, and vc starts with step 1.",
+      "state": "live",
+      "recorded_at": "2026-12-04T15:32:29.462Z"
     }
   ],
   "sent": [],

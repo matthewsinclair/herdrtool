@@ -2,7 +2,7 @@
 wp_id: WP-b6a5
 title: Cut over to herdrtool 0.4.0 in one window
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-b6a5: Cut over to herdrtool 0.4.0 in one window

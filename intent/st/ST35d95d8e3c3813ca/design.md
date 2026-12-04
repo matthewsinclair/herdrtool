@@ -41,3 +41,32 @@ hrdrcfg is installed only on rhadamanth, by brew from the tap matthewsinclair/hr
    - Archived notes stay as they are. A Herdr space takes its new name at its next `herdrtool cfg up`.
 
 The estate-fold skill names no hrdrcfg, so the window does not change it. Its scripts become calls to `herdrtool ctl` after 0.5.0, by the skill's owner. Its source is Molt-matts config/claude/skills/estate-fold.
+
+## The window, as run
+
+hv opened the window at 15:28Z on 2026-12-04, as hv's decision 8, relayed by the Desk. The push of step 2 came before the window, on hv's decision 7.
+
+### Step 1
+
+vc ran `hrdrcfg ls` on rhadamanth at 15:30Z, with hrdrcfg 0.3.0. It exited 0 and listed 14 spaces, 13 open and 1 closed. Step 6 compares `herdrtool cfg ls` with this list.
+
+```
+open    devel/conflab                        ~/Devel/prj/Conflab
+open    devel/devbin                         ~/Devel/prj/Devbin
+open    devel/gtools                         ~/Devel/prj/Gtools
+open    devel/intent                         ~/Devel/prj/Intent
+open    devel/laksa                          ~/Devel/prj/Laksa
+open    devel/laksa                          ~/Devel/prj/Laksa-dc
+open    devel/laksa                          ~/Devel/prj/Laksa-dc18
+open    devel/laksa                          ~/Devel/prj/Laksa-dcp10
+open    devel/molt                           ~/Devel/prj/Molt
+open    devel/utilz                          ~/Devel/prj/Utilz
+closed  estate                               ~/.config/hrdrcfg/spaces/estate.hrdrcfg
+open    matts@gyges                          ~/.config/hrdrcfg/spaces/matts@gyges.hrdrcfg
+open    matts@kovacs                         ~/.config/hrdrcfg/spaces/matts@kovacs.hrdrcfg
+open    matts@rhadamanth                     ~/.config/hrdrcfg/spaces/matts@rhadamanth.hrdrcfg
+```
+
+The list has a worktree of Laksa that step 4 does not name: `~/Devel/prj/Laksa-dcp10`, on branch dc-p10, with a tracked `.hrdrcfg/dft.hrdrcfg`. The Desk routes it to laksa-vc with the other three Laksa folders. Each listed folder holds only its tracked `dft.hrdrcfg`, so one `git mv` covers each.
+
+Step 4 names each project's own vc. Conflab, Gtools and Utilz have no live seat on 2026-12-04, so the Desk puts to hv who changes them.
