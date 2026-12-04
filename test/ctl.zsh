@@ -45,6 +45,8 @@ acts() {
 }
 # The last line on a stand-in terminal's screen.
 screen_end() { $HERDRTOOL_HC read $1 | jq -r .text | tail -1; }
+# What a stand-in terminal's prompt holds as typed input.
+input_of() { jq -r .input $STUB_HC/terms/${1//\//+}.json; }
 # A run's JSON lines as "<terminal> <result>", joined.
 results() { jq -r '.terminal + " " + .result' | paste -sd '|' -; }
 
@@ -105,7 +107,7 @@ term t1 '{"where": "devel/demo / vc", "status": "blocked"}'
 term t2 '{"where": "devel/demo / cc", "lines": ["Bash command", "Do you want to proceed?"]}'
 out=$($HERDRTOOL ctl exit --terminal t1,t2 --json)
 check "hc shows blocked: refused" \
-  "refused: exit: a dialog waits for an answer (hc shows blocked), and ctl never answers it" \
+  "refused: exit: a dialog waits for an answer (hc shows blocked), and ctl answers no dialog that it did not cause" \
   "$(jq -r 'select(.terminal == "t1") | .result + ": " + .detail' <<<$out)"
 check "a permission prompt on the screen: refused" \
   "refused: exit: a permission prompt is on the screen, and ctl never answers it" \
@@ -117,11 +119,6 @@ out=$($HERDRTOOL ctl message hello --terminal t3 --json)
 check "message: refused at a permission prompt too, and nothing is sent" "refused:" "$(jq -r .result <<<$out):$(acts t3)"
 
 demo
-term t1 '{"where": "devel/demo / vc", "input": "half a thought"}'
-out=$($HERDRTOOL ctl slash in-session --terminal t1 --json)
-check "a draft in the prompt: refused, and it says why" \
-  "refused: slash /in-session: the prompt holds text, maybe a person's draft: half a thought" "$(jq -r '.result + ": " + .detail' <<<$out)"
-check "a draft in the prompt: no key goes in" "" "$(acts t1)"
 out=$($HERDRTOOL ctl stage 'echo hi' --terminal t2 --json)
 check "stage: never types a line into a running Claude" "refused:" "$(jq -r .result <<<$out):$(acts t2)"
 out=$($HERDRTOOL ctl exit --terminal t5 --json)
@@ -130,6 +127,35 @@ term t4 '{"where": "devel/demo / ic", "deaf": true}'
 out=$($HERDRTOOL ctl compact --terminal t4 --timeout 5 --json)
 check "the prompt does not show what ctl typed: it fails, and presses no Enter" \
   "failed|keys / c o m p a c t" "$(jq -r .result <<<$out)|$(acts t4)"
+
+# Text in the prompt line is a person's draft, or Claude Code's greyed-out
+# placeholder. ctl tells them apart with one key, /, and Backspace takes it out.
+demo
+term t1 '{"where": "devel/demo / vc", "input": "half a thought"}'
+out=$($HERDRTOOL ctl slash in-session --terminal t1 --json)
+check "a draft in the prompt line: refused, and it says why" \
+  "refused: slash /in-session: the prompt line holds a person's draft: half a thought" "$(jq -r '.result + ": " + .detail' <<<$out)"
+check "a draft: the test key goes in and comes out again, and nothing more" "keys /|keys backspace" "$(acts t1)"
+check "a draft: the prompt line holds what the person left there" "half a thought" "$(input_of t1)"
+term t2 '{"where": "devel/demo / cc", "placeholder": "carry on"}'
+out=$($HERDRTOOL ctl compact --terminal t2 --timeout 5 --json)
+check "a placeholder in the prompt line: the test passes, and compact goes on" \
+  "ok: compact: the text in the prompt line was Claude Code's placeholder, not a draft: carry on; compact: Compacted" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)"
+check "a placeholder: /, Backspace, then the command" "keys /|keys backspace|keys / c o m p a c t|keys enter" "$(acts t2)"
+term t3 '{"where": "devel/demo / dc", "input": "half a thought"}'
+out=$($HERDRTOOL ctl message hello --terminal t3 --json)
+check "message: a draft in the prompt line is refused too, and nothing is sent" \
+  "refused|keys /|keys backspace|half a thought" "$(jq -r .result <<<$out)|$(acts t3)|$(input_of t3)"
+term t4 '{"where": "devel/demo / ic", "input": "half a thought", "deaf": true}'
+out=$($HERDRTOOL ctl compact --terminal t4 --json)
+check "the test key does not show: it fails, and presses no Backspace" "failed|keys /" "$(jq -r .result <<<$out)|$(acts t4)"
+demo
+term t1 '{"where": "devel/demo / vc", "placeholder": "carry on"}'
+out=$($HERDRTOOL ctl compact --terminal t1 --dry-run --json)
+check "--dry-run: text in the prompt line is noted, and no key goes in" \
+  "would: compact: the prompt line holds text, and a real run tests it with one key first: carry on; would compact|" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t1)"
 
 # --- slash ---------------------------------------------------------------------
 
@@ -179,6 +205,9 @@ check "--dry-run: a ready Claude would run the chain; a working one is refused, 
   "t2 would|t3 refused|t4 would|t1 would, exit 1" "$(results <<<$out), exit $rc"
 check "--dry-run: it says what would run" "would compact, then slash /in-session" "$(jq -r 'select(.terminal == "t1") | .detail' <<<$out)"
 check "--dry-run: no key goes in anywhere" "" "$(acts t1)$(acts t2)$(acts t3)$(acts t4)"
+out=$($HERDRTOOL ctl exit then stage 'intent claude start {role}' --terminal t1 --dry-run --json)
+check "--dry-run: it quotes each text, with its fields filled in" \
+  "would exit, then stage 'intent claude start vc'" "$(jq -r .detail <<<$out)"
 
 demo
 check "the table: a header, then a line for each terminal" \

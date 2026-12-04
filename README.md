@@ -99,15 +99,15 @@ ctl never takes its caller's own terminal (`$HC_TERMINAL_ID`), or a terminal who
 
 A recipe is one act on a terminal. Join recipes with `then`: each terminal runs them in order, and stops at the first one that is refused or fails. ctl works on 8 terminals at once (`--jobs <n>`).
 
-| Recipe           | Needs first                      | Does                                                            | Checks after                 | Limit |
-| ---------------- | -------------------------------- | --------------------------------------------------------------- | ---------------------------- | ----- |
-| `ls`             | nothing                          | lists the selected terminals, and acts on none                  |                              |       |
-| `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                              | Claude takes it              | 60 s  |
-| `compact`        | Claude, ready                    | types `/compact`, then presses Enter                            | the screen shows `Compacted` | 900 s |
-| `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter               | Claude has stopped           | 60 s  |
-| `stage <line>`   | a shell                          | presses Ctrl+C, runs `clear`, then types the line with no Enter | the line is on the screen    | 30 s  |
-| `start`          | a shell with a line from `stage` | presses Enter                                                   | Claude runs                  | 120 s |
-| `message <text>` | Claude                           | sends the text with `hc send`                                   | `hc` delivered it            | 120 s |
+| Recipe           | Needs first                      | Does                                                            | Checks after                                 | Limit |
+| ---------------- | -------------------------------- | --------------------------------------------------------------- | -------------------------------------------- | ----- |
+| `ls`             | nothing                          | lists the selected terminals, and acts on none                  |                                              |       |
+| `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                              | Claude takes it                              | 60 s  |
+| `compact`        | Claude, ready                    | types `/compact`, then presses Enter                            | the screen shows `Compacted`                 | 900 s |
+| `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter               | Claude has stopped                           | 60 s  |
+| `stage <line>`   | a shell                          | presses Ctrl+C, runs `clear`, then types the line with no Enter | the line is on the screen                    | 30 s  |
+| `start`          | a shell with a line from `stage` | presses Enter                                                   | Claude runs, and its prompt is on the screen | 120 s |
+| `message <text>` | Claude                           | sends the text with `hc send`                                   | `hc` delivered it                            | 120 s |
 
 Ready means that `hc ls` shows `idle` or `done`. ctl refuses a Claude that is not ready. With `--when idle`, it waits up to 900 s for Claude to be ready before each act. `--timeout <s>` sets every limit.
 
@@ -122,8 +122,10 @@ A `<cmd>`, `<line>` or `<text>` can hold the fields `{terminal}`, `{team}`, `{se
 ctl does not act on a terminal when:
 
 - a permission prompt or another dialog waits for an answer: `hc` shows `blocked`, or the screen shows "Do you want to proceed?";
-- Claude's prompt line holds text, which can be a person's draft. Claude Code's greyed-out prompt suggestion is text on the screen too, so ctl refuses it in the same way;
+- Claude's prompt line holds a person's draft;
 - the terminal runs the wrong program for the recipe. ctl never types `/exit` into a shell, and never types a line into a running Claude.
+
+Text in Claude's prompt line can be a person's draft, or Claude Code's greyed-out placeholder: a suggested prompt after a turn, or `Try "..."` in a new session. `hc read` gives the screen with no colour, so ctl tests the text with one key before it acts. ctl presses `/` and reads the line. A placeholder gives way to the `/`, and a draft keeps it. ctl then presses Backspace to take the `/` out again. It goes on after a placeholder, and refuses a draft. If the line does not change after the `/`, ctl presses nothing more and the step fails, because a Backspace then could take a character from a draft.
 
 Before it presses Enter, ctl checks that the prompt line holds exactly the text it typed. If it does not, ctl does not press Enter, and the step fails.
 

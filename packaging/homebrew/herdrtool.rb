@@ -1,7 +1,7 @@
 # The formula for matthewsinclair/homebrew-herdrtool. Copy it to the tap's
 # Formula/herdrtool.rb with tag and revision set to the release being published.
 class Herdrtool < Formula
-  desc "Tools for Herdr: open a project's Herdr space from its own config"
+  desc "Tools for Herdr: open spaces from their config, and act on many terminals"
   homepage "https://github.com/matthewsinclair/herdrtool"
   url "https://github.com/matthewsinclair/herdrtool.git",
       tag:      "v@VERSION@",
@@ -15,7 +15,7 @@ class Herdrtool < Formula
   end
 
   def install
-    libexec.install "bin", "VERSION"
+    libexec.install "bin", "lib", "VERSION"
     bin.install_symlink libexec/"bin/herdrtool"
   end
 

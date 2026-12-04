@@ -22,6 +22,12 @@ CTL_MARKS=(- = '[' ']' '\' ';' "'" , . / '`')
 # The labels stage puts on a terminal, for start to find its line.
 CTL_STAGED=herdrtool.staged
 CTL_LINE=herdrtool.line
+# How long Claude's screen gets to show a key that hc keys pressed, in seconds.
+CTL_SETTLE=2
+# How long a dialog shows before ctl answers it, in seconds. A dialog can
+# draw before it takes keys: Claude Code's folder-trust dialog lost a key
+# that came at once, and took the same keys 2 s later.
+CTL_DIALOG_WAIT=2
 
 ctl_usage() {
   cat <<'EOF'
@@ -38,7 +44,8 @@ Recipes: what each needs first, what it does, and what it checks after.
   exit            Claude: Escape, type /exit, Enter; Claude has stopped
   stage <line>    a shell: Ctrl+C, clear, type the line, no Enter; the line
                   is on the screen
-  start           a shell with a line from stage: Enter; Claude runs
+  start           a shell with a line from stage: Enter; Claude runs, and
+                  its prompt is on the screen
   message <text>  Claude: hc send; hc delivered the text
 
 Ready means hc ls shows idle or done. Each terminal runs the recipes in
@@ -81,10 +88,15 @@ Options:
 Exit status: 0 when every terminal passes, 1 when a terminal is refused or
 fails, 2 for a usage error.
 
-ctl never answers a permission prompt, never types into a person's draft,
-never types /exit into a shell and never types a line into a running Claude.
-It answers a dialog only when the screen shows the exact text of an entry in
-config.yaml's dialogs list.
+ctl never answers a permission prompt, never types /exit into a shell and
+never types a line into a running Claude. It answers a dialog only when the
+screen shows the exact text of an entry in config.yaml's dialogs list.
+
+When Claude's prompt line holds text, ctl tests it with one key before it
+acts. The text can be a person's draft, or Claude Code's greyed-out
+placeholder. ctl presses / and reads the line: a placeholder gives way to
+the /, and a draft keeps it. ctl then presses Backspace to take the / out
+again. It goes on after a placeholder, and refuses a draft.
 
 control is the long name of ctl.
 

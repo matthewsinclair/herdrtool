@@ -2,7 +2,7 @@
 # A stand-in for hc, for herdrtool's tests. It never touches a real terminal.
 #
 # Each terminal is a JSON file in $STUB_HC/terms/, named by its address with
-# "~" for "/". The file holds what hc ls shows (address, agent, status,
+# "+" for "/". The file holds what hc ls shows (address, agent, status,
 # turn, where, cwd), the labels, the mode (claude or shell), the screen
 # lines, the prompt's text, a dialog when one shows, and the stream of what
 # the program printed. Each call goes to $STUB_HC/calls, one JSON array a
@@ -10,9 +10,11 @@
 # with /compact, /exit, /rc and other commands; a shell where ctl stages and
 # starts a line; and the answers cfg reads (get's cwd, exec's home).
 #
-# A terminal's file can also hold: deaf (keys change nothing), finish_on_wait
-# (a plain wait sets a working Claude to done), and message_once (the next
-# wait --output ends for a message to the caller).
+# A terminal's file can also hold: placeholder (Claude Code's greyed-out
+# text, which the prompt line shows while it holds no input), deaf (keys
+# change nothing), finish_on_wait (a plain wait sets a working Claude to
+# done), and message_once (the next wait --output ends for a message to the
+# caller).
 
 emulate -R zsh
 setopt no_unset pipe_fail extended_glob
@@ -56,7 +58,7 @@ render() {
   jq -r '
     if .dialog then .lines + [.dialog]
     elif .mode == "shell" then .lines + ["% " + .input]
-    else .lines + ["──── " + .address + " ──", "❯ " + .input, "────"] end | .[]' $1
+    else .lines + ["──── " + .address + " ──", "❯ " + (if .input == "" then .placeholder // "" else .input end), "────"] end | .[]' $1
 }
 
 # Enter: a dialog takes it; else Claude or the shell takes the prompt's text.
@@ -64,12 +66,12 @@ submit() {
   local f=$1 input
   input=$(jq -r .input $f)
   if [[ $(jq -r '.dialog // ""' $f) != "" ]]; then
-    jqw $f '.dialog = null | .lines += ["(answered)"] | .stream += ["(answered)"]'
+    jqw $f '.dialog = null | .status = "idle" | .lines += ["(answered)"] | .stream += ["(answered)"]'
   elif [[ $(jq -r .mode $f) == claude ]]; then
     case $input in
       /compact) jqw $f '.lines = ["⎿  Compacted (ctrl+o to see full summary)"] | .stream += .lines | .input = "" | .status = "idle"' ;;
       /exit)    jqw $f '.mode = "shell" | .agent = "zsh" | .status = null | .input = ""' ;;
-      /rc)      jqw $f '.dialog = "Connect this session to Remote Control?\n❯ Continue\n  Cancel" | .input = ""' ;;
+      /rc)      jqw $f '.dialog = "Connect this session to Remote Control?\n❯ Continue\n  Cancel" | .input = "" | .status = "blocked"' ;;
       /stuck)   ;;
       *)        jqw $f '.lines += ["❯ " + .input] | .stream += ["❯ " + .input] | .input = "" | .turn += 1 | .status = "done"' ;;
     esac
@@ -91,10 +93,11 @@ key() {
   [[ $(jq -r '.deaf // false' $f) == true ]] && return 0
   case $k in
     enter)   submit $f ;;
-    escape)  jqw $f 'if .dialog then .dialog = null elif .status == "working" then .status = "idle" else . end' ;;
+    escape)  jqw $f 'if .dialog then .dialog = null | .status = "idle" elif .status == "working" then .status = "idle" else . end' ;;
     ctrl+c)  jqw $f 'if .mode == "shell" then .lines += ["% " + .input + "^C"] else . end | .input = ""' ;;
-    space)   jqw $f '.input += " "' ;;
-    shift+?) jqw $f --arg c ${(U)k#shift+} '.input += $c' ;;
+    space)     jqw $f '.input += " "' ;;
+    backspace) jqw $f '.input |= .[:-1]' ;;
+    shift+?)   jqw $f --arg c ${(U)k#shift+} '.input += $c' ;;
     *)
       [[ $k == [a-z0-9] ]] || (( ${MARKS[(Ie)$k]} )) || return 1
       jqw $f --arg c $k '.input += $c' ;;
