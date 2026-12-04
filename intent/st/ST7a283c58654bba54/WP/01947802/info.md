@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+Ship herdrtool 0.5.0 with `ctl`, by a plain brew upgrade, on hv's word.
 
 ## Acceptance
 

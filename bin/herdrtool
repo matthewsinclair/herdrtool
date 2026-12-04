@@ -1,52 +1,75 @@
 #!/usr/bin/env zsh
-# hrdrcfg -- open a Herdr space from its own config.
+# herdrtool: tools for Herdr, one verb each.
 #
-# A project holds .hrdrcfg/dft.hrdrcfg (its defaults) and, optionally,
-# .hrdrcfg/<user>.hrdrcfg (one user's overrides). A space that is not a project
-# (a machine's agents, say) is one file in ~/.config/hrdrcfg/spaces/. Both lie
-# over the user's own config, ~/.config/hrdrcfg/config.yaml. hrdrcfg knows
-# nothing about where roles come from: roles_cmd prints them, one per line.
+# cfg (or config) opens a Herdr space from its own config. A project holds
+# .herdrtool/dft.herdrtool (its defaults) and, optionally,
+# .herdrtool/<user>.herdrtool (one user's overrides). A space that is not a
+# project (a machine's agents, say) is one file in ~/.config/herdrtool/spaces/.
+# Both lie over the user's own config, ~/.config/herdrtool/config.yaml.
+# herdrtool knows nothing about where roles come from: roles_cmd prints them,
+# one per line.
+#
+# ctl (or control) is not in this release.
 
 emulate -R zsh
 setopt err_return no_unset pipe_fail extended_glob
 
-HRDRCFG_HOME=${0:A:h:h}
-HERDR=${HRDRCFG_HERDR:-herdr-app}
-HC=${HRDRCFG_HC:-hc}
-CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}/hrdrcfg
-USER_CONFIG=${HRDRCFG_CONFIG:-$CONFIG_HOME/config.yaml}
-SPACES_DIR=${HRDRCFG_SPACES:-$CONFIG_HOME/spaces}
-CFG_DIR=.hrdrcfg
+TOOL=herdrtool
+HERDRTOOL_HOME=${0:A:h:h}
+HERDR=${HERDRTOOL_HERDR:-herdr-app}
+HC=${HERDRTOOL_HC:-hc}
+CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}/$TOOL
+USER_CONFIG=${HERDRTOOL_CONFIG:-$CONFIG_HOME/config.yaml}
+SPACES_DIR=${HERDRTOOL_SPACES:-$CONFIG_HOME/spaces}
+# A project's config folder, and the suffix of every config file but config.yaml.
+CFG_DIR=.$TOOL
+CFG_EXT=.$TOOL
 
-die() { print -ru2 -- "hrdrcfg: $*"; exit 1; }
+die() { print -ru2 -- "$TOOL: $*"; exit 1; }
 
 usage() {
   cat <<'EOF'
-hrdrcfg -- open a Herdr space from its own config
+herdrtool: tools for Herdr, one verb each
 
 Usage:
-  hrdrcfg up [target]             open the space, or show it if open
-  hrdrcfg down [target] [--yes]   close it (asks first when an agent runs in it)
-  hrdrcfg show [target]           print the resolved space and tabs; change nothing
-  hrdrcfg ls                      every configured space, open or closed
-  hrdrcfg sort                    put open spaces in their configured order
-  hrdrcfg discover [target] [--all] [--dry-run] [--yes] [--to user|dft]
-                                  compare what Herdr runs with the config, and
-                                  offer each change; --all walks every open space
-  hrdrcfg init [dir]              write a starter .hrdrcfg/dft.hrdrcfg
-  hrdrcfg --version | --help
+  herdrtool cfg <command> [args]   open and close Herdr spaces from their own
+                                   config (herdrtool cfg --help)
+  herdrtool ctl                    act on many Herdr terminals at once: not in
+                                   this release
+  herdrtool --version | --help
 
-A target is a project folder (one holding .hrdrcfg/), or the name of a space
-in ~/.config/hrdrcfg/spaces/. With none, the nearest folder at or above this
-one holding .hrdrcfg/.
+Each verb has a long name too: config for cfg, control for ctl.
+EOF
+}
+
+cfg_usage() {
+  cat <<'EOF'
+herdrtool cfg: open a Herdr space from its own config
+
+Usage:
+  herdrtool cfg up [target]             open the space, or show it if open
+  herdrtool cfg down [target] [--yes]   close it (asks first when an agent runs in it)
+  herdrtool cfg show [target]           print the resolved space and tabs; change nothing
+  herdrtool cfg ls                      every configured space, open or closed
+  herdrtool cfg sort                    put open spaces in their configured order
+  herdrtool cfg discover [target] [--all] [--dry-run] [--yes] [--to user|dft]
+                                        compare what Herdr runs with the config, and
+                                        offer each change; --all walks every open space
+  herdrtool cfg init [dir]              write a starter .herdrtool/dft.herdrtool
+
+config is the long name of cfg.
+
+A target is a project folder (one holding .herdrtool/), or the name of a space
+in ~/.config/herdrtool/spaces/. With none, the nearest folder at or above this
+one holding .herdrtool/.
 
 Config, each layer over the one before, lists replaced whole:
-  ~/.config/hrdrcfg/config.yaml      the user's defaults (HRDRCFG_CONFIG)
+  ~/.config/herdrtool/config.yaml          the user's defaults (HERDRTOOL_CONFIG)
   then, for a project:
-    <project>/.hrdrcfg/dft.hrdrcfg   the project's
-    <project>/.hrdrcfg/$USER.hrdrcfg one user's overrides
+    <project>/.herdrtool/dft.herdrtool     the project's
+    <project>/.herdrtool/$USER.herdrtool   one user's overrides
   or, for a space that is not a project:
-    ~/.config/hrdrcfg/spaces/<name>.hrdrcfg   (HRDRCFG_SPACES)
+    ~/.config/herdrtool/spaces/<name>.herdrtool   (HERDRTOOL_SPACES)
 
 Keys:
   space        Herdr space name; default: the project folder's name, lowercased
@@ -61,7 +84,7 @@ Keys:
                command line (split as the shell does, no pipes) or a list of
                words; folder is relative to the root, absolute, or ~/...
   roots        folders `ls` and `discover --all` search: each one and its
-               children holding .hrdrcfg/
+               children holding .herdrtool/
 
 On another machine a folder is the same path under that machine's home, so
 it must sit under $HOME here.
@@ -86,8 +109,8 @@ tilde_home() { [[ $1 == $HOME || $1 == $HOME/* ]] && print -r -- "~${1#$HOME}" |
 # The spaces/ file for a space name: the file of that basename, else the one whose space: says it.
 space_file() {
   local want=$1 f
-  [[ -f $SPACES_DIR/$want.hrdrcfg ]] && { print -r -- $SPACES_DIR/$want.hrdrcfg; return; }
-  for f in $SPACES_DIR/*.hrdrcfg(N); do
+  [[ -f $SPACES_DIR/$want$CFG_EXT ]] && { print -r -- $SPACES_DIR/$want$CFG_EXT; return; }
+  for f in $SPACES_DIR/*${CFG_EXT}(N); do
     [[ $(yq -r '.space // ""' $f) == $want ]] && { print -r -- $f; return; }
   done
   return 1
@@ -96,7 +119,7 @@ space_file() {
 load_project() {
   local dir=$1 f
   T_KIND=project T_ROOT=${dir:A} T_FILE= T_FILES=()
-  for f in $T_ROOT/$CFG_DIR/dft.hrdrcfg $T_ROOT/$CFG_DIR/$USER.hrdrcfg; do
+  for f in $T_ROOT/$CFG_DIR/dft$CFG_EXT $T_ROOT/$CFG_DIR/$USER$CFG_EXT; do
     [[ -f $f ]] && T_FILES+=$f
   done
   return 0
@@ -116,7 +139,7 @@ load_target() {
       [[ -d $dir/$CFG_DIR ]] && { load_project $dir; return; }
       dir=${dir:h}
     done
-    die "no $CFG_DIR/ here or above $PWD (hrdrcfg init makes one)"
+    die "no $CFG_DIR/ here or above $PWD ($TOOL cfg init makes one)"
   fi
   if [[ -d $arg ]]; then
     [[ -d $arg/$CFG_DIR ]] || die "no $CFG_DIR/ in $arg"
@@ -381,7 +404,7 @@ all_targets() {
       print -r -- "project:$dir"
     done
   done
-  for f in $SPACES_DIR/*.hrdrcfg(N); do
+  for f in $SPACES_DIR/*${CFG_EXT}(N); do
     print -r -- "space:$f"
   done
 }
@@ -408,11 +431,11 @@ cmd_ls() {
 
 cmd_init() {
   local dir=${1:-$PWD} f
-  f=$dir/$CFG_DIR/dft.hrdrcfg
+  f=$dir/$CFG_DIR/dft$CFG_EXT
   [[ -e $f ]] && die "$f exists"
   mkdir -p $dir/$CFG_DIR
   cat >$f <<EOF
-# hrdrcfg: this project's Herdr space (see hrdrcfg --help)
+# $TOOL: this project's Herdr space (see $TOOL cfg --help)
 space: ${(L)dir:A:t}
 tabs:
   - sh
@@ -546,9 +569,9 @@ discover_known() {
   if [[ $T_KIND == space ]]; then
     target=$T_FILE
   elif [[ $D_TO == dft ]]; then
-    target=$T_ROOT/$CFG_DIR/dft.hrdrcfg
+    target=$T_ROOT/$CFG_DIR/dft$CFG_EXT
   else
-    target=$T_ROOT/$CFG_DIR/$USER.hrdrcfg
+    target=$T_ROOT/$CFG_DIR/$USER$CFG_EXT
   fi
   write_tabs $target "$(print -l $new_list | jq -sc .)"
 }
@@ -571,7 +594,7 @@ discover_new() {
       tabs+=$(jq -cn --arg n "$(jq -r .name <<<$rt)" '{name: $n}')
     fi
   done
-  file=$SPACES_DIR/${name//\//_}.hrdrcfg
+  file=$SPACES_DIR/${name//\//_}$CFG_EXT
   yaml=$(jq -n --arg s "$name" --arg m "$machine" --arg f "$folder" --argjson t "$(print -l $tabs | jq -sc .)" \
     '{space: $s} + (if $m != "" then {machine: $m} else {} end) + {folder: $f, roles_cmd: "", tabs: $t}' | yq -P -o=yaml)
   print -r -- "$name (open, no config)"
@@ -582,7 +605,7 @@ discover_new() {
   fi
   if ask "  + write it as $(tilde_home $file)?"; then
     mkdir -p $SPACES_DIR
-    print -r -- "# hrdrcfg: written by hrdrcfg discover; edit freely (see hrdrcfg --help)" >$file
+    print -r -- "# $TOOL: written by $TOOL cfg discover; edit freely (see $TOOL cfg --help)" >$file
     print -r -- $yaml >>$file
     print -r -- "wrote  $(tilde_home $file)"
   fi
@@ -630,16 +653,28 @@ cmd_discover() {
   done
 }
 
+# --- verbs -------------------------------------------------------------------
+
+cmd_cfg() {
+  case ${1:-} in
+    up)        shift; cmd_up "$@" ;;
+    down)      shift; cmd_down "$@" ;;
+    show)      shift; cmd_show "$@" ;;
+    ls)        shift; cmd_ls "$@" ;;
+    discover)  shift; cmd_discover "$@" ;;
+    sort)      shift; cmd_sort "$@" ;;
+    init)      shift; cmd_init "$@" ;;
+    --help|-h) cfg_usage ;;
+    '')        cfg_usage; exit 2 ;;
+    *)         print -ru2 -- "$TOOL cfg: unknown command: $1"; cfg_usage >&2; exit 2 ;;
+  esac
+}
+
 case ${1:-} in
-  up)        shift; cmd_up "$@" ;;
-  down)      shift; cmd_down "$@" ;;
-  show)      shift; cmd_show "$@" ;;
-  ls)        shift; cmd_ls "$@" ;;
-  discover)  shift; cmd_discover "$@" ;;
-  sort)      shift; cmd_sort "$@" ;;
-  init)      shift; cmd_init "$@" ;;
-  --version) print -r -- "hrdrcfg $(<$HRDRCFG_HOME/VERSION)" ;;
-  --help|-h) usage ;;
-  '')        usage; exit 2 ;;
-  *)         print -ru2 -- "hrdrcfg: unknown command: $1"; usage >&2; exit 2 ;;
+  cfg|config)  shift; cmd_cfg "$@" ;;
+  ctl|control) print -ru2 -- "$TOOL: ctl is not in this release"; exit 2 ;;
+  --version)   print -r -- "$TOOL $(<$HERDRTOOL_HOME/VERSION)" ;;
+  --help|-h)   usage ;;
+  '')          usage; exit 2 ;;
+  *)           print -ru2 -- "$TOOL: unknown command: $1"; usage >&2; exit 2 ;;
 esac

@@ -4,7 +4,7 @@
   "title": "Build herdrtool ctl to the design",
   "scope": "L",
   "status": "not-started",
-  "objective": "",
+  "objective": "Build `herdrtool ctl` to this thread's design.md: its selectors, recipes, safety rules and output, with tests against a stand-in for `hc`.",
   "body": "",
   "preamble": ""
 }

@@ -47,7 +47,8 @@
       "kind": "watchout",
       "seq": 2,
       "text": "Today's Intent setup is not committed: intent/, AGENTS.md, CLAUDE.md, .prettierignore and the .gitignore change. It goes in one commit of its own, on hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T08:26:02.426Z",
       "recorded_at": "2026-12-04T08:12:01.436Z"
     },
     {
@@ -55,16 +56,26 @@
       "kind": "doing",
       "seq": 1,
       "text": "ST35d95d8e3c3813ca/dee38c6b: rename the repo to herdrtool, with the verbs cfg and ctl, in zsh. Then one test run and one commit.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T08:30:59.814Z",
       "recorded_at": "2026-12-04T08:25:43.852Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 1,
-      "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, after ST35d95d8e3c3813ca/dee38c6b lands.",
+      "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, on a branch until v0.4.0 is tagged.",
       "state": "live",
-      "recorded_at": "2026-12-04T08:25:43.866Z"
+      "recorded_at": "2026-12-04T08:25:43.866Z",
+      "edited_at": "2026-12-04T08:30:59.909Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 3,
+      "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window.",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:30:59.827Z"
     }
   ],
   "sent": [],

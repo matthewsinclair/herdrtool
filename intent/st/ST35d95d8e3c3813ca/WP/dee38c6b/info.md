@@ -2,14 +2,14 @@
 wp_id: WP-dee3
 title: Rename the repo to herdrtool, with the verbs cfg and ctl
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-dee3: Rename the repo to herdrtool, with the verbs cfg and ctl
 
 ## Objective
 
-_(not yet written)_
+Rename hrdrcfg to herdrtool in this repo, and make herdrtool take a verb: `cfg` (or `config`) for today's commands, and `ctl` (or `control`), which stops with "ctl is not in this release" until ST7a283c58654bba54 builds it. The new names replace the old ones with no shim.
 
 ## Acceptance
 

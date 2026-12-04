@@ -1,0 +1,9 @@
+{
+  "id": "AC-dee38c6b.1",
+  "text": "herdrtool uses only the new names: the folder .herdrtool/, the suffix .herdrtool, ~/.config/herdrtool/, and HERDRTOOL_HERDR, HERDRTOOL_HC, HERDRTOOL_CONFIG and HERDRTOOL_SPACES. No file in the repo, outside .git and intent/, names hrdrcfg.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "test/run.zsh 38 passed, 0 failed, every case on the new names; grep -rni hrdrcfg outside .git and intent/ finds nothing (vc, 2026-12-04)"
+  }
+}

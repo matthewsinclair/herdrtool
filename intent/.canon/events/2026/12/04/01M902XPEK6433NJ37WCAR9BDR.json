@@ -1,0 +1,15 @@
+{
+  "id": "01M902XPEK6433NJ37WCAR9BDR",
+  "ts": "2026-12-04T08:32:21.971Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.set",
+  "subject": {
+    "type": "wp",
+    "id": "ST35d95d8e3c3813ca/b6a55f7f"
+  },
+  "payload": {
+    "field": "objective",
+    "via": "address"
+  }
+}

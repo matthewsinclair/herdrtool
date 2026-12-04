@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+Ship herdrtool 0.4.0, and move every user of the old names to the new ones in one window, in the order of this thread's design.md, on hv's word.
 
 ## Acceptance
 

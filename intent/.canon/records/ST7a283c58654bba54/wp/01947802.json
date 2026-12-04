@@ -4,7 +4,7 @@
   "title": "Release herdrtool 0.5.0",
   "scope": "S",
   "status": "not-started",
-  "objective": "",
+  "objective": "Ship herdrtool 0.5.0 with `ctl`, by a plain brew upgrade, on hv's word.",
   "body": "",
   "preamble": ""
 }

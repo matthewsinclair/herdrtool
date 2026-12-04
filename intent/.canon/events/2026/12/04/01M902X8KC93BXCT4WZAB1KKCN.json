@@ -1,0 +1,14 @@
+{
+  "id": "01M902X8KC93BXCT4WZAB1KKCN",
+  "ts": "2026-12-04T08:32:07.788Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST35d95d8e3c3813ca/AC-dee38c6b.2"
+  },
+  "payload": {
+    "evidence": "test/run.zsh cases 'config is the long name of cfg', 'ctl: not in this release' and 'control: not in this release' pass (vc, 2026-12-04)"
+  }
+}

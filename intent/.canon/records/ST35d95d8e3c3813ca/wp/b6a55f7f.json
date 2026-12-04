@@ -4,7 +4,7 @@
   "title": "Cut over to herdrtool 0.4.0 in one window",
   "scope": "M",
   "status": "not-started",
-  "objective": "",
+  "objective": "Ship herdrtool 0.4.0, and move every user of the old names to the new ones in one window, in the order of this thread's design.md, on hv's word.",
   "body": "",
   "preamble": ""
 }

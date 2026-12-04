@@ -1,0 +1,14 @@
+{
+  "id": "01M902X8JYCYCS7XPB639G01F7",
+  "ts": "2026-12-04T08:32:07.774Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST35d95d8e3c3813ca/AC-dee38c6b.1"
+  },
+  "payload": {
+    "evidence": "test/run.zsh 38 passed, 0 failed, every case on the new names; grep -rni hrdrcfg outside .git and intent/ finds nothing (vc, 2026-12-04)"
+  }
+}

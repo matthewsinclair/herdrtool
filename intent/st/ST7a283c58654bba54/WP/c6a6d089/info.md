@@ -9,7 +9,7 @@ status: Not Started
 
 ## Objective
 
-_(not yet written)_
+Build `herdrtool ctl` to this thread's design.md: its selectors, recipes, safety rules and output, with tests against a stand-in for `hc`.
 
 ## Acceptance
 

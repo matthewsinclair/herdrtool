@@ -1,0 +1,15 @@
+{
+  "id": "01M902V67KC93PPH0F8T07584X",
+  "ts": "2026-12-04T08:30:59.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window."
+  }
+}

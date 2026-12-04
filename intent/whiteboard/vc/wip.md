@@ -13,20 +13,19 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST35d95d8e3c3813ca/dee38c6b: rename the repo to herdrtool, with the verbs cfg and ctl, in zsh. Then one test run and one commit.
+_(none)_
 
 ## TODO
 
-- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, after ST35d95d8e3c3813ca/dee38c6b lands.
+- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, on a branch until v0.4.0 is tagged. (edited)
 
 ## Holds
 
-_(none)_
+- ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window.
 
 ## Watch-outs
 
 - No push, no tag and no brew release without hv's word (gladstone-desk's handover, section 6).
-- Today's Intent setup is not committed: intent/, AGENTS.md, CLAUDE.md, .prettierignore and the .gitignore change. It goes in one commit of its own, on hv's word.
 
 ## Decisions
 

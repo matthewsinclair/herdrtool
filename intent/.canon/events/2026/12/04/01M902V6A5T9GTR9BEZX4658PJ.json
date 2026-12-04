@@ -1,0 +1,16 @@
+{
+  "id": "01M902V6A5T9GTR9BEZX4658PJ",
+  "ts": "2026-12-04T08:30:59.909Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 1,
+    "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, on a branch until v0.4.0 is tagged."
+  }
+}

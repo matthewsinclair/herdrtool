@@ -1,0 +1,9 @@
+{
+  "id": "AC-dee38c6b.2",
+  "text": "Each verb answers to its short name and to its long one: cfg or config, and ctl or control.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "test/run.zsh cases 'config is the long name of cfg', 'ctl: not in this release' and 'control: not in this release' pass (vc, 2026-12-04)"
+  }
+}
