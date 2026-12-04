@@ -1,0 +1,14 @@
+{
+  "id": "01M900VMVXDFPA6CRHZNFYWCV1",
+  "ts": "2026-12-04T07:56:17.668Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "Herdrtool",
+  "op": "init",
+  "subject": {
+    "type": "project",
+    "id": "Herdrtool"
+  },
+  "payload": {
+    "intent_version": "3.6.1"
+  }
+}

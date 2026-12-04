@@ -1,0 +1,15 @@
+{
+  "id": "01M902GX1DWYBSAKB0JJJ67WFM",
+  "ts": "2026-12-04T08:25:22.733Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST35d95d8e3c3813ca/dee38c6b"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Rename the repo to herdrtool, with the verbs cfg and ctl"
+  }
+}

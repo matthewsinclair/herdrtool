@@ -1,0 +1,15 @@
+{
+  "id": "01M902GX2PCW09SVVWHKTBCXNT",
+  "ts": "2026-12-04T08:25:22.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST7a283c58654bba54/01947802"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Release herdrtool 0.5.0"
+  }
+}

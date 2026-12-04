@@ -1,0 +1,15 @@
+{
+  "id": "01M90122SDZGVRJDX9NKMTQ9SN",
+  "ts": "2026-12-04T07:59:48.525Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "hv, to vc in live chat, 2026-12-04: \"We're building some utilities to make it easier for an LLM to work with Herdr.\" Then: \"This used to be \"hrdrcfg\" but it's now \"herdrtool\", with a slightly wider remit.\""
+  }
+}

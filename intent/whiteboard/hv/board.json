@@ -1,0 +1,58 @@
+{
+  "schema": "intent/board@4.1",
+  "node": {
+    "moniker": "hv",
+    "name": "Hypervisor",
+    "role": "hypervisor",
+    "heartbeat_at": "2026-12-04T07:56:32.933Z",
+    "status": "paused",
+    "focus": "",
+    "claims": [],
+    "recorded_at": "2026-12-04T07:56:32.933Z",
+    "migrated_at": "2026-12-04T07:56:32.933Z"
+  },
+  "items": [
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 1,
+      "text": "hv, to vc in live chat, 2026-12-04: \"It'll be just you working here for now.\"",
+      "state": "live",
+      "recorded_at": "2026-12-04T07:59:48.510Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 2,
+      "text": "hv, to vc in live chat, 2026-12-04: \"We're building some utilities to make it easier for an LLM to work with Herdr.\" Then: \"This used to be \"hrdrcfg\" but it's now \"herdrtool\", with a slightly wider remit.\"",
+      "state": "live",
+      "recorded_at": "2026-12-04T07:59:48.525Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 1,
+      "text": "hv, in the Desk's window on 2026-12-04, between 07:50Z and 07:55Z by the Desk's handover; the Desk's wording. (1) Rename hrdrcfg to herdrtool, in every place. (2) herdrtool is the repo for all Herdr extension work. Its verbs are subcommands, `herdrtool cfg` and `herdrtool ctl`, and later verbs go beside them. (3) The design of `herdrtool ctl` in section 4 of the handover is agreed, except its open points 2 to 4. (4) Open a new steel thread for this work in this repo. On open point 1: ctl handles both a terminal and a seat (`--terminal`, `--seat`), and reports per terminal with the seat beside it.",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:12:01.355Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 2,
+      "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"Let's create and start two new steel threads: 1. \"Move from hrdrcfg to herdrtool\" - this should be obvious, it's all of the work to update the repo to the new name and get ready to support the two verbs cfg (or config) and ctl (or control). Both short and long names should work. 2. \"Add ctl verb to help for LLM control of Herdr sessions\" - which is the new work.\" vc made them: ST35d95d8e3c3813ca and ST7a283c58654bba54.",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:12:01.371Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 3,
+      "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"zsh, 1 yes, 2a, 3 yes\". The questions, in vc's wording: zsh, not Rust, for now. 1: ctl's open points 2 to 4 as the Desk recommends (a terminal's role comes from its Herdr tab name; no ask to Herdr upstream now; the exclude list goes in ~/.config/herdrtool/config.yaml under exclude), and compact ends when the screen shows \"Compacted\", not on idle. 2a: the rename ships alone as herdrtool 0.4.0, in one cut-over window, in the order vc gave; ctl ships later as 0.5.0, by a plain brew upgrade. 3: vc commits today's Intent setup as one local commit, and declares the language shell.",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:25:22.668Z"
+    }
+  ],
+  "sent": [],
+  "handled": []
+}

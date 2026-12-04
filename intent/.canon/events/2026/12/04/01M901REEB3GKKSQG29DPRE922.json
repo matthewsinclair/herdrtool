@@ -1,0 +1,15 @@
+{
+  "id": "01M901REEB3GKKSQG29DPRE922",
+  "ts": "2026-12-04T08:12:01.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window on 2026-12-04, between 07:50Z and 07:55Z by the Desk's handover; the Desk's wording. (1) Rename hrdrcfg to herdrtool, in every place. (2) herdrtool is the repo for all Herdr extension work. Its verbs are subcommands, `herdrtool cfg` and `herdrtool ctl`, and later verbs go beside them. (3) The design of `herdrtool ctl` in section 4 of the handover is agreed, except its open points 2 to 4. (4) Open a new steel thread for this work in this repo. On open point 1: ctl handles both a terminal and a seat (`--terminal`, `--seat`), and reports per terminal with the seat beside it."
+  }
+}

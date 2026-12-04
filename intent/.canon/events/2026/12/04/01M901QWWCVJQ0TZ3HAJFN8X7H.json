@@ -1,0 +1,16 @@
+{
+  "id": "01M901QWWCVJQ0TZ3HAJFN8X7H",
+  "ts": "2026-12-04T08:11:43.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "st.start",
+  "subject": {
+    "type": "thread",
+    "id": "ST35d95d8e3c3813ca"
+  },
+  "payload": {
+    "from": "triage",
+    "reason": null,
+    "to": "wip"
+  }
+}

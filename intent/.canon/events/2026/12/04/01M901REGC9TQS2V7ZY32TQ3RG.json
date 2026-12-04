@@ -1,0 +1,15 @@
+{
+  "id": "01M901REGC9TQS2V7ZY32TQ3RG",
+  "ts": "2026-12-04T08:12:01.420Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "No push, no tag and no brew release without hv's word (gladstone-desk's handover, section 6)."
+  }
+}

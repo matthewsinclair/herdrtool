@@ -1,0 +1,15 @@
+{
+  "id": "01M902GWZCX1AK4R38JV6JD6ES",
+  "ts": "2026-12-04T08:25:22.668Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"zsh, 1 yes, 2a, 3 yes\". The questions, in vc's wording: zsh, not Rust, for now. 1: ctl's open points 2 to 4 as the Desk recommends (a terminal's role comes from its Herdr tab name; no ask to Herdr upstream now; the exclude list goes in ~/.config/herdrtool/config.yaml under exclude), and compact ends when the screen shows \"Compacted\", not on idle. 2a: the rename ships alone as herdrtool 0.4.0, in one cut-over window, in the order vc gave; ctl ships later as 0.5.0, by a plain brew upgrade. 3: vc commits today's Intent setup as one local commit, and declares the language shell."
+  }
+}

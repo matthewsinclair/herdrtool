@@ -1,0 +1,15 @@
+{
+  "id": "01M901REGW0NG3YXBZ0V7QFN69",
+  "ts": "2026-12-04T08:12:01.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Today's Intent setup is not committed: intent/, AGENTS.md, CLAUDE.md, .prettierignore and the .gitignore change. It goes in one commit of its own, on hv's word."
+  }
+}

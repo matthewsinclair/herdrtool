@@ -1,0 +1,15 @@
+{
+  "id": "01M902HHNC1QFB92KCBBNQF368",
+  "ts": "2026-12-04T08:25:43.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST35d95d8e3c3813ca/dee38c6b: rename the repo to herdrtool, with the verbs cfg and ctl, in zsh. Then one test run and one commit."
+  }
+}

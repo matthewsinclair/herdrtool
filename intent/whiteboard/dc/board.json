@@ -1,0 +1,17 @@
+{
+  "schema": "intent/board@4.1",
+  "node": {
+    "moniker": "dc",
+    "name": "DevX Claude",
+    "role": "devx",
+    "heartbeat_at": "2026-12-04T07:56:32.933Z",
+    "status": "paused",
+    "focus": "",
+    "claims": [],
+    "recorded_at": "2026-12-04T07:56:32.933Z",
+    "migrated_at": "2026-12-04T07:56:32.933Z"
+  },
+  "items": [],
+  "sent": [],
+  "handled": []
+}

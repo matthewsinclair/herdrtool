@@ -1,0 +1,14 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "ST35d95d8e3c3813ca",
+  "origin": "01M901EZFA87BP0ZEK2YF670DK",
+  "realised": true,
+  "title": "Move from hrdrcfg to herdrtool",
+  "slug": "move-from-hrdrcfg-to-herdrtool",
+  "status": "wip",
+  "created": "2026-12-04",
+  "objective": "Rename hrdrcfg to herdrtool in every place, and make herdrtool one tool with verbs. Each verb works by its short name and by its long name:\n\n- `herdrtool cfg` or `herdrtool config` does what hrdrcfg does today: up, down, show, ls, sort, discover and init.\n- `herdrtool ctl` or `herdrtool control` is the verb that ST7a283c58654bba54 adds. This thread gets the tool ready for it.\n\nThe new names replace the old ones with no shim: the release reads only the new names.",
+  "context": "hv decided the rename on 2026-12-04, in the Desk's window: the old name was a misspelling of \"herdr\". herdrtool is the repo for all Herdr extension work, and its verbs are subcommands. gladstone-desk's handover of 2026-12-04 has the details: /Users/matts/Devel/agt/gladstone-desk/work/20261204/herdrtool-handover.md.\n\nDone before this thread: hv renamed the GitHub repo to matthewsinclair/herdrtool. The Desk moved the working tree to ~/Devel/prj/Herdrtool and the bare repo to ~/Dropbox/Repositories/Devel/Herdrtool, and set the remote `upstream`. All three were at 9b0239c.\n\nIn this repo, the old name is in:\n\n- bin/hrdrcfg;\n- the project folder `.hrdrcfg/` and its file suffix `.hrdrcfg`;\n- the config folder `~/.config/hrdrcfg/`;\n- the variables `HRDRCFG_HERDR`, `HRDRCFG_HC`, `HRDRCFG_CONFIG` and `HRDRCFG_SPACES`;\n- README.md and test/run.zsh;\n- packaging/homebrew/hrdrcfg.rb, whose homepage and url still name github.com/matthewsinclair/hrdrcfg;\n- design/images/hrdrcfg-logo.svg.\n\nOutside this repo, each owner makes the change, and the Desk relays:\n\n- the Homebrew tap matthewsinclair/homebrew-hrdrcfg: hv renames it, and vc edits its formula;\n- Homebrew on each Mac: hv;\n- Molt-matts: config/hrdrcfg/ (config.yaml and spaces/*.hrdrcfg), config/git/gitignore_global lines 37 to 40, and instances/rhadamanth/molt.toml line 61: molt-vc;\n- Molt: liberators/herdr.sh, test/liberators/herdr.bats, README.md, CHANGELOG.md and intent/llm/MODULES.md: molt-vc;\n- `.hrdrcfg/dft.hrdrcfg` in Conflab, Devbin, Gtools, Intent, Laksa-dc, Laksa, Molt and Utilz: each project's vc;\n- the notes of rhadamanth-sysadm and of gladstone-desk: their owners.\n\nThe release, the Molt-matts config and the 8 projects change in one window. vc proposes the order, and hv rules on it.\n\nNo push, no tag and no brew release without hv's word. No Python: zsh, and Rust only if the tool outgrows zsh.",
+  "body": "",
+  "preamble": ""
+}

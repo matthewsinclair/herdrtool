@@ -1,0 +1,14 @@
+{
+  "id": "01M901EZFR0FGDT719JNP41R9Z",
+  "ts": "2026-12-04T08:06:51.128Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "ST7a283c58654bba54"
+  },
+  "payload": {
+    "title": "Add ctl verb to help for LLM control of Herdr sessions"
+  }
+}

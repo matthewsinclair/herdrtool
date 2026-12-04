@@ -1,0 +1,15 @@
+{
+  "id": "01M901REEV115JEJ43AP6V8NA8",
+  "ts": "2026-12-04T08:12:01.371Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"Let's create and start two new steel threads: 1. \"Move from hrdrcfg to herdrtool\" - this should be obvious, it's all of the work to update the repo to the new name and get ready to support the two verbs cfg (or config) and ctl (or control). Both short and long names should work. 2. \"Add ctl verb to help for LLM control of Herdr sessions\" - which is the new work.\" vc made them: ST35d95d8e3c3813ca and ST7a283c58654bba54."
+  }
+}

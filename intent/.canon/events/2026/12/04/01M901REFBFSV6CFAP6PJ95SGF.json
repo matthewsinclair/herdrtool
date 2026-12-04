@@ -1,0 +1,15 @@
+{
+  "id": "01M901REFBFSV6CFAP6PJ95SGF",
+  "ts": "2026-12-04T08:12:01.387Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST35d95d8e3c3813ca, the build of the rename: until hv answers whether to move to Rust now (put to hv on 2026-12-04 in live chat). vc recommends zsh."
+  }
+}

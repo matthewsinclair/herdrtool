@@ -1,0 +1,15 @@
+{
+  "id": "01M901REFVK8BES8GFJDDSVG2N",
+  "ts": "2026-12-04T08:12:01.403Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST7a283c58654bba54, the build of ctl: until hv rules on open points 2 to 4 and on the compact correction, in the thread's design.md (put to hv on 2026-12-04 in live chat)."
+  }
+}

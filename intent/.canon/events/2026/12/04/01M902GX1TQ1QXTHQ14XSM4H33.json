@@ -1,0 +1,15 @@
+{
+  "id": "01M902GX1TQ1QXTHQ14XSM4H33",
+  "ts": "2026-12-04T08:25:22.747Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST35d95d8e3c3813ca/b6a55f7f"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Cut over to herdrtool 0.4.0 in one window"
+  }
+}

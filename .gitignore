@@ -1,1 +1,19 @@
 .DS_Store
+
+# The Intent runtime store: per-machine, rebuilt from the committed extract.
+intent/.cache/
+
+# Intent's store snapshots and text exports: per-machine, never committed.
+intent/.backup/
+
+# Finder's view settings on macOS: per-machine, never committed.
+intent/**/.DS_Store
+
+# An Intent view of many records: every clone renders its own from the store, so none is committed.
+intent/st/steel_threads.md
+
+# An Intent view of many records: every clone renders its own from the store, so none is committed.
+intent/todo.md
+
+# An Intent view of many records: every clone renders its own from the store, so none is committed.
+intent/st/*/acceptance.md

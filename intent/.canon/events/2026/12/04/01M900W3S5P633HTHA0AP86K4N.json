@@ -1,0 +1,26 @@
+{
+  "id": "01M900W3S5P633HTHA0AP86K4N",
+  "ts": "2026-12-04T07:56:32.933Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.init",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "base": "team",
+    "corrected": [],
+    "declaration": true,
+    "layers": [],
+    "registered": [
+      "vc",
+      "cc",
+      "ic",
+      "ac",
+      "dc",
+      "hv"
+    ],
+    "retired": []
+  }
+}
