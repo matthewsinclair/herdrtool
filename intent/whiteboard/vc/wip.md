@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 907d54d9-6340-4fd2-956d-e140a3b3ad86
-heartbeat_at: 2026-12-04 09:58Z
+heartbeat_at: 2026-12-04 11:13Z
 status: active
-focus: "herdrtool 0.4.0 committed (270c296); window waits on the cuts and hv; ctl next, on a branch"
+focus: "ctl built on branch ctl (8092377, 104 tests pass); the cfg faults wait on hv's ruling; the 0.4.0 window waits on the cuts and hv"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 ---
 
@@ -13,16 +13,16 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout. (edited)
+- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. The build and the fixes for the critic's ctl findings are committed (8092377; 104 tests pass). Next: the thread's acceptance criteria. Intent verbs run only in the main checkout. (edited)
 
 ## TODO
 
-- ST7a283c58654bba54/c6a6d089: README.md covers ctl in full: its recipes, selectors, safety rules, output, and the config keys exclude and dialogs (hv, 2026-12-04, in vc's live chat).
-- ctl (ST7a283c58654bba54/c6a6d089): build hv's decision 4, the one-key test of text in Claude's prompt line. Live facts from a scratch Claude: a typed / replaces the greyed-out text and Backspace brings it back; a draft keeps the / and Backspace restores it; a new Claude shows 'Try ...' text at once; the / menu opens above the prompt box, and prompt_text still reads the prompt line. Then: poll the prompt line after keys (up to 2 s), quote the literal compares, the stand-in's placeholder and backspace, the tests, the help and README, a live run of each recipe on a scratch Claude in ~/Devel/scratch, the formula, design.md, critic-shell.
+_(none)_
 
 ## Holds
 
 - ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2, devbin 0.1.40 and Molt 1.5.5 have ended (Molt 1.5.5 by hv's Molt decision 76), and hv gives the word for the window. (edited)
+- cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes.
 
 ## Watch-outs
 

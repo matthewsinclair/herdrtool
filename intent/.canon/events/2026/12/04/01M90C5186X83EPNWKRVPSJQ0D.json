@@ -1,0 +1,15 @@
+{
+  "id": "01M90C5186X83EPNWKRVPSJQ0D",
+  "ts": "2026-12-04T11:13:39.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "cfg faults that the shell critic found, in code that hrdrcfg already has: cfg discover --yes can empty a user's tab file, each discover write changes backslash escapes, and cfg up splits a tab name that holds a space. Until hv's board holds a ruling on whether herdrtool 0.5.0 carries their fixes."
+  }
+}

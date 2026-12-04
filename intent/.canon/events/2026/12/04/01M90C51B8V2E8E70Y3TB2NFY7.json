@@ -1,0 +1,16 @@
+{
+  "id": "01M90C51B8V2E8E70Y3TB2NFY7",
+  "ts": "2026-12-04T11:13:39.688Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 2,
+    "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/scratch/Herdrtool-ctl on branch ctl. The build and the fixes for the critic's ctl findings are committed (8092377; 104 tests pass). Next: the thread's acceptance criteria. Intent verbs run only in the main checkout."
+  }
+}
