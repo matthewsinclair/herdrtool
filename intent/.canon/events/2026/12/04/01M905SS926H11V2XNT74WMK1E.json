@@ -1,0 +1,15 @@
+{
+  "id": "01M905SS926H11V2XNT74WMK1E",
+  "ts": "2026-12-04T09:22:39.522Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ctl (ST7a283c58654bba54/c6a6d089): build hv's decision 4, the one-key test of text in Claude's prompt line. Live facts from a scratch Claude: a typed / replaces the greyed-out text and Backspace brings it back; a draft keeps the / and Backspace restores it; a new Claude shows 'Try ...' text at once; the / menu opens above the prompt box, and prompt_text still reads the prompt line. Then: poll the prompt line after keys (up to 2 s), quote the literal compares, the stand-in's placeholder and backspace, the tests, the help and README, a live run of each recipe on a scratch Claude in ~/Devel/scratch, the formula, design.md, critic-shell."
+  }
+}

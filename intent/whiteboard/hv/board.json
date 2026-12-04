@@ -51,6 +51,14 @@
       "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"zsh, 1 yes, 2a, 3 yes\". The questions, in vc's wording: zsh, not Rust, for now. 1: ctl's open points 2 to 4 as the Desk recommends (a terminal's role comes from its Herdr tab name; no ask to Herdr upstream now; the exclude list goes in ~/.config/herdrtool/config.yaml under exclude), and compact ends when the screen shows \"Compacted\", not on idle. 2a: the rename ships alone as herdrtool 0.4.0, in one cut-over window, in the order vc gave; ctl ships later as 0.5.0, by a plain brew upgrade. 3: vc commits today's Intent setup as one local commit, and declares the language shell.",
       "state": "live",
       "recorded_at": "2026-12-04T08:25:22.668Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 4,
+      "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"3: No / 2: Ok, do this / 1: No\". The question, in vc's wording: how ctl treats text in Claude's prompt line. Claude Code shows a greyed-out prompt suggestion there, and hc read gives no colour, so ctl cannot tell a suggestion from a person's draft. 1: keep the strict check, and refuse any text. 2: test with one key: ctl types the first key of its command and reads the prompt line; if the line holds only that key, the text was a suggestion and ctl goes on; if it holds more, the text was a draft, so ctl presses Backspace once to restore it, and refuses. The premise: a typed key removes a suggestion; vc tests it on a scratch Claude before ctl relies on it. 3: turn prompt suggestions off in every Claude session, in Molt-matts. hv chose 2.",
+      "state": "live",
+      "recorded_at": "2026-12-04T09:18:58.268Z"
     }
   ],
   "sent": [],

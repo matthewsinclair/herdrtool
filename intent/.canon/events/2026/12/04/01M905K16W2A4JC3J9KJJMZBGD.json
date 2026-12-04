@@ -1,0 +1,15 @@
+{
+  "id": "01M905K16W2A4JC3J9KJJMZBGD",
+  "ts": "2026-12-04T09:18:58.268Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to vc in live chat on 2026-12-04; hv's words: \"3: No / 2: Ok, do this / 1: No\". The question, in vc's wording: how ctl treats text in Claude's prompt line. Claude Code shows a greyed-out prompt suggestion there, and hc read gives no colour, so ctl cannot tell a suggestion from a person's draft. 1: keep the strict check, and refuse any text. 2: test with one key: ctl types the first key of its command and reads the prompt line; if the line holds only that key, the text was a suggestion and ctl goes on; if it holds more, the text was a draft, so ctl presses Backspace once to restore it, and refuses. The premise: a typed key removes a suggestion; vc tests it on a scratch Claude before ctl relies on it. 3: turn prompt suggestions off in every Claude session, in Molt-matts. hv chose 2."
+  }
+}

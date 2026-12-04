@@ -1,0 +1,15 @@
+{
+  "id": "01M9045V4E5VTZA8ZJ051ZS7HM",
+  "ts": "2026-12-04T08:54:17.486Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST7a283c58654bba54/c6a6d089: README.md covers ctl in full: its recipes, selectors, safety rules, output, and the config keys exclude and dialogs (hv, 2026-12-04, in vc's live chat)."
+  }
+}

@@ -85,6 +85,22 @@
       "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/prj/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.",
       "state": "live",
       "recorded_at": "2026-12-04T08:36:06.948Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 2,
+      "text": "ST7a283c58654bba54/c6a6d089: README.md covers ctl in full: its recipes, selectors, safety rules, output, and the config keys exclude and dialogs (hv, 2026-12-04, in vc's live chat).",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:54:17.486Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 3,
+      "text": "ctl (ST7a283c58654bba54/c6a6d089): build hv's decision 4, the one-key test of text in Claude's prompt line. Live facts from a scratch Claude: a typed / replaces the greyed-out text and Backspace brings it back; a draft keeps the / and Backspace restores it; a new Claude shows 'Try ...' text at once; the / menu opens above the prompt box, and prompt_text still reads the prompt line. Then: poll the prompt line after keys (up to 2 s), quote the literal compares, the stand-in's placeholder and backspace, the tests, the help and README, a live run of each recipe on a scratch Claude in ~/Devel/scratch, the formula, design.md, critic-shell.",
+      "state": "live",
+      "recorded_at": "2026-12-04T09:22:39.522Z"
     }
   ],
   "sent": [],
