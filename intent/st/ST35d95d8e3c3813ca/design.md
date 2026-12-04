@@ -84,3 +84,13 @@ On hv's decision 10, vc moved the config file in the three projects with no live
 Line 1 is a YAML comment. So herdrtool reads a file the same way when line 1 still has the old text.
 
 The Desk routed the other projects to their vcs. Laksa (81294c92f), Devbin (8829ad41) and Intent (63da49d65) are done. Laksa-dc takes the rename by `git reset --keep`, and Laksa-dc18 by a commit from laksa-dc. Laksa-dcp10 is a landed worktree that laksa-dc removes, so it drops out of `herdrtool cfg ls` on purpose. Step 6 then expects 13 spaces: the 14 of step 1 less Laksa-dcp10.
+
+The Desk reported step 4 complete at 15:45Z. Laksa-dc is on 81294c92f, Laksa-dc18 is on 5c66df2e9, and Laksa-dcp10 is removed.
+
+### Step 3
+
+molt-vc renamed `config/hrdrcfg` to `config/herdrtool` in Molt-matts (6232553), and moved Molt's own space file (594875e9). So `~/.config/hrdrcfg` points at a folder that is gone, and hrdrcfg finds no config until step 5. Nobody uses hrdrcfg in that gap.
+
+### Step 5
+
+hv was away from 15:45Z. So step 5 and the rest of step 2 wait for hv's return.

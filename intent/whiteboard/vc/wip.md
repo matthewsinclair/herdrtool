@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Done: step 1 (hrdrcfg ls at 15:30Z, 14 spaces); the tag v0.4.0 on 270c296, on both remotes; step 4 in Conflab, Gtools and Utilz (hv's decision 10). Waiting: the tap's rename and the push of 3726ccf (~/Devel/scratch/homebrew-herdrtool). vc's session refused that command, so it is with hv. Then the check in step 6, after step 5. (edited)
+- ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Done: steps 1, 3 and 4, and step 2's tag v0.4.0 on both remotes. Waiting for hv's return: the tap's rename and the push of 3726ccf (~/Devel/scratch/homebrew-herdrtool), which vc's session refused, then step 5. Then vc's check in step 6, which expects 13 spaces. (edited)
 
 ## TODO
 
