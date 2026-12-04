@@ -109,7 +109,7 @@ A recipe is one act on a terminal. Join recipes with `then`: each terminal runs 
 | `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                                                                   | Claude takes it                              | 60 s  |
 | `compact`        | Claude, ready                    | types `/compact`, then presses Enter                                                                 | the screen shows `Compacted`                 | 900 s |
 | `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter                                                    | Claude has stopped                           | 60 s  |
-| `stage <line>`   | a shell                          | presses Ctrl+L until the shell reads keys, then Ctrl+E and Ctrl+U, then types the line with no Enter | the line is on the screen                    | 30 s  |
+| `stage <line>`   | zsh, bash, fish, tcsh or nu      | presses Ctrl+L until the shell reads keys, then Ctrl+E and Ctrl+U, then types the line with no Enter | the line is on the screen                    | 30 s  |
 | `start`          | a shell with a line from `stage` | presses Enter                                                                                        | Claude runs, and its prompt is on the screen | 120 s |
 | `message <text>` | Claude                           | sends the text with `hc send`                                                                        | `hc` delivered it                            | 120 s |
 
@@ -119,7 +119,7 @@ A `<cmd>`, `<line>` or `<text>` can hold the fields `{terminal}`, `{team}`, `{se
 
 `slash`, `compact`, `exit` and `stage` type with `hc keys`, which types only letters, digits, spaces and the marks `` - = [ ] \ ; ' , . / ` ``. ctl refuses a text with another character before it presses a key.
 
-`stage` and `start` work as a pair. `stage` types the line into the shell, does not press Enter, and puts the labels `herdrtool.staged` and `herdrtool.line` on the terminal. `start` presses Enter only in a labelled terminal whose screen still shows the line, and then takes the labels off. So `exit then stage` stops a team and leaves each start line ready, and a later `start` starts the team again.
+`stage` and `start` work as a pair. `stage` presses Ctrl+L to learn that the shell reads keys, so it takes only a shell whose Ctrl+L clears the screen, and refuses another shell before any key. `stage` types the line into the shell, does not press Enter, and puts the labels `herdrtool.staged` and `herdrtool.line` on the terminal. `start` presses Enter only in a labelled terminal whose screen still shows the line, and then takes the labels off. So `exit then stage` stops a team and leaves each start line ready, and a later `start` starts the team again.
 
 ### Safety
 

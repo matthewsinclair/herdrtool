@@ -204,13 +204,13 @@ case $verb in
       print -ru2 -- '{"error":{"kind":"blocked","message":"the program is blocked"}}'
       exit 1
     fi
-    jqw $f --arg t $pos[2] '.lines += ["❯ " + $t] | .stream += ["❯ " + $t] | .turn += 1 | .status = "done"'
+    jqw $f --arg t $pos[2] '.lines += ["❯ " + $t] | .stream += ["❯ " + $t] | .turn += 1 | .status = "done"' || exit 1
     jq -c '{started: true, status: "idle", turn}' $f ;;
   wait)
     open_term $pos[1]
     if [[ -n $output ]]; then
       if [[ $(jq -r '.message_once // false' $f) == true ]]; then
-        jqw $f '.message_once = false'
+        jqw $f '.message_once = false' || exit 1
         jq -c '{ended: false, reason: "message", status, turn}' $f
         exit 0
       fi
@@ -225,7 +225,7 @@ case $verb in
       done
       jq -c '{ended: false, reason: "timeout", status, turn}' $f
     elif [[ $(jq -r .status $f) == working && $(jq -r '.finish_on_wait // false' $f) == true ]]; then
-      jqw $f '.status = "done"'
+      jqw $f '.status = "done"' || exit 1
       jq -c '{ended: true, reason: "status", status, turn}' $f
     else
       # hc waits for the next stop, and none comes here: it waits its full
@@ -237,9 +237,9 @@ case $verb in
     open_term $pos[1]
     for kv in $pos[2,-1]; do
       if [[ -z ${kv#*=} ]]; then
-        jqw $f --arg k ${kv%%=*} '.labels |= del(.[$k])'
+        jqw $f --arg k ${kv%%=*} '.labels |= del(.[$k])' || exit 1
       else
-        jqw $f --arg k ${kv%%=*} --arg v ${kv#*=} '.labels[$k] = $v'
+        jqw $f --arg k ${kv%%=*} --arg v ${kv#*=} '.labels[$k] = $v' || exit 1
       fi
     done
     jq -c '{labels}' $f ;;

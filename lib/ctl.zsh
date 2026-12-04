@@ -25,7 +25,12 @@ CTL_PLACE_SEP=' / '
 # The programs, as hc ls names them, that are shells.
 CTL_SHELLS=(zsh bash sh dash ksh mksh fish tcsh csh nu)
 # The program, as hc ls names it, is a shell: is_shell <program>.
-is_shell() { (( ${CTL_SHELLS[(Ie)$1]} )); }
+is_shell() { (( ${CTL_SHELLS[(Ie)${1:-}]} )); }
+# The shells whose line editor clears the screen and draws its prompt again
+# on Ctrl+L. stage learns from this that a shell reads keys, so it takes only
+# these. dash, mksh, ksh93 and csh leave ^L on the screen, or draw the line
+# again with no clear. sh is dash on some systems.
+CTL_STAGE_SHELLS=(zsh bash fish tcsh nu)
 # The marks hc keys can type. It types letters (capitals with shift),
 # digits and spaces too, and nothing else.
 CTL_MARKS=(- = '[' ']' '\' ';' "'" , . / '`')
@@ -52,9 +57,9 @@ Recipes: what each needs first, what it does, and what it checks after.
   compact         Claude, ready: type /compact, then Enter; the screen shows
                   Compacted
   exit            Claude: Escape, type /exit, Enter; Claude has stopped
-  stage <line>    a shell: Ctrl+L until the shell reads keys, Ctrl+E,
-                  Ctrl+U, type the line, no Enter; the line is on the
-                  screen
+  stage <line>    zsh, bash, fish, tcsh or nu: Ctrl+L until the shell
+                  reads keys, Ctrl+E, Ctrl+U, type the line, no Enter; the
+                  line is on the screen
   start           a shell with a line from stage: Enter; Claude runs, and
                   its prompt is on the screen
   message <text>  Claude: hc send; hc delivered the text
@@ -392,7 +397,7 @@ ctl_why() {
     [[ $agent == any || $ag == $agent ]] || REPLY="the program is ${ag:-unknown}, not $agent"
   elif (( ! explicit )); then
     case $first in
-      stage|start) is_shell $ag || REPLY="the program is ${ag:-unknown}, not a shell" ;;
+      stage|start) is_shell "$ag" || REPLY="the program is ${ag:-unknown}, not a shell" ;;
       *)           [[ $ag == $CTL_CLAUDE ]] || REPLY="the program is ${ag:-unknown}, not Claude" ;;
     esac
   fi

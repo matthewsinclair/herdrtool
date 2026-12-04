@@ -330,7 +330,7 @@ need_shell() {
   local ag
   read_row || refuse "no live terminal $T"
   ag=$(row_field agent)
-  is_shell $ag || refuse "the program is ${ag:-unknown}, not a shell"
+  is_shell "$ag" || refuse "the program is ${ag:-unknown}, not a shell"
 }
 
 # The program that hc names now is a shell. stage checks it after each
@@ -339,7 +339,7 @@ still_shell() {
   local ag
   read_row || fail "the terminal is gone; pressed only Ctrl+L"
   ag=$(row_field agent)
-  is_shell $ag || fail "the program is ${ag:-unknown} now, not a shell; pressed only Ctrl+L"
+  is_shell "$ag" || fail "the program is ${ag:-unknown} now, not a shell; pressed only Ctrl+L"
 }
 
 # The whole seconds left before a deadline, at least 1.
@@ -490,6 +490,8 @@ step_stage() {
   local -i limit=$(step_limit stage) deadline
   local -a line_keys
   need_shell
+  (( ${CTL_STAGE_SHELLS[(Ie)$(row_field agent)]} )) ||
+    refuse "the shell is $(row_field agent), and stage needs one whose Ctrl+L clears the screen: ${(j:, :)CTL_STAGE_SHELLS}"
   can_type $line || refuse "$(cannot_type $line)"
   line_keys=($KEYS)
   (( DRY )) && return 0

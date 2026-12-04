@@ -250,6 +250,20 @@ check "stage: a program that starts before the shell reads keys fails the step" 
   "$(jq -r '.result + ": " + .detail' <<<$out)"
 check "stage: that program gets no key but Ctrl+L, and no label goes on" \
   "keys ctrl+l|" "$(acts t1 | tr '|' '\n' | sed '1,/^keys enter$/d' | sort -u | paste -sd '|' -)|$(input_of t1)"
+# stage learns from Ctrl+L that a shell reads keys, so it takes only a shell
+# whose Ctrl+L clears the screen.
+term t9 '{"where": "devel/demo / d9", "agent": "dash", "status": null, "mode": "shell"}'
+out=$($HERDRTOOL ctl stage 'echo hi' --terminal t9 --json)
+check "stage: a shell whose Ctrl+L does not clear the screen is refused before any key" \
+  "refused: stage: the shell is dash, and stage needs one whose Ctrl+L clears the screen: zsh, bash, fish, tcsh, nu|" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t9)"
+# hc can name no program for a terminal.
+term t9 '{"where": "devel/demo / d9", "agent": null, "status": null, "mode": "shell"}'
+out=$($HERDRTOOL ctl stage 'echo hi' --terminal t9 --json 2>$TMP/ctl.err)
+check "stage: a terminal with no program is refused, with no zsh error" \
+  "refused: stage: the program is unknown, not a shell|" "$(jq -r '.result + ": " + .detail' <<<$out)|$(<$TMP/ctl.err)"
+got=$($HERDRTOOL ctl stage 'echo hi' --dry-run --json 2>&1 >/dev/null)
+check "stage: the selection leaves out a terminal with no program, with no zsh error" "" "$got"
 
 # hc can put a notice on stderr and exit 0. This stand-in for hc drops
 # Enter, so Claude stays. After that, each call puts a notice on stderr,
