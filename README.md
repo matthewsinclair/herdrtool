@@ -103,15 +103,15 @@ ctl never takes its caller's own terminal (`$HC_TERMINAL_ID`), or a terminal who
 
 A recipe is one act on a terminal. Join recipes with `then`: each terminal runs them in order, and stops at the first one that is refused or fails. ctl works on 8 terminals at once (`--jobs <n>`).
 
-| Recipe           | Needs first                      | Does                                                            | Checks after                                 | Limit |
-| ---------------- | -------------------------------- | --------------------------------------------------------------- | -------------------------------------------- | ----- |
-| `ls`             | nothing                          | lists the selected terminals, and acts on none                  |                                              |       |
-| `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                              | Claude takes it                              | 60 s  |
-| `compact`        | Claude, ready                    | types `/compact`, then presses Enter                            | the screen shows `Compacted`                 | 900 s |
-| `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter               | Claude has stopped                           | 60 s  |
-| `stage <line>`   | a shell                          | presses Ctrl+C, runs `clear`, then types the line with no Enter | the line is on the screen                    | 30 s  |
-| `start`          | a shell with a line from `stage` | presses Enter                                                   | Claude runs, and its prompt is on the screen | 120 s |
-| `message <text>` | Claude                           | sends the text with `hc send`                                   | `hc` delivered it                            | 120 s |
+| Recipe           | Needs first                      | Does                                                                                                 | Checks after                                 | Limit |
+| ---------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------- | ----- |
+| `ls`             | nothing                          | lists the selected terminals, and acts on none                                                       |                                              |       |
+| `slash <cmd>`    | Claude, ready                    | types `/<cmd>`, then presses Enter                                                                   | Claude takes it                              | 60 s  |
+| `compact`        | Claude, ready                    | types `/compact`, then presses Enter                                                                 | the screen shows `Compacted`                 | 900 s |
+| `exit`           | Claude                           | presses Escape, types `/exit`, then presses Enter                                                    | Claude has stopped                           | 60 s  |
+| `stage <line>`   | a shell                          | presses Ctrl+L until the shell reads keys, then Ctrl+E and Ctrl+U, then types the line with no Enter | the line is on the screen                    | 30 s  |
+| `start`          | a shell with a line from `stage` | presses Enter                                                                                        | Claude runs, and its prompt is on the screen | 120 s |
+| `message <text>` | Claude                           | sends the text with `hc send`                                                                        | `hc` delivered it                            | 120 s |
 
 Ready means that `hc ls` shows `idle` or `done`. ctl refuses a Claude that is not ready. With `--when idle`, it waits up to 900 s for Claude to be ready before each act. `--timeout <s>` sets every limit.
 

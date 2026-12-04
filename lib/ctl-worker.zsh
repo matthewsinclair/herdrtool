@@ -156,9 +156,8 @@ last_line() {
 }
 
 # Wait until the screen stays the same for CTL_SETTLE seconds, for up to
-# <limit> seconds. A program that has just ended can still draw, and a shell
-# can lose keys that come then: right after Claude's /exit, the shell lost
-# stage's Enter, and took the same keys once its screen was still.
+# <limit> seconds, with the screen in SCREEN. A still screen does not show
+# that a shell reads keys: see shell_reads.
 wait_quiet() {
   local -i limit=$1
   local before
@@ -246,22 +245,27 @@ answer_dialog() {
 
 # --- preconditions -------------------------------------------------------------
 
-# Wait until Claude stops working. A message to ctl's caller also ends hc
-# wait, so a wait that ends for a message starts again.
+# Wait until Claude is ready, or the terminal runs another program, for up to
+# the limit. A dialog holds Claude until a person answers it. hc wait waits
+# for the next time that Claude stops working: on a Claude that does not
+# work, it waits its full timeout, and exits 0 with the reason timeout. So
+# the status comes first, and each hc wait is at most CTL_WAIT_STEP seconds,
+# with the status read again after it. A stop can come just before hc wait
+# starts, an answer to a dialog need not end hc wait, and a message to ctl's
+# caller ends it too.
 wait_idle() {
   local -i limit=${LIMIT_ALL:-$CTL_IDLE_LIMIT} deadline left
-  local reason
+  local st
   deadline=$(( EPOCHSECONDS + limit ))
   while :; do
+    read_row || refuse "no live terminal $T"
+    [[ $(row_field agent) == $CTL_CLAUDE ]] || return 0
+    st=$(row_field status)
+    [[ $st == (idle|done) ]] && return 0
     left=$(( deadline - EPOCHSECONDS ))
-    (( left > 0 )) || refuse "Claude still works after ${limit}s (--when idle)"
-    hc_run wait --json --timeout $left -- $T || refuse "hc wait: $(hc_why)"
-    reason=$(jq -r '.reason // ""' <<<$ANSWER) || refuse "hc wait: cannot read its answer"
-    case $reason in
-      message) continue ;;
-      timeout) refuse "Claude still works after ${limit}s (--when idle)" ;;
-      *)       return 0 ;;
-    esac
+    (( left > 0 )) || refuse "Claude is not ready after ${limit}s: hc shows ${st:-no status} (--when idle)"
+    hc_run wait --json --timeout $(( left < CTL_WAIT_STEP ? left : CTL_WAIT_STEP )) -- $T ||
+      refuse "hc wait: $(hc_why)"
   done
 }
 
@@ -308,7 +312,11 @@ need_claude() {
   why=$(held_why)
   [[ -z $why ]] || refuse "$why"
   st=$(row_field status)
-  [[ $mode == ready && $st != (idle|done) ]] && refuse "Claude is ${st:-without a status}, not ready (--when idle waits)"
+  if [[ $mode == ready && $st != (idle|done) ]]; then
+    # With --when idle, the status changed after wait_idle read it.
+    [[ $WHEN == idle ]] && refuse "Claude is ${st:-without a status}, not ready"
+    refuse "Claude is ${st:-without a status}, not ready (--when idle waits)"
+  fi
   text=$(prompt_text $SCREEN) || refuse "Claude's prompt is not on the screen"
   [[ -n $text ]] || return 0
   if (( DRY )); then
@@ -322,7 +330,47 @@ need_shell() {
   local ag
   read_row || refuse "no live terminal $T"
   ag=$(row_field agent)
-  (( ${CTL_SHELLS[(Ie)$ag]} )) || refuse "the program is ${ag:-unknown}, not a shell"
+  is_shell $ag || refuse "the program is ${ag:-unknown}, not a shell"
+}
+
+# The program that hc names now is a shell. stage checks it after each
+# Ctrl+L: another program fails the step, and no other key goes in.
+still_shell() {
+  local ag
+  read_row || fail "the terminal is gone; pressed only Ctrl+L"
+  ag=$(row_field agent)
+  is_shell $ag || fail "the program is ${ag:-unknown} now, not a shell; pressed only Ctrl+L"
+}
+
+# The whole seconds left before a deadline, at least 1.
+secs_left() {
+  local -i left=$(( $1 - EPOCHREALTIME ))
+  print -r -- $(( left > 0 ? left : 1 ))
+}
+
+# Wait until the shell reads keys, for up to <limit> seconds, in a terminal
+# where need_shell has just found a shell. hc names the shell as soon as the
+# program before it ends, and the shell can draw its prompt seconds later:
+# after Claude's /exit, up to 2.3 s later in the live run. Until then, the
+# terminal echoes each key, and the key can be lost, or go to a program that
+# starts there. Ctrl+L tells the two apart, and it changes nothing that
+# matters in either. The terminal echoes it as ^L. A shell's line editor
+# clears the screen, and draws its prompt again. So the shell reads keys
+# when the screen is still after a Ctrl+L, and shows no ^L. A screen that
+# shows ^L from before only takes one more Ctrl+L. The next Ctrl+L goes in
+# only while hc names a shell.
+shell_reads() {
+  local -i limit=$1
+  local -F deadline=$(( EPOCHREALTIME + limit ))
+  while :; do
+    press ctrl+l
+    wait_quiet "$(secs_left $deadline)" ||
+      fail "the screen did not stay still for ${CTL_SETTLE}s after Ctrl+L within ${limit}s; pressed only Ctrl+L"
+    [[ $SCREEN == *'^L'* ]] || return 0
+    (( EPOCHREALTIME < deadline )) ||
+      fail "the screen still shows ^L after ${limit}s of Ctrl+L, so the shell does not read keys; pressed only Ctrl+L"
+    still_shell
+  done
 }
 
 # Type a text into Claude's empty prompt by keys, then check that the prompt
@@ -445,9 +493,11 @@ step_stage() {
   can_type $line || refuse "$(cannot_type $line)"
   line_keys=($KEYS)
   (( DRY )) && return 0
-  wait_quiet $limit || fail "the screen did not stay still for ${CTL_SETTLE}s within ${limit}s; pressed no key"
-  press ctrl+c
-  press c l e a r enter
+  shell_reads $limit
+  still_shell
+  # Ctrl+E then Ctrl+U takes out any text in the shell's line: Ctrl+U alone
+  # keeps the text after the cursor in bash and fish.
+  press ctrl+e ctrl+u
   press $line_keys
   deadline=$(( EPOCHSECONDS + limit ))
   while :; do

@@ -47,6 +47,14 @@ acts() {
 screen_end() { $HERDRTOOL_HC read $1 | jq -r .text | tail -1; }
 # What a stand-in terminal's prompt holds as typed input.
 input_of() { jq -r .input $STUB_HC/terms/${1//\//+}.json; }
+# The keys that a stand-in shell lost before it read keys, each name once.
+lost_of() { jq -r '.lost // [] | unique | join(" ")' $STUB_HC/terms/${1//\//+}.json; }
+# Each plain hc wait (a wait for Claude to stop, not for output) that names a terminal.
+plain_waits() {
+  [[ -f $STUB_HC/calls ]] || return 0
+  jq -r --arg t $1 'select(.[0] == "wait" and index($t) and (index("--output") | not)) | join(" ")' \
+    $STUB_HC/calls | paste -sd '|' -
+}
 # A run's JSON lines as "<terminal> <result>", joined.
 results() { jq -r '.terminal + " " + .result' | paste -sd '|' -; }
 
@@ -107,6 +115,22 @@ check "compact: no key goes into a working Claude" "" "$(acts t3)"
 term t3 '{"where": "devel/demo / dc", "status": "working", "finish_on_wait": true}'
 out=$($HERDRTOOL ctl compact --terminal t3 --when idle --timeout 5 --json)
 check "compact --when idle: waits for Claude, then compacts" "ok" "$(jq -r .result <<<$out)"
+check "compact --when idle: a working Claude gets a wait for its stop" yes "$([[ -n $(plain_waits t3) ]] && print yes)"
+# hc wait waits for the next stop, so on a ready Claude it waits its full timeout.
+out=$($HERDRTOOL ctl compact --terminal t2 --when idle --timeout 5 --json)
+check "compact --when idle: a ready Claude goes on at once, with no wait for a stop" \
+  "ok|" "$(jq -r .result <<<$out)|$(plain_waits t2)"
+term t3 '{"where": "devel/demo / dc", "status": "working"}'
+rm -f $STUB_HC/calls
+out=$($HERDRTOOL ctl compact --terminal t3 --when idle --timeout 1 --json)
+check "compact --when idle: a Claude that still works at the limit is refused, and gets no key" \
+  "refused: compact: Claude is not ready after 1s: hc shows working (--when idle)|" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t3)"
+term t3 '{"where": "devel/demo / dc", "status": "blocked"}'
+out=$($HERDRTOOL ctl exit --terminal t3 --when idle --timeout 1 --json)
+check "--when idle: a dialog holds Claude until the limit, and then ctl refuses it, with no key" \
+  "refused: exit: Claude is not ready after 1s: hc shows blocked (--when idle)|" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t3)"
 term t1 '{"where": "devel/demo / vc", "message_once": true}'
 out=$($HERDRTOOL ctl compact --terminal t1 --timeout 5 --json); rc=$?
 check "compact: a wait that a message ends does not fail it" "ok" "$(jq -r .result <<<$out)"
@@ -193,7 +217,7 @@ demo
 out=$($HERDRTOOL ctl exit then stage 'intent claude start {role}' --terminal t1 --json)
 check "exit then stage: Claude stops, and the start line waits in the shell" "ok" "$(jq -r .result <<<$out)"
 check "exit, then stage: the keys, then the labels for start" \
-  "keys escape|keys / e x i t|keys enter|keys ctrl+c|keys c l e a r enter|keys i n t e n t space c l a u d e space s t a r t space v c|label herdrtool.staged=1 herdrtool.line=intent claude start vc" \
+  "keys escape|keys / e x i t|keys enter|keys ctrl+l|keys ctrl+e ctrl+u|keys i n t e n t space c l a u d e space s t a r t space v c|label herdrtool.staged=1 herdrtool.line=intent claude start vc" \
   "$(acts t1)"
 check "stage: the line is on the screen, not run" "% intent claude start vc" "$(screen_end t1)"
 rm -f $STUB_HC/calls
@@ -207,6 +231,25 @@ check "stage {role}: a seat that is not a role is refused before any key" "refus
 out=$($HERDRTOOL ctl stage 'echo a\c' --dry-run --json); rc=$?
 check "stage: a line with a backslash takes the shells, and is quoted whole" \
   "t5 would: would stage 'echo a\c', exit 0" "$(jq -r '.terminal + " " + .result + ": " + .detail' <<<$out), exit $rc"
+
+# After /exit, hc names the shell at once, and the shell reads keys only
+# some seconds later. Until then, the terminal echoes a key and loses it.
+demo
+term t1 '{"where": "devel/demo / vc", "exit_wake": 3}'
+out=$($HERDRTOOL ctl exit then stage 'intent claude start {role}' --terminal t1 --json)
+check "stage: after /exit, the line goes in once the shell reads keys" \
+  "ok|intent claude start vc" "$(jq -r .result <<<$out)|$(input_of t1)"
+check "stage: the shell lost no key but Ctrl+L" "ctrl+l" "$(lost_of t1)"
+out=$($HERDRTOOL ctl start --terminal t1 --json)
+check "start: then takes that line, and Claude runs" "t1 ok" "$(results <<<$out)"
+demo
+term t1 '{"where": "devel/demo / vc", "exit_wake": 3, "respawn": "claude"}'
+out=$($HERDRTOOL ctl exit then stage 'intent claude start {role}' --terminal t1 --json)
+check "stage: a program that starts before the shell reads keys fails the step" \
+  "failed: exit: Claude stopped; zsh runs now; stage: the program is claude-code now, not a shell; pressed only Ctrl+L" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)"
+check "stage: that program gets no key but Ctrl+L, and no label goes on" \
+  "keys ctrl+l|" "$(acts t1 | tr '|' '\n' | sed '1,/^keys enter$/d' | sort -u | paste -sd '|' -)|$(input_of t1)"
 
 # hc can put a notice on stderr and exit 0. This stand-in for hc drops
 # Enter, so Claude stays. After that, each call puts a notice on stderr,
