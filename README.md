@@ -42,7 +42,7 @@ Keys:
 - `roles_cmd`: a shell command, run in the root, that prints one role per line. Each role becomes a tab of that name, before `tabs`. `""` for none. herdrtool does not know or care where roles come from.
 - `roles_order`: roles to put first, in this order; any others follow in the order printed.
 - `tabs`: tabs after the roles. Each is a name (a shell in the root), or `{name, run, folder}`: `run` is a command line (split as the shell splits words; no pipes) or a list of words; `folder` is relative to the root, absolute, or `~/...`.
-- `roots`: folders `ls` and `discover --all` search for projects: each folder itself, and its children, that hold `.herdrtool/`.
+- `roots`: in `config.yaml` only. The folders that `ls` and `discover --all` search for projects: each folder itself, and its children, that hold `.herdrtool/`.
 - `exclude`: for ctl, in `config.yaml` only. zsh globs that ctl matches against a terminal's place in Herdr, `<team> / <seat>`. ctl never acts on a terminal whose place matches one.
 - `dialogs`: for ctl, in `config.yaml` only. The dialogs that ctl may answer, as a list of `{name, match, keys}`. When the screen holds an entry's `match` text, ctl presses its `keys` (`hc keys` names, eg `enter`). Default: none.
 
@@ -60,6 +60,10 @@ On another machine, a folder is the same path under that machine's home, so it m
 It writes `tabs` whole, because lists replace rather than merge: to `.herdrtool/<user>.herdrtool` in a project (`--to dft` for the project's defaults), or to the `spaces/` file. `--dry-run` only reports; `--yes` accepts everything; with no terminal to ask on, it declines.
 
 `herdrtool cfg discover --all` does this for every open space, and offers a new `spaces/` file for an open space no config describes: its folder is its first tab's, its tabs are Herdr's, each with its folder where that differs. A tab's folder is where its shell is now, which for an agent started from somewhere else may not be where it belongs: read what it proposes.
+
+## Errors
+
+A read that fails stops cfg with exit 1, and puts the reason on stderr. The reads are a `roles_cmd`, a config file, and the answers of `herdr-app` and `hc`. `up` reads every tab before it opens the space, and `discover` reads all that it compares before it asks. So neither acts on part of a read. A usage error exits 2, with the reason on stderr.
 
 ## ctl
 

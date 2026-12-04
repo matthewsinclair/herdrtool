@@ -36,6 +36,6 @@ case ${1:-} in
     version=$(<$HERDRTOOL_HOME/VERSION) || die "cannot read $HERDRTOOL_HOME/VERSION"
     print -r -- "$TOOL $version" ;;
   --help|-h)   usage ;;
-  '')          usage; exit 2 ;;
-  *)           print -ru2 -- "$TOOL: unknown command: $1"; usage >&2; exit 2 ;;
+  '')          usage_error usage $TOOL ;;
+  *)           usage_error usage $TOOL "unknown command: $1" ;;
 esac

@@ -113,11 +113,7 @@ Examples:
 EOF
 }
 
-ctl_bad() {
-  print -ru2 -- "$TOOL ctl: $*"
-  print -ru2 -- "($TOOL ctl --help shows the usage)"
-  exit 2
-}
+ctl_bad() { usage_error ctl_usage "$TOOL ctl" "$@"; }
 
 # The globs in a file, one a line, less blank lines and # comments. It fails
 # when the file cannot be read.
@@ -140,7 +136,7 @@ ctl_map_teams() {
   items=$(all_targets) || die "cannot list the targets that the config describes"
   for item in ${(f)items}; do
     load_listed $item
-    cfg=$(config_json) || die "cannot read the config of $item"
+    cfg=$(config_json $T_FILES) || die "cannot read the config of $item"
     team=$(space_name $cfg) || die "cannot read the space name of $item"
     [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] && continue
     CTL_TEAM_ITEM[$team]=$item
@@ -163,7 +159,7 @@ team_roles() {
   [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] || return 1
   if (( ! ${+CTL_TEAM_ROLES[$team]} )); then
     load_listed $CTL_TEAM_ITEM[$team]
-    cfg=$(config_json) || die "cannot read the config of $team"
+    cfg=$(config_json $T_FILES) || die "cannot read the config of $team"
     roles=$(roles_list $cfg) || die "cannot read the roles of $team (roles_cmd)"
     CTL_TEAM_ROLES[$team]=$roles
   fi
@@ -265,7 +261,7 @@ ctl_parse() {
         expect=then ;;
     esac
   done
-  (( $#steps )) || { ctl_usage >&2; exit 2; }
+  (( $#steps )) || usage_error ctl_usage "$TOOL ctl"
   [[ $expect == then ]] || ctl_bad "'then' needs a recipe after it"
   first=$recipes[1]
   if (( $#recipes > 1 && ${recipes[(Ie)ls]} )); then

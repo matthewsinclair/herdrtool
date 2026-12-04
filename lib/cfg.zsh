@@ -50,7 +50,7 @@ Keys:
                command line (split as the shell does, no pipes) or a list of
                words; folder is relative to the root, absolute, or ~/...
   roots        folders `ls` and `discover --all` search: each one and its
-               children holding .herdrtool/
+               children holding .herdrtool/; read from config.yaml only
 
 On another machine a folder is the same path under that machine's home, so
 it must sit under $HOME here.
@@ -59,10 +59,21 @@ discover writes `tabs` whole (lists replace, they do not merge): to the
 user's file in a project unless --to dft, or to the spaces/ file. Role tabs
 are never written; they come from roles_cmd. An open space no config
 describes is offered a new spaces/ file.
+
+A read that fails (roles_cmd, a config file, herdr-app or hc) stops cfg with
+exit 1, before it changes anything. A usage error exits 2.
 EOF
 }
 
+cfg_bad() { usage_error cfg_usage "$TOOL cfg" "$@"; }
+
 # --- tabs --------------------------------------------------------------------
+
+# The configured tabs as one JSON array, each one an object: the one filter
+# that up, show and discover read the tabs through.
+cfg_tabs() {
+  jq -c '[.tabs // [] | .[] | if type == "string" then {name: .} else . end]' <<<$1 || die "tabs must be a list of tabs"
+}
 
 # A tab's folder as a path here: relative to the root, absolute, or ~/...
 tab_path() {
@@ -74,53 +85,61 @@ tab_path() {
 
 # Tabs, one JSON object per line: {"name", "folder" (a path here), "argv"?, "role"?}.
 tabs_jsonl() {
-  local cfg=$1 role tab run_type line
+  local cfg=$1 roles_text tabs_text role tab name folder run_type line argv_json
   local -a words
-  for role in ${(f)"$(roles_list $cfg)"}; do
+  roles_text=$(roles_list $cfg)
+  for role in ${(f)roles_text}; do
     jq -cn --arg n $role --arg f $T_ROOT '{name: $n, folder: $f, role: true}'
   done
-  jq -c '.tabs // [] | .[] | if type == "string" then {name: .} else . end' <<<$cfg |
-    while IFS= read -r tab; do
-      tab=$(jq -c --arg f "$(tab_path "$(jq -r '.folder // ""' <<<$tab)")" '.folder = $f' <<<$tab)
-      run_type=$(jq -r '.run | type' <<<$tab)
-      case $run_type in
-        null)   jq -c '{name, folder}' <<<$tab ;;
-        array)  jq -c '{name, folder, argv: .run}' <<<$tab ;;
-        string)
-          line=$(jq -r .run <<<$tab)
-          words=(${(Q)${(z)line}})
-          jq -c --argjson argv "$(json_words $words)" '{name, folder, argv: $argv}' <<<$tab ;;
-        *) die "tab $(jq -r .name <<<$tab): run is a $run_type, not a command line or a list" ;;
-      esac
-    done
+  tabs_text=$(cfg_tabs $cfg | jq -c '.[]')
+  for tab in ${(f)tabs_text}; do
+    name=$(jq -r .name <<<$tab)
+    folder=$(jq -r '.folder // ""' <<<$tab)
+    folder=$(tab_path "$folder")
+    run_type=$(jq -r '.run | type' <<<$tab)
+    case $run_type in
+      null)  jq -c --arg f $folder '{name, folder: $f}' <<<$tab ;;
+      array) jq -c --arg f $folder '{name, folder: $f, argv: .run}' <<<$tab ;;
+      string)
+        line=$(jq -r .run <<<$tab)
+        # (@) keeps an empty word, eg the '' in printf '%s|' a '' b.
+        words=("${(@Q)${(z)line}}")
+        argv_json=$(json_words "${words[@]}")
+        jq -c --arg f $folder --argjson argv $argv_json '{name, folder: $f, argv: $argv}' <<<$tab ;;
+      *) die "tab $name: run is a $run_type, not a command line or a list" ;;
+    esac
+  done
 }
 
 # --- machines ----------------------------------------------------------------
 
-typeset -gA REMOTE_HOME
+typeset -gA MACHINE_HOME
 
-remote_home() {
-  local m=$1
-  if [[ -z ${REMOTE_HOME[$m]:-} ]]; then
-    REMOTE_HOME[$m]=$($HC exec --on $m sh -c 'printf %s "$HOME"') || die "cannot reach $m"
+# machine_home <machine>: set REPLY to the machine's home folder, or to
+# nothing for this machine. It asks hc once for each machine in a run, so call
+# it in the main shell: a value read inside $(...) is lost with the subshell.
+machine_home() {
+  local m=${1:-} h
+  REPLY=
+  [[ -n $m ]] || return 0
+  if [[ -z ${MACHINE_HOME[$m]:-} ]]; then
+    h=$($HC exec --on $m sh -c 'printf %s "$HOME"') || die "cannot reach $m: hc exec failed"
+    [[ -n $h ]] || die "$m gave no home folder"
+    MACHINE_HOME[$m]=$h
   fi
-  print -r -- $REMOTE_HOME[$m]
+  REPLY=$MACHINE_HOME[$m]
 }
 
-# A path here as the same path on the machine (unchanged for this one).
+# on_machine <path> <machine> <home>: a path here as the same path on the
+# machine whose home is given; the path as it is when no home is given.
 on_machine() {
-  local p=$1 m=${2:-}
-  [[ -z $m ]] && { print -r -- $p; return; }
+  local p=$1 m=${2:-} home=${3:-}
+  if [[ -z $home ]]; then
+    print -r -- $p
+    return 0
+  fi
   [[ $p == $HOME || $p == $HOME/* ]] || die "$p is not under $HOME, so it has no place on $m"
-  print -r -- $(remote_home $m)${p#$HOME}
-}
-
-# A path on the machine as ~/... (or as is, outside its home).
-machine_tilde() {
-  local p=$1 m=${2:-} h
-  [[ -z $m ]] && { tilde_home $p; return; }
-  h=$(remote_home $m)
-  [[ $p == $h || $p == $h/* ]] && print -r -- "~${p#$h}" || print -r -- $p
+  print -r -- $home${p#$HOME}
 }
 
 # --- Herdr -------------------------------------------------------------------
@@ -129,79 +148,129 @@ machine_tilde() {
 herdr_do() {
   local out
   if ! out=$($HERDR do "$@" 2>&1); then
+    # herdr-app's error is JSON; one that is not is shown as it came.
     die "herdr-app do $1: $(jq -r '.error // .' <<<$out 2>/dev/null || print -r -- $out)"
   fi
   print -r -- $out
 }
 
+# herdr-app ls's answer. cfg stops when herdr-app fails.
+herdr_ls() {
+  local out
+  out=$($HERDR ls) || die "herdr-app ls failed"
+  print -r -- $out
+}
+
 # The open space's JSON from herdr-app ls, or nothing.
 open_space() {
-  $HERDR ls | jq -c --arg n $1 'first(.spaces[] | select(.name == $n)) // empty'
+  local ls_json
+  ls_json=$(herdr_ls)
+  jq -c --arg n $1 'first(.spaces[] | select(.name == $n)) // empty' <<<$ls_json || die "herdr-app ls: cannot read its spaces"
 }
 
 # The live folder of a terminal (an address, machine/ prefixed when remote).
+# A terminal that hc cannot read stops cfg, with hc's own error on stderr.
 terminal_cwd() {
-  $HC get $1 --json 2>/dev/null | jq -r '.cwd // empty'
+  local out
+  out=$($HC get $1 --json) || die "hc get $1 failed"
+  jq -r '.cwd // empty' <<<$out || die "hc get $1: cannot read its answer"
 }
 
 # --- commands ----------------------------------------------------------------
 
 cmd_show() {
-  local cfg
+  local cfg name machine root_t file_t tabs_text tab folder_t
   load_target "$@"
-  cfg=$(config_json)
-  print -r -- "space    $(space_name $cfg)"
-  print -r -- "machine  $(jq -r '.machine // "this one"' <<<$cfg)"
-  print -r -- "folder   $(tilde_home $T_ROOT)"
-  [[ $T_KIND == space ]] && print -r -- "from     $(tilde_home $T_FILE)"
-  tabs_jsonl $cfg | jq -r --arg root $T_ROOT --arg home $HOME '
-    "tab      \(.name)"
-    + (if .role then "  (role)" else "" end)
-    + (if .folder != $root then "  in \(.folder | sub("^" + $home; "~"))" else "" end)
-    + (if .argv then "  runs \(.argv | join(" "))" else "" end)'
+  cfg=$(config_json $T_FILES)
+  name=$(space_name $cfg)
+  machine=$(jq -r '.machine // "this one"' <<<$cfg)
+  root_t=$(tilde_home $T_ROOT)
+  tabs_text=$(tabs_jsonl $cfg)
+  print -r -- "space    $name"
+  print -r -- "machine  $machine"
+  print -r -- "folder   $root_t"
+  if [[ $T_KIND == space ]]; then
+    file_t=$(tilde_home $T_FILE)
+    print -r -- "from     $file_t"
+  fi
+  for tab in ${(f)tabs_text}; do
+    folder_t=$(jq -r .folder <<<$tab)
+    folder_t=$(tilde_home $folder_t)
+    jq -r --arg root $T_ROOT --arg shown $folder_t '
+      "tab      \(.name)"
+      + (if .role then "  (role)" else "" end)
+      + (if .folder != $root then "  in \($shown)" else "" end)
+      + (if .argv then "  runs \(.argv | join(" "))" else "" end)' <<<$tab
+  done
 }
 
 cmd_up() {
-  local cfg name machine space tab first
+  local cfg name machine home space id tabs_text tab tab_name folder argv_json names_text
   local -a tabs args
+  local -i i
   load_target "$@"
-  cfg=$(config_json)
+  cfg=$(config_json $T_FILES)
   name=$(space_name $cfg)
   space=$(open_space $name)
   if [[ -n $space ]]; then
-    herdr_do space.select --id $(jq -r .id <<<$space) >/dev/null
+    id=$(jq -r .id <<<$space)
+    herdr_do space.select --id "$id" >/dev/null
     print -r -- "shown  $name (already open)"
     return
   fi
-  tabs=(${(f)"$(tabs_jsonl $cfg)"})
+  tabs_text=$(tabs_jsonl $cfg)
+  tabs=(${(f)tabs_text})
   (( $#tabs )) || die "$name has no tabs: set roles_cmd or tabs"
   machine=$(jq -r '.machine // empty' <<<$cfg)
+  machine_home "$machine"
+  home=$REPLY
 
-  first=$tabs[1]
-  args=(--name $name --folder "$(on_machine "$(jq -r .folder <<<$first)" "$machine")" --tab $(jq -r .name <<<$first))
-  [[ -n $machine ]] && args+=(--machine $machine)
-  [[ $(jq 'has("argv")' <<<$first) == true ]] && args+=(--argv $(jq -c .argv <<<$first))
-  space=$(herdr_do space.new $args | jq -r .space)
-
-  for tab in $tabs[2,-1]; do
-    args=(--space $space --name $(jq -r .name <<<$tab) --folder "$(on_machine "$(jq -r .folder <<<$tab)" "$machine")")
-    [[ $(jq 'has("argv")' <<<$tab) == true ]] && args+=(--argv $(jq -c .argv <<<$tab))
-    herdr_do tab.new $args >/dev/null
+  # Every folder is resolved before the first call, so a bad one opens nothing.
+  local -a folders
+  for tab in $tabs; do
+    folder=$(jq -r .folder <<<$tab)
+    folder=$(on_machine "$folder" "$machine" "$home")
+    folders+=("$folder")
   done
-  print -r -- "opened $name: ${(j: :)${(f)"$(print -l $tabs | jq -r .name)"}}"
+
+  for (( i = 1; i <= $#tabs; i++ )); do
+    tab=$tabs[i]
+    tab_name=$(jq -r .name <<<$tab)
+    if (( i == 1 )); then
+      args=(--name "$name" --folder "$folders[i]" --tab "$tab_name")
+      if [[ -n $machine ]]; then
+        args+=(--machine "$machine")
+      fi
+    else
+      args=(--space "$space" --name "$tab_name" --folder "$folders[i]")
+    fi
+    argv_json=$(jq -c '.argv // empty' <<<$tab)
+    if [[ -n $argv_json ]]; then
+      args+=(--argv "$argv_json")
+    fi
+    if (( i == 1 )); then
+      space=$(herdr_do space.new "${args[@]}" | jq -r .space)
+    else
+      herdr_do tab.new "${args[@]}" >/dev/null
+    fi
+  done
+  names_text=$(print -rl -- $tabs | jq -r .name)
+  print -r -- "opened $name: ${(j: :)${(f)names_text}}"
   sort_spaces
 }
 
 # Every configured space that sets an order, as a JSON object: {"<space>": <order>}.
 space_orders() {
-  local item cfg o
-  for item in ${(f)"$(all_targets)"}; do
+  local items item cfg o name
+  items=$(all_targets)
+  for item in ${(f)items}; do
     load_listed $item
-    cfg=$(config_json)
+    cfg=$(config_json $T_FILES)
     o=$(jq -r '.order // empty' <<<$cfg)
     [[ -z $o ]] && continue
-    [[ $o == (-|)<-> ]] || die "$(space_name $cfg): order is $o, not a whole number"
-    jq -cn --arg n "$(space_name $cfg)" --argjson o $o '{($n): $o}'
+    name=$(space_name $cfg)
+    [[ $o == (-|)<-> ]] || die "$name: order is $o, not a whole number"
+    jq -cn --arg n $name --argjson o $o '{($n): $o}'
   done | jq -sc 'add // {}'
 }
 
@@ -209,24 +278,28 @@ space_orders() {
 # first (ties keep Herdr's order), then the rest as Herdr has them. Herdr keeps
 # each machine's spaces together, so each machine is sorted on its own.
 sort_spaces() {
-  local orders block id
+  local orders ls_json blocks block id moved
   local -a cur want
   local -i i j
   orders=$(space_orders)
-  for block in ${(f)"$($HERDR ls | jq -c --argjson o $orders '
+  ls_json=$(herdr_ls)
+  blocks=$(jq -c --argjson o $orders '
       .spaces | to_entries | map(.value + {pos: .key}) | group_by(.machine // "")[] |
       {cur: map(.id),
-       want: ((map(select($o[.name] != null)) | sort_by($o[.name], .pos)) + map(select($o[.name] == null)) | map(.id))}')"}; do
+       want: ((map(select($o[.name] != null)) | sort_by($o[.name], .pos)) + map(select($o[.name] == null)) | map(.id)),
+       names: (map({(.id): .name}) | add)}' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
+  for block in ${(f)blocks}; do
     cur=(${(f)"$(jq -r '.cur[]' <<<$block)"})
     want=(${(f)"$(jq -r '.want[]' <<<$block)"})
     for (( i = 1; i <= $#want; i++ )); do
       id=$want[i]
       [[ $cur[i] == $id ]] && continue
-      herdr_do space.move --id $id --index $i >/dev/null
+      herdr_do space.move --id "$id" --index $i >/dev/null
       j=$cur[(Ie)$id]
       cur[j]=()
       cur[i,i-1]=($id)
-      print -r -- "moved  $($HERDR ls | jq -r --arg id $id 'first(.spaces[] | select(.id == $id) | .name) // $id') to $i"
+      moved=$(jq -r --arg id $id '.names[$id] // $id' <<<$block)
+      print -r -- "moved  $moved to $i"
     done
   done
 }
@@ -236,7 +309,7 @@ cmd_sort() {
 }
 
 cmd_down() {
-  local yes=0 cfg name space agents arg
+  local yes=0 cfg name space agents arg id
   local -a rest
   for arg in "$@"; do
     case $arg in
@@ -245,35 +318,44 @@ cmd_down() {
     esac
   done
   load_target $rest
-  cfg=$(config_json)
+  cfg=$(config_json $T_FILES)
   name=$(space_name $cfg)
   space=$(open_space $name)
-  [[ -n $space ]] || { print -r -- "closed $name (was not open)"; return; }
+  if [[ -z $space ]]; then
+    print -r -- "closed $name (was not open)"
+    return
+  fi
   agents=$(jq -r '[.tabs[] | .name as $t | .terminals[] | select(.app != null) | "\($t): \(.app)"] | join(", ")' <<<$space)
   if [[ -n $agents && $yes == 0 ]]; then
     [[ -t 0 ]] || die "$name has agents running ($agents); pass --yes to close it anyway"
     read -q "?$name has agents running ($agents). Close it? [y/N] " || { print; die "left $name open"; }
     print
   fi
-  herdr_do space.close --id $(jq -r .id <<<$space) --confirmed true >/dev/null
+  id=$(jq -r .id <<<$space)
+  herdr_do space.close --id "$id" --confirmed true >/dev/null
   print -r -- "closed $name"
 }
 
 cmd_ls() {
-  local item name state
+  local ls_json open_text items item cfg name state shown
   local -a open
-  open=(${(f)"$($HERDR ls | jq -r '.spaces[].name')"})
-  for item in ${(f)"$(all_targets)"}; do
+  ls_json=$(herdr_ls)
+  open_text=$(jq -r '.spaces[].name' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
+  open=(${(f)open_text})
+  items=$(all_targets)
+  for item in ${(f)items}; do
     load_listed $item
-    name=$(space_name "$(config_json)")
+    cfg=$(config_json $T_FILES)
+    name=$(space_name $cfg)
     state=closed
     (( ${open[(Ie)$name]} )) && state=open
-    printf '%-7s %-36s %s\n' $state $name "$(tilde_home ${T_FILE:-$T_ROOT})"
+    shown=$(tilde_home ${T_FILE:-$T_ROOT})
+    printf '%-7s %-36s %s\n' $state $name $shown
   done
 }
 
 cmd_init() {
-  local dir=${1:-$PWD} f
+  local dir=${1:-$PWD} f shown
   f=$dir/$CFG_DIR/dft$CFG_EXT
   [[ -e $f ]] && die "$f exists"
   mkdir -p $dir/$CFG_DIR
@@ -283,7 +365,45 @@ space: ${(L)dir:A:t}
 tabs:
   - sh
 EOF
-  print -r -- "wrote ${f/#$HOME/~}"
+  shown=$(tilde_home $f)
+  print -r -- "wrote $shown"
+}
+
+# --- discover: its changes to a tab list ---------------------------------------
+# Pure functions: each takes the list of configured tabs as a JSON array, and
+# the names of the tabs open in Herdr in Herdr's order (no roles) as another,
+# and prints the list it makes. discover_known asks, and calls them.
+
+# tabs_add <list> <tab> <open names>: the list with the tab after the nearest
+# tab before it in Herdr's order that the list holds; first when none is.
+tabs_add() {
+  jq -c --argjson t $2 --argjson run $3 '
+    . as $list
+    | ($list | map(.name)) as $have
+    | [$run[: ($run | index($t.name))][] | . as $n | $have | index($n) | values] | last as $i
+    | if $i == null then [$t] + $list else $list[: $i + 1] + [$t] + $list[$i + 1:] end' <<<$1
+}
+
+# tabs_remove <list> <name>: the list without the tab of that name.
+tabs_remove() {
+  jq -c --arg n $2 'map(select(.name != $n))' <<<$1
+}
+
+# tabs_open_order <list> <open names>: {cur, want, same}: the list's tabs that
+# are open, in the list's order and in Herdr's, and whether the two agree.
+tabs_open_order() {
+  jq -c --argjson run $2 '
+    [.[].name | select(IN($run[]))] as $cur
+    | [$run[] | select(IN($cur[]))] as $want
+    | {cur: $cur, want: $want, same: ($cur == $want)}' <<<$1
+}
+
+# tabs_order <list> <open names>: the list's open tabs in Herdr's order, then
+# the rest as the list has them.
+tabs_order() {
+  jq -c --argjson run $2 '
+    . as $list
+    | [$run[] as $n | $list[] | select(.name == $n)] + [$list[] | select(.name | IN($run[]) | not)]' <<<$1
 }
 
 # --- discover ----------------------------------------------------------------
@@ -302,69 +422,81 @@ ask() {
 
 # The running tabs of an open space, one JSON object per line: {"name", "app", "cwd"}.
 running_tabs() {
-  local space=$1 tab addr
-  jq -c '.tabs[] | {name, app: .terminals[0].app, terminal: .terminals[0].terminal}' <<<$space |
-    while IFS= read -r tab; do
-      addr=$(jq -r '.terminal // empty' <<<$tab)
-      jq -c --arg cwd "$([[ -n $addr ]] && terminal_cwd $addr)" '{name, app, cwd: $cwd}' <<<$tab
-    done
+  local space=$1 name tabs_text tab addr cwd
+  name=$(jq -r '.name // "a space"' <<<$space)
+  tabs_text=$(jq -c '.tabs[] | {name, app: .terminals[0].app, terminal: .terminals[0].terminal}' <<<$space) ||
+    die "herdr-app ls: cannot read the tabs of $name"
+  for tab in ${(f)tabs_text}; do
+    addr=$(jq -r '.terminal // empty' <<<$tab)
+    cwd=
+    if [[ -n $addr ]]; then
+      cwd=$(terminal_cwd $addr)
+    fi
+    jq -c --arg cwd "$cwd" '{name, app, cwd: $cwd}' <<<$tab
+  done
 }
 
 # Write tabs (a JSON array) whole into a config file, keeping its other keys.
 write_tabs() {
-  local file=$1 tabs=$2
-  [[ -f $file ]] || { mkdir -p ${file:h}; print -r -- '{}' >$file; }
-  TABS=$tabs yq -i '.tabs = (strenv(TABS) | from_json)' $file
-  print -r -- "wrote  $(tilde_home $file)"
+  local file=$1 tabs=$2 shown
+  if [[ ! -f $file ]]; then
+    mkdir -p ${file:h}
+    print -r -- '{}' >$file
+  fi
+  shown=$(tilde_home $file)
+  TABS=$tabs yq -i '.tabs = (strenv(TABS) | from_json)' $file || die "cannot write $shown"
+  print -r -- "wrote  $shown"
 }
 
 # Compare an open space with the loaded target's config, and offer each change.
+# It reads all it needs before it asks, and writes only what was accepted.
 discover_known() {
-  local space=$1 cfg name machine root_t rt n entry prev i cwd
-  local -a roles cfg_names run_names new_list changed
-  cfg=$(config_json)
+  local space=$1 cfg name machine home root_t shown list roles_text running_text rt n cwd folder entry run_json open_order cur want same target
+  local -a roles cfg_names running open_names run_names changed
+  cfg=$(config_json $T_FILES)
   name=$(space_name $cfg)
   machine=$(jq -r '.machine // empty' <<<$cfg)
+  machine_home "$machine"
+  home=$REPLY
   root_t=$(tilde_home $T_ROOT)
-
-  roles=(${(f)"$(roles_list $cfg)"})
-  # The configured tabs, normalised to objects, in order; and the running non-role tabs.
-  local cfg_tabs=$(jq -c '[.tabs // [] | .[] | if type == "string" then {name: .} else . end]' <<<$cfg)
-  cfg_names=(${(f)"$(jq -r '.[].name' <<<$cfg_tabs)"})
-  local -a running=(${(f)"$(running_tabs $space)"})
+  roles_text=$(roles_list $cfg)
+  roles=(${(f)roles_text})
+  list=$(cfg_tabs $cfg)
+  cfg_names=(${(f)"$(jq -r '.[].name' <<<$list)"})
+  running_text=$(running_tabs $space)
+  running=(${(f)running_text})
   for rt in $running; do
     n=$(jq -r .name <<<$rt)
+    open_names+=$n
     (( ${roles[(Ie)$n]} )) || run_names+=$n
   done
+  run_json=$(json_words "${run_names[@]}")
 
-  print -r -- "$name ($T_KIND, $(tilde_home ${T_FILE:-$T_ROOT}))"
+  shown=$(tilde_home ${T_FILE:-$T_ROOT})
+  print -r -- "$name ($T_KIND, $shown)"
   for n in $roles; do
-    (( ${${(f)"$(jq -r .name <<<${(F)running})"}[(Ie)$n]} )) || print -r -- "  . role $n not open (from roles_cmd; nothing to write)"
+    (( ${open_names[(Ie)$n]} )) || print -r -- "  . role $n not open (from roles_cmd; nothing to write)"
   done
 
-  new_list=(${(f)"$(jq -c '.[]' <<<$cfg_tabs)"})
   # Tabs open in Herdr and in no config: add each, after the open tab before it.
   for rt in $running; do
     n=$(jq -r .name <<<$rt)
     (( ${roles[(Ie)$n]} || ${cfg_names[(Ie)$n]} )) && continue
     cwd=$(jq -r '.cwd // ""' <<<$rt)
-    entry=$(jq -cn --arg n $n '{name: $n}')
+    folder=
     if [[ -n $cwd ]]; then
-      cwd=$(machine_tilde $cwd $machine)
-      [[ $cwd != $root_t ]] && entry=$(jq -c --arg f $cwd '.folder = $f' <<<$entry)
+      folder=$(tilde_home "$cwd" "$home")
+      if [[ $folder == $root_t ]]; then
+        folder=
+      fi
     fi
-    if ask "  + tab $n open in Herdr$(jq -r 'if .folder then " in \(.folder)" else "" end' <<<$entry), not in config: add it?"; then
-      prev=$(( ${run_names[(Ie)$n]} - 1 ))
-      i=0
-      while (( prev > 0 )); do
-        i=${${(f)"$(print -l $new_list | jq -r .name)"}[(Ie)$run_names[prev]]}
-        (( i )) && break
-        (( prev-- ))
-      done
-      new_list[i+1,i]=($entry)
+    entry=$(jq -cn --arg n $n --arg f "$folder" '{name: $n} + (if $f != "" then {folder: $f} else {} end)')
+    shown=${folder:+ in $folder}
+    if ask "  + tab $n open in Herdr$shown, not in config: add it?"; then
+      list=$(tabs_add $list $entry $run_json)
       changed+=$n
     elif (( D_DRY )); then
-      print -r -- "  + tab $n open in Herdr$(jq -r 'if .folder then " in \(.folder)" else "" end' <<<$entry), not in config"
+      print -r -- "  + tab $n open in Herdr$shown, not in config"
     fi
   done
 
@@ -372,7 +504,7 @@ discover_known() {
   for n in $cfg_names; do
     (( ${run_names[(Ie)$n]} )) && continue
     if ask "  - tab $n in config, not open in Herdr: remove it from config?"; then
-      new_list=(${new_list:#*\"name\":\"$n\"*})
+      list=$(tabs_remove $list $n)
       changed+=-$n
     elif (( D_DRY )); then
       print -r -- "  - tab $n in config, not open in Herdr"
@@ -380,27 +512,16 @@ discover_known() {
   done
 
   # Order: the configured tabs that are open, against Herdr's order.
-  local -a cur_open want_open
-  for n in ${(f)"$(print -l $new_list | jq -r .name)"}; do
-    (( ${run_names[(Ie)$n]} )) && cur_open+=$n
-  done
-  for n in $run_names; do
-    (( ${cur_open[(Ie)$n]} )) && want_open+=$n
-  done
-  if [[ ${(j: :)cur_open} != ${(j: :)want_open} ]]; then
-    if ask "  ~ tab order: config has ${(j: :)cur_open}, Herdr has ${(j: :)want_open}: take Herdr's?"; then
-      local -a ordered rest
-      for n in $want_open; do
-        ordered+=(${(M)new_list:#*\"name\":\"$n\"*})
-      done
-      for entry in $new_list; do
-        n=$(jq -r .name <<<$entry)
-        (( ${want_open[(Ie)$n]} )) || rest+=$entry
-      done
-      new_list=($ordered $rest)
+  open_order=$(tabs_open_order $list $run_json)
+  same=$(jq -r .same <<<$open_order)
+  if [[ $same != true ]]; then
+    cur=$(jq -r '.cur | join(" ")' <<<$open_order)
+    want=$(jq -r '.want | join(" ")' <<<$open_order)
+    if ask "  ~ tab order: config has $cur, Herdr has $want: take Herdr's?"; then
+      list=$(tabs_order $list $run_json)
       changed+=order
     elif (( D_DRY )); then
-      print -r -- "  ~ tab order: config has ${(j: :)cur_open}, Herdr has ${(j: :)want_open}"
+      print -r -- "  ~ tab order: config has $cur, Herdr has $want"
     fi
   fi
 
@@ -408,7 +529,6 @@ discover_known() {
     (( D_DRY )) || print -r -- "  = nothing to write"
     return 0
   fi
-  local target
   if [[ $T_KIND == space ]]; then
     target=$T_FILE
   elif [[ $D_TO == dft ]]; then
@@ -416,47 +536,58 @@ discover_known() {
   else
     target=$T_ROOT/$CFG_DIR/$USER$CFG_EXT
   fi
-  write_tabs $target "$(print -l $new_list | jq -sc .)"
+  write_tabs $target $list
 }
 
 # An open space no config describes: offer a new spaces/ file.
 discover_new() {
-  local space=$1 name machine folder rt cwd file yaml
+  local space=$1 name machine home running_text rt cwd folder tab tabs_json yaml file shown
   local -a running tabs
   name=$(jq -r .name <<<$space)
   machine=$(jq -r '.machine // empty' <<<$space)
-  running=(${(f)"$(running_tabs $space)"})
-  folder=$(jq -r '.cwd // ""' <<<$running[1])
-  [[ -n $folder ]] && folder=$(machine_tilde $folder $machine) || folder="~"
+  machine_home "$machine"
+  home=$REPLY
+  running_text=$(running_tabs $space)
+  running=(${(f)running_text})
+  # The space's folder is its first tab's; each other tab names its own where it differs.
+  folder="~"
+  if (( $#running )); then
+    cwd=$(jq -r '.cwd // ""' <<<$running[1])
+    if [[ -n $cwd ]]; then
+      folder=$(tilde_home "$cwd" "$home")
+    fi
+  fi
   for rt in $running; do
     cwd=$(jq -r '.cwd // ""' <<<$rt)
-    [[ -n $cwd ]] && cwd=$(machine_tilde $cwd $machine)
-    if [[ -n $cwd && $cwd != $folder ]]; then
-      tabs+=$(jq -cn --arg n "$(jq -r .name <<<$rt)" --arg f $cwd '{name: $n, folder: $f}')
-    else
-      tabs+=$(jq -cn --arg n "$(jq -r .name <<<$rt)" '{name: $n}')
+    if [[ -n $cwd ]]; then
+      cwd=$(tilde_home "$cwd" "$home")
     fi
+    tab=$(jq -c --arg c "$cwd" --arg f "$folder" '{name} + (if $c != "" and $c != $f then {folder: $c} else {} end)' <<<$rt)
+    tabs+=$tab
   done
-  file=$SPACES_DIR/${name//\//_}$CFG_EXT
-  yaml=$(jq -n --arg s "$name" --arg m "$machine" --arg f "$folder" --argjson t "$(print -l $tabs | jq -sc .)" \
+  tabs_json=$(print -rl -- $tabs | jq -sc .)
+  yaml=$(jq -n --arg s "$name" --arg m "$machine" --arg f "$folder" --argjson t $tabs_json \
     '{space: $s} + (if $m != "" then {machine: $m} else {} end) + {folder: $f, roles_cmd: "", tabs: $t}' | yq -P -o=yaml)
+  file=$SPACES_DIR/${name//\//_}$CFG_EXT
+  shown=$(tilde_home $file)
   print -r -- "$name (open, no config)"
   print -r -- $yaml | sed 's/^/    /'
   if [[ -e $file ]]; then
-    print -r -- "  ! $(tilde_home $file) exists with another space name; not written"
+    print -r -- "  ! $shown exists with another space name; not written"
     return 0
   fi
-  if ask "  + write it as $(tilde_home $file)?"; then
+  if ask "  + write it as $shown?"; then
     mkdir -p $SPACES_DIR
     print -r -- "# $TOOL: written by $TOOL cfg discover; edit freely (see $TOOL cfg --help)" >$file
     print -r -- $yaml >>$file
-    print -r -- "wrote  $(tilde_home $file)"
+    print -r -- "wrote  $shown"
   fi
 }
 
 cmd_discover() {
-  local all=0 arg item space name
+  local all=0 arg item items cfg space spaces_text ls_json name
   local -a rest known_names known_items
+  local -i i
   for arg in "$@"; do
     case $arg in
       --all)     all=1 ;;
@@ -468,25 +599,37 @@ cmd_discover() {
         if [[ $D_TO == __next ]]; then D_TO=$arg; else rest+=$arg; fi ;;
     esac
   done
-  [[ $D_TO == (user|dft) ]] || die "--to takes user or dft, not $D_TO"
+  if [[ $D_TO == __next ]]; then
+    cfg_bad "--to needs a value: user or dft"
+  fi
+  [[ $D_TO == (user|dft) ]] || cfg_bad "--to takes user or dft, not $D_TO"
 
   if (( ! all )); then
     load_target $rest
-    name=$(space_name "$(config_json)")
+    cfg=$(config_json $T_FILES)
+    name=$(space_name $cfg)
     space=$(open_space $name)
-    [[ -n $space ]] || { print -r -- "$name is not open in Herdr: nothing to compare"; return; }
+    if [[ -z $space ]]; then
+      print -r -- "$name is not open in Herdr: nothing to compare"
+      return
+    fi
     discover_known $space
     return
   fi
 
-  for item in ${(f)"$(all_targets)"}; do
+  items=$(all_targets)
+  for item in ${(f)items}; do
     load_listed $item
-    known_names+=$(space_name "$(config_json)")
+    cfg=$(config_json $T_FILES)
+    name=$(space_name $cfg)
+    known_names+=$name
     known_items+=$item
   done
-  for space in ${(f)"$($HERDR ls | jq -c '.spaces[]')"}; do
+  ls_json=$(herdr_ls)
+  spaces_text=$(jq -c '.spaces[]' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
+  for space in ${(f)spaces_text}; do
     name=$(jq -r .name <<<$space)
-    local i=${known_names[(Ie)$name]}
+    i=${known_names[(Ie)$name]}
     if (( i )); then
       load_listed $known_items[i]
       discover_known $space
@@ -508,7 +651,7 @@ cmd_cfg() {
     sort)      shift; cmd_sort "$@" ;;
     init)      shift; cmd_init "$@" ;;
     --help|-h) cfg_usage ;;
-    '')        cfg_usage; exit 2 ;;
-    *)         print -ru2 -- "$TOOL cfg: unknown command: $1"; cfg_usage >&2; exit 2 ;;
+    '')        usage_error cfg_usage "$TOOL cfg" ;;
+    *)         cfg_bad "unknown command: $1" ;;
   esac
 }

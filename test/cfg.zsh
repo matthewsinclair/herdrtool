@@ -218,3 +218,146 @@ check "sort: an ordered list is left alone" "" "$(calls)"
 print -r -- $'space: bad\norder: soon\ntabs: [sh]' >$HERDRTOOL_SPACES/bad.herdrtool
 check "sort: an order that is not a number is refused" "herdrtool: bad: order is soon, not a whole number" "$($HERDRTOOL cfg sort 2>&1)"
 rm $HERDRTOOL_SPACES/bad.herdrtool
+
+# --- 0.5.0: the shell critic's findings in cfg ------------------------------------
+
+# Crit: a project with no roles, whose tabs hold spaces and a backslash.
+CP=$TMP/prj/Crit
+mkdir -p $CP/.herdrtool
+cat >$CP/.herdrtool/dft.herdrtool <<'EOF'
+space: crit
+roles_cmd: ""
+tabs:
+  - name: my tab
+  - name: two words
+    run: printf 'a b'
+EOF
+
+# Values stay whole.
+no_spaces; reset
+(cd $CP && $HERDRTOOL cfg up >/dev/null 2>&1)
+check "up: a tab name that holds a space reaches herdr-app whole" "my tab" \
+  "$(jq -r 'select(.[0] == "space.new") | .[index("--tab") + 1]' $STUB_LOG)"
+check "up: tab.new gets a name that holds a space whole" "two words" \
+  "$(jq -r 'select(.[0] == "tab.new") | .[index("--name") + 1]' $STUB_LOG)"
+check "up: an argv word that holds a space stays one word" '["printf","a b"]' \
+  "$(jq -c 'select(.[0] == "tab.new") | .[index("--argv") + 1] | fromjson' $STUB_LOG 2>/dev/null)"
+cat >$HERDRTOOL_SPACES/emptyarg.herdrtool <<'EOF'
+space: empty-arg
+roles_cmd: ""
+tabs:
+  - name: e
+    run: "printf '%s|' a '' b"
+EOF
+no_spaces; reset
+$HERDRTOOL cfg up empty-arg >/dev/null 2>&1
+check "up: an empty argv word is kept" '["printf","%s|","a","","b"]' \
+  "$(jq -c 'select(.[0] == "space.new") | .[index("--argv") + 1] | fromjson' $STUB_LOG 2>/dev/null)"
+rm $HERDRTOOL_SPACES/emptyarg.herdrtool
+
+# Crit open in Herdr with one tab, esc, in the terminal c1.
+open_crit() {
+  jq -n '{spaces: [{id: "sp-c", name: "crit", tabs: [{name: "esc", terminals: [{terminal: "c1", app: null}]}]}]}' >$STUB_LS
+}
+open_crit
+cwds c1 $CP
+cat >$CP/.herdrtool/$USER.herdrtool <<'EOF'
+tabs:
+  - name: esc
+    run: printf 'a\tb'
+  - gone
+EOF
+before=$(yq -r '.tabs[] | select(.name == "esc") | .run' $CP/.herdrtool/$USER.herdrtool)
+(cd $CP && $HERDRTOOL cfg discover --yes >/dev/null 2>&1)
+check "discover: a value that holds a backslash is written back unchanged" "$before" \
+  "$(yq -r '.tabs[] | select(.name == "esc") | .run' $CP/.herdrtool/$USER.herdrtool)"
+
+print -r -- $'tabs:\n  - esc\n  - \'say "hi"\'' >$CP/.herdrtool/$USER.herdrtool
+(cd $CP && $HERDRTOOL cfg discover --yes >/dev/null 2>&1)
+check "discover: a tab whose name holds a quote is found by its name" "esc" \
+  "$(yq -r '.tabs[].name' $CP/.herdrtool/$USER.herdrtool | paste -sd ' ' -)"
+
+# A failed read stops cfg, and discover writes nothing after one.
+print -r -- $'tabs:\n  - esc\n  - keep' >$CP/.herdrtool/$USER.herdrtool
+before=$(<$CP/.herdrtool/$USER.herdrtool)
+jq -n '{spaces: [{id: "sp-c", name: "crit", tabs: [
+  {name: "esc", terminals: [{terminal: "c1", app: null}]},
+  {name: "keep", terminals: [{terminal: "c-none", app: null}]}]}]}' >$STUB_LS
+(cd $CP && $HERDRTOOL cfg discover --yes >/dev/null 2>&1)
+check "discover: a failed hc get stops it" 1 $?
+check "discover: a failed hc get writes nothing" "$before" "$(<$CP/.herdrtool/$USER.herdrtool)"
+
+jq -n '{spaces: [{id: "sp-c", name: "crit", tabs: "?"}]}' >$STUB_LS
+(cd $CP && $HERDRTOOL cfg discover --yes >/dev/null 2>&1)
+check "discover: an answer it cannot read stops it" 1 $?
+check "discover: an answer it cannot read leaves the user's tabs" "$before" "$(<$CP/.herdrtool/$USER.herdrtool)"
+
+RF=$TMP/prj/Rolefail
+mkdir -p $RF/.herdrtool
+print -r -- $'space: rolefail\nroles_cmd: "exit 3"\ntabs: [sh]' >$RF/.herdrtool/dft.herdrtool
+(cd $RF && $HERDRTOOL cfg show >/dev/null 2>&1)
+check "show: a failed roles_cmd stops it" 1 $?
+no_spaces; reset
+(cd $RF && $HERDRTOOL cfg up >/dev/null 2>&1)
+check "up: a failed roles_cmd opens nothing" "" "$(calls)"
+rm -rf $RF
+
+print -r -- 'roots: [unclosed' >$TMP/bad.yaml
+HERDRTOOL_CONFIG=$TMP/bad.yaml $HERDRTOOL cfg ls >/dev/null 2>&1
+check "ls: a config it cannot read stops it" 1 $?
+open_crit
+spaces_before=$(ls $HERDRTOOL_SPACES | paste -sd ' ' -)
+HERDRTOOL_CONFIG=$TMP/bad.yaml $HERDRTOOL cfg discover --all --yes >/dev/null 2>&1
+check "discover --all: a config it cannot read writes no spaces/ file" "$spaces_before" \
+  "$(ls $HERDRTOOL_SPACES | paste -sd ' ' -)"
+rm -f $HERDRTOOL_SPACES/crit.herdrtool
+
+print -r -- 'space: [unclosed' >$HERDRTOOL_SPACES/broken.herdrtool
+$HERDRTOOL cfg ls >/dev/null 2>$TMP/ls.err
+check "ls: a spaces/ file it cannot read stops it" 1 $?
+has "ls: the error names the file it cannot read" $TMP/ls.err "broken.herdrtool"
+rm $HERDRTOOL_SPACES/broken.herdrtool
+
+STUB_LS=$TMP/no-such.json $HERDRTOOL cfg sort >/dev/null 2>&1
+check "sort: a failed herdr-app ls stops it" 1 $?
+
+no_spaces; reset
+STUB_HC_EXEC_FAIL=1 $HERDRTOOL cfg up me@box >/dev/null 2>&1
+check "up: a machine that hc cannot reach opens nothing" "" "$(calls)"
+
+print -r -- $'space: far-out\nmachine: box\nfolder: /opt/x\nroles_cmd: ""\ntabs: [a, b]' >$HERDRTOOL_SPACES/farout.herdrtool
+no_spaces; reset
+$HERDRTOOL cfg up far-out >/dev/null 2>&1
+check "up: a folder outside \$HOME on another machine opens nothing" "" "$(calls)"
+rm $HERDRTOOL_SPACES/farout.herdrtool
+
+# Each concern has one home.
+out=$($HERDRTOOL 2>/dev/null)
+check "herdrtool: with no verb, a usage error" 2 $?
+check "herdrtool: a usage error writes nothing on stdout" "" "$out"
+out=$($HERDRTOOL cfg 2>/dev/null)
+check "cfg: with no command, a usage error" 2 $?
+check "cfg: a usage error writes nothing on stdout" "" "$out"
+(cd $CP && $HERDRTOOL cfg discover --to x >/dev/null 2>&1)
+check "cfg discover: --to x is a usage error" 2 $?
+
+mkdir -p $TMP/h $TMP/hfoo/Proj
+check "init: a path beside the home folder is not shown in ~ form" "wrote $TMP/hfoo/Proj/.herdrtool/dft.herdrtool" \
+  "$(HOME=$TMP/h $HERDRTOOL cfg init $TMP/hfoo/Proj)"
+
+no_spaces; reset
+rm -f $STUB_HC/calls
+$HERDRTOOL cfg up me@box >/dev/null
+check "up: reads a machine's home once for the run" "" \
+  "$(jq -c 'select(.[0] == "exec")' $STUB_HC/calls | sort | uniq -d)"
+
+# A project layer's roots do not change the targets that the sort after up sees.
+mkdir -p $TMP/prj/Ord/.herdrtool $TMP/prj/Rooted/.herdrtool
+print -r -- $'space: ord\norder: 1\nroles_cmd: ""\ntabs: [sh]' >$TMP/prj/Ord/.herdrtool/dft.herdrtool
+print -r -- "space: rooted"$'\n'"roles_cmd: \"\""$'\n'"tabs: [sh]"$'\n'"roots: [$TMP/nowhere]" >$TMP/prj/Rooted/.herdrtool/dft.herdrtool
+jq -n '{spaces: [{id: "sp-x", name: "loose", machine: null, tabs: []}, {id: "sp-o", name: "ord", machine: null, tabs: []}]}' >$STUB_LS
+reset
+(cd $TMP/prj/Rooted && $HERDRTOOL cfg up >/dev/null)
+check "up: the sort after it takes roots from the user's config alone" "sp-o" \
+  "$(jq -r 'select(.[0] == "space.move") | .[index("--id") + 1]' $STUB_LOG)"
+rm -rf $TMP/prj/Ord $TMP/prj/Rooted

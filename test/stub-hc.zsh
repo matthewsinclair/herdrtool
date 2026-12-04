@@ -176,6 +176,11 @@ case $verb in
     done
     jq -c '{labels}' $f ;;
   exec)
+    # STUB_HC_EXEC_FAIL acts out a machine that hc cannot reach.
+    if [[ -n ${STUB_HC_EXEC_FAIL:-} ]]; then
+      print -ru2 -- '{"error":{"kind":"unreachable","message":"cannot reach the machine"}}'
+      exit 1
+    fi
     print -rn -- ${STUB_HC_HOME:-/home/u} ;;
   _put)
     # Not hc's: the tests' term helper writes a terminal's file through it.
