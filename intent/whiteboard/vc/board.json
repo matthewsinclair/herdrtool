@@ -65,7 +65,8 @@
       "kind": "todo",
       "seq": 1,
       "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, on a branch until v0.4.0 is tagged.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T08:36:06.933Z",
       "recorded_at": "2026-12-04T08:25:43.866Z",
       "edited_at": "2026-12-04T08:30:59.909Z"
     },
@@ -76,6 +77,14 @@
       "text": "ST35d95d8e3c3813ca/b6a55f7f, the cut-over window: until the Desk says the cuts of Intent 3.6.2 and devbin 0.1.40 have ended, and hv gives the word for the window.",
       "state": "live",
       "recorded_at": "2026-12-04T08:30:59.827Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 2,
+      "text": "ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/prj/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.",
+      "state": "live",
+      "recorded_at": "2026-12-04T08:36:06.948Z"
     }
   ],
   "sent": [],

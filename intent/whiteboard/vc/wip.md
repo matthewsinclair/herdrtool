@@ -13,11 +13,11 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-_(none)_
+- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, in the worktree /Users/matts/Devel/prj/Herdrtool-ctl on branch ctl. Intent verbs run only in the main checkout.
 
 ## TODO
 
-- ST7a283c58654bba54/c6a6d089: build ctl to its design.md, on a branch until v0.4.0 is tagged. (edited)
+_(none)_
 
 ## Holds
 

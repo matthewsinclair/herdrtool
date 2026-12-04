@@ -1,0 +1,14 @@
+{
+  "id": "01M9039FN08YREM2JYX0E3RKTT",
+  "ts": "2026-12-04T08:38:48.224Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST35d95d8e3c3813ca/AC-b6a55f7f.1"
+  },
+  "payload": {
+    "text": "After the cut-over window, herdrtool cfg ls on rhadamanth lists the same spaces, open or closed, as hrdrcfg ls did before it."
+  }
+}

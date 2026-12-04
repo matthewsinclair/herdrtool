@@ -1,6 +1,6 @@
 {
   "id": "AC-b6a55f7f.1",
-  "text": "After the cut-over window, herdrtool cfg ls on each Mac lists the same spaces, open or closed, as hrdrcfg ls did before it.",
+  "text": "After the cut-over window, herdrtool cfg ls on rhadamanth lists the same spaces, open or closed, as hrdrcfg ls did before it.",
   "kind": "non-test",
   "state": {
     "is": "unsatisfied"
