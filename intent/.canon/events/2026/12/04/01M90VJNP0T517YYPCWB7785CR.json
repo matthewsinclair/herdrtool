@@ -1,0 +1,16 @@
+{
+  "id": "01M90VJNP0T517YYPCWB7785CR",
+  "ts": "2026-12-04T15:43:15.136Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Done: step 1 (hrdrcfg ls at 15:30Z, 14 spaces); the tag v0.4.0 on 270c296, on both remotes; step 4 in Conflab, Gtools and Utilz (hv's decision 10). Waiting: the tap's rename and the push of 3726ccf (~/Devel/scratch/homebrew-herdrtool). vc's session refused that command, so it is with hv. Then the check in step 6, after step 5."
+  }
+}

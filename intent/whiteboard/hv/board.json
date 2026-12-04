@@ -91,6 +91,22 @@
       "text": "hv, in the Desk's window at 15:28Z on 2026-12-04, relayed by the Desk; hv's words: \"now\". The question, in the Desk's words: \"herdrtool's cut-over window: open it now, or later today?\" The Desk reported that devbin's cut ended green at 15:15Z. For Herdrtool: the cut-over window (ST35d95d8e3c3813ca/b6a55f7f) is open, in the order of the thread's design. vc's hold 3 is released, and vc starts with step 1.",
       "state": "live",
       "recorded_at": "2026-12-04T15:32:29.462Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 9,
+      "text": "hv, in the Desk's window at 15:34Z on 2026-12-04, relayed by the Desk; hv's words: \"Yes, vc does it (Recommended)\". The question, in the Desk's words: \"Herdrtool's cut-over window, step 2: may herdrtool-vc tag v0.4.0 on 270c296, push the tag, and rename the GitHub tap repo homebrew-hrdrcfg to homebrew-herdrtool with gh? (Otherwise you do both by hand.)\" For Herdrtool: vc tags v0.4.0 on 270c296 and pushes the tag, renames the tap with gh, and pushes the tap's formula and README.",
+      "state": "live",
+      "recorded_at": "2026-12-04T15:43:15.027Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 10,
+      "text": "hv, in the Desk's window at 15:38Z on 2026-12-04, relayed by the Desk; hv's words: \"herdrtool-vc (Recommended)\". The question, in the Desk's words: \"Herdrtool window, step 4: Conflab, Gtools and Utilz have no live seat to rename their .hrdrcfg/dft.hrdrcfg file. Without the rename, herdrtool cfg ls misses those spaces. Who does it?\" The option, in the Desk's words: git mv and line 1 in each, one commit of the two paths per repo, no push, Gtools' untracked docs/prez/ and its 7 commits left alone. For Herdrtool: vc makes the three changes.",
+      "state": "live",
+      "recorded_at": "2026-12-04T15:43:15.045Z"
     }
   ],
   "sent": [],

@@ -148,10 +148,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 4,
-      "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5. The tap change is ready as 3726ccf in ~/Devel/scratch/homebrew-herdrtool, and is not pushed.",
+      "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Done: step 1 (hrdrcfg ls at 15:30Z, 14 spaces); the tag v0.4.0 on 270c296, on both remotes; step 4 in Conflab, Gtools and Utilz (hv's decision 10). Waiting: the tap's rename and the push of 3726ccf (~/Devel/scratch/homebrew-herdrtool). vc's session refused that command, so it is with hv. Then the check in step 6, after step 5.",
       "state": "live",
       "recorded_at": "2026-12-04T15:32:29.717Z",
-      "edited_at": "2026-12-04T15:34:28.348Z"
+      "edited_at": "2026-12-04T15:43:15.136Z"
     }
   ],
   "sent": [],

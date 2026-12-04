@@ -1,0 +1,15 @@
+{
+  "id": "01M90VJNJKXWF189JP9GKXPXWX",
+  "ts": "2026-12-04T15:43:15.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window at 15:34Z on 2026-12-04, relayed by the Desk; hv's words: \"Yes, vc does it (Recommended)\". The question, in the Desk's words: \"Herdrtool's cut-over window, step 2: may herdrtool-vc tag v0.4.0 on 270c296, push the tag, and rename the GitHub tap repo homebrew-hrdrcfg to homebrew-herdrtool with gh? (Otherwise you do both by hand.)\" For Herdrtool: vc tags v0.4.0 on 270c296 and pushes the tag, renames the tap with gh, and pushes the tap's formula and README."
+  }
+}

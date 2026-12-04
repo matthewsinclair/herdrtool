@@ -70,3 +70,15 @@ open    matts@rhadamanth                     ~/.config/hrdrcfg/spaces/matts@rhad
 The list has a worktree of Laksa that step 4 does not name: `~/Devel/prj/Laksa-dcp10`, on branch dc-p10, with a tracked `.hrdrcfg/dft.hrdrcfg`. The Desk routes it to laksa-vc with the other three Laksa folders. Each listed folder holds only its tracked `dft.hrdrcfg`, so one `git mv` covers each.
 
 Step 4 names each project's own vc. Conflab, Gtools and Utilz have no live seat on 2026-12-04, so the Desk puts to hv who changes them.
+
+### Step 2
+
+vc pushed main and branch ctl before the window, on hv's decision 7. On hv's decision 9, vc tagged v0.4.0 on 270c296 at 15:41Z and pushed the tag to both remotes. GitHub resolves the tag to 270c2960a919b70ce6a333004fba5477eeb06f7a, the revision in the tap's formula.
+
+The tap's change is ready as 3726ccf in a clone at `~/Devel/scratch/homebrew-herdrtool`. `Formula/herdrtool.rb` takes the place of `Formula/hrdrcfg.rb`, and the README names the new tap. vc's session refused the command that renames the tap repo and pushes 3726ccf, so that part is with hv.
+
+### Step 4
+
+On hv's decision 10, vc moved the config file in the three projects with no live seat: Conflab (886f1796), Gtools (8ec3618f) and Utilz (6ddd82ef). Each commit holds only the two paths, and line 1 names `herdrtool cfg`. None is pushed. Gtools keeps its untracked `docs/prez/`.
+
+Line 1 is a YAML comment. So herdrtool reads a file the same way when line 1 still has the old text.

@@ -1,0 +1,15 @@
+{
+  "id": "01M90VJNK50BKP961ZV7S6K7V5",
+  "ts": "2026-12-04T15:43:15.045Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window at 15:38Z on 2026-12-04, relayed by the Desk; hv's words: \"herdrtool-vc (Recommended)\". The question, in the Desk's words: \"Herdrtool window, step 4: Conflab, Gtools and Utilz have no live seat to rename their .hrdrcfg/dft.hrdrcfg file. Without the rename, herdrtool cfg ls misses those spaces. Who does it?\" The option, in the Desk's words: git mv and line 1 in each, one commit of the two paths per repo, no push, Gtools' untracked docs/prez/ and its 7 commits left alone. For Herdrtool: vc makes the three changes."
+  }
+}
