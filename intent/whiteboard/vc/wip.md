@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5.
+- ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5. The tap change is ready as 3726ccf in ~/Devel/scratch/homebrew-herdrtool, and is not pushed. (edited)
 
 ## TODO
 

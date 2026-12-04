@@ -148,9 +148,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 4,
-      "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5.",
+      "text": "ST35d95d8e3c3813ca/b6a55f7f: the cut-over window, open on hv's decision 8. Step 1 is done: hrdrcfg ls at 15:30Z lists 14 spaces. Next for vc: the tap's formula and README in step 2, after hv's tag and the tap's rename. Then the check in step 6, after step 5. The tap change is ready as 3726ccf in ~/Devel/scratch/homebrew-herdrtool, and is not pushed.",
       "state": "live",
-      "recorded_at": "2026-12-04T15:32:29.717Z"
+      "recorded_at": "2026-12-04T15:32:29.717Z",
+      "edited_at": "2026-12-04T15:34:28.348Z"
     }
   ],
   "sent": [],
