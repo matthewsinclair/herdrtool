@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 907d54d9-6340-4fd2-956d-e140a3b3ad86
-heartbeat_at: 2026-12-04 08:33Z
+heartbeat_at: 2026-12-04 09:58Z
 status: active
 focus: "herdrtool 0.4.0 committed (270c296); window waits on the cuts and hv; ctl next, on a branch"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
