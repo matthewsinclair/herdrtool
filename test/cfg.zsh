@@ -2,11 +2,18 @@
 # $TMP, the check helpers, and the stand-in for hc with its term helper.
 
 # The stand-in: logs `do` calls one per line as JSON, answers `ls` from $STUB_LS.
+# After a space.new, it answers from $STUB_LS_NEW when that file exists: the
+# list with the new space where Herdr puts it.
 STUB=$TMP/herdr-app
 cat >$STUB <<'EOF'
 #!/usr/bin/env zsh
 case $1 in
-  ls) cat $STUB_LS ;;
+  ls)
+    if [[ -f ${STUB_LS_NEW:-} && -f $STUB_LOG ]] && jq -e 'select(.[0] == "space.new")' $STUB_LOG >/dev/null; then
+      cat $STUB_LS_NEW
+    else
+      cat $STUB_LS
+    fi ;;
   do)
     shift
     print -rl -- "$@" | jq -R . | jq -sc . >>$STUB_LOG
@@ -79,16 +86,29 @@ open_demo null; reset
 (cd $PROJ && $HERDRTOOL cfg up >/dev/null)
 check "up: an open space is only selected" "space.select" "$(calls)"
 
-# down with an agent running: refused without --yes when not asked on a tty, closed with it.
+# down with Claude running: refused without --yes when not asked on a tty, closed with it.
 open_demo '"claude-code"'; reset
+term t1 '{"where": "devel/demo / vc"}'
 (cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null 2>&1)
 check "down: refuses while an agent runs" "" "$(calls)"
 (cd $PROJ && $HERDRTOOL cfg down --yes >/dev/null)
 check "down: --yes closes it" "space.close" "$(calls)"
 
 open_demo null; reset
+term t1 '{"where": "devel/demo / vc", "agent": "zsh", "status": null, "mode": "shell"}'
 (cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null)
 check "down: no agents, closes without asking" "space.close" "$(calls)"
+
+# Herdr's app field keeps claude-code after Claude ends; hc names the shell.
+open_demo '"claude-code"'; reset
+term t1 '{"where": "devel/demo / vc", "agent": "zsh", "status": null, "mode": "shell"}'
+(cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null)
+check "down: Claude has ended, though Herdr's app field still names it: closes without asking" "space.close" "$(calls)"
+# A terminal that hc does not list counts by Herdr's app field.
+open_demo '"claude-code"'; reset
+rm -f $STUB_HC/terms/t1.json
+(cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null 2>&1)
+check "down: a terminal that hc does not list counts by Herdr's app field" "" "$(calls)"
 
 # ls: every project under the roots, open or closed.
 open_demo null
@@ -218,6 +238,23 @@ check "sort: an ordered list is left alone" "" "$(calls)"
 print -r -- $'space: bad\norder: soon\ntabs: [sh]' >$HERDRTOOL_SPACES/bad.herdrtool
 check "sort: an order that is not a number is refused" "herdrtool: bad: order is soon, not a whole number" "$($HERDRTOOL cfg sort 2>&1)"
 rm $HERDRTOOL_SPACES/bad.herdrtool
+
+# up puts only the new space in its place, and moves no other space. Here
+# third stands before first, out of order, and second opens last.
+jq -n '{spaces: [
+  {id: "sp-3", name: "third", machine: null, tabs: []},
+  {id: "sp-1", name: "first", machine: null, tabs: []},
+  {id: "sp-l", name: "loose", machine: null, tabs: []}]}' >$STUB_LS
+jq '.spaces += [{id: "sp-new", name: "second", machine: null, tabs: []}]' $STUB_LS >$TMP/ls-new.json
+reset
+STUB_LS_NEW=$TMP/ls-new.json $HERDRTOOL cfg up second >/dev/null
+check "up: the new space goes before the first space with a higher order, and no other space moves" \
+  "sp-new 1" "$(jq -r 'select(.[0] == "space.move") | .[index("--id") + 1] + " " + .[index("--index") + 1]' $STUB_LOG | paste -sd '|' -)"
+reset
+jq -n '{spaces: [{id: "sp-1", name: "first", machine: null, tabs: []}]}' >$STUB_LS
+jq '.spaces += [{id: "sp-new", name: "second", machine: null, tabs: []}]' $STUB_LS >$TMP/ls-new.json
+STUB_LS_NEW=$TMP/ls-new.json $HERDRTOOL cfg up second >/dev/null
+check "up: a new space already in its place does not move" "" "$(jq -r 'select(.[0] == "space.move") | .[0]' $STUB_LOG)"
 
 # --- 0.5.0: the shell critic's findings in cfg ------------------------------------
 
@@ -351,13 +388,16 @@ $HERDRTOOL cfg up me@box >/dev/null
 check "up: reads a machine's home once for the run" "" \
   "$(jq -c 'select(.[0] == "exec")' $STUB_HC/calls | sort | uniq -d)"
 
-# A project layer's roots do not change the targets that the sort after up sees.
+# A project layer's roots do not change the targets whose orders up reads.
+# rooted (order 2) opens after loose; it goes after ord (order 1) only when
+# up finds ord's order through the user's roots.
 mkdir -p $TMP/prj/Ord/.herdrtool $TMP/prj/Rooted/.herdrtool
 print -r -- $'space: ord\norder: 1\nroles_cmd: ""\ntabs: [sh]' >$TMP/prj/Ord/.herdrtool/dft.herdrtool
-print -r -- "space: rooted"$'\n'"roles_cmd: \"\""$'\n'"tabs: [sh]"$'\n'"roots: [$TMP/nowhere]" >$TMP/prj/Rooted/.herdrtool/dft.herdrtool
-jq -n '{spaces: [{id: "sp-x", name: "loose", machine: null, tabs: []}, {id: "sp-o", name: "ord", machine: null, tabs: []}]}' >$STUB_LS
+print -r -- "space: rooted"$'\n'"order: 2"$'\n'"roles_cmd: \"\""$'\n'"tabs: [sh]"$'\n'"roots: [$TMP/nowhere]" >$TMP/prj/Rooted/.herdrtool/dft.herdrtool
+jq -n '{spaces: [{id: "sp-o", name: "ord", machine: null, tabs: []}, {id: "sp-x", name: "loose", machine: null, tabs: []}]}' >$STUB_LS
+jq '.spaces += [{id: "sp-r", name: "rooted", machine: null, tabs: []}]' $STUB_LS >$TMP/ls-new.json
 reset
-(cd $TMP/prj/Rooted && $HERDRTOOL cfg up >/dev/null)
-check "up: the sort after it takes roots from the user's config alone" "sp-o" \
-  "$(jq -r 'select(.[0] == "space.move") | .[index("--id") + 1]' $STUB_LOG)"
+(cd $TMP/prj/Rooted && STUB_LS_NEW=$TMP/ls-new.json $HERDRTOOL cfg up >/dev/null)
+check "up: the orders it reads come from the user's roots alone" "sp-r 2" \
+  "$(jq -r 'select(.[0] == "space.move") | .[index("--id") + 1] + " " + .[index("--index") + 1]' $STUB_LOG)"
 rm -rf $TMP/prj/Ord $TMP/prj/Rooted

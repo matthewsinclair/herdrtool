@@ -8,7 +8,7 @@ Tools for [Herdr](https://herdr.dev). Each tool is a verb, and each verb has a s
 ```
 $ cd ~/Devel/prj/Molt
 $ herdrtool cfg up            # build the space, or show it if it is already open
-$ herdrtool cfg down          # close it (asks first if an agent is running in it)
+$ herdrtool cfg down          # close it (asks first if Claude is running in it)
 $ herdrtool cfg show          # print the space and tabs it would build; change nothing
 $ herdrtool cfg ls            # every configured space, open or closed
 $ herdrtool cfg sort          # put the open spaces in their configured order

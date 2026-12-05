@@ -14,7 +14,7 @@ herdrtool cfg: open a Herdr space from its own config
 
 Usage:
   herdrtool cfg up [target]             open the space, or show it if open
-  herdrtool cfg down [target] [--yes]   close it (asks first when an agent runs in it)
+  herdrtool cfg down [target] [--yes]   close it (asks first when Claude runs in it)
   herdrtool cfg show [target]           print the resolved space and tabs; change nothing
   herdrtool cfg ls                      every configured space, open or closed
   herdrtool cfg sort                    put open spaces in their configured order
@@ -256,7 +256,7 @@ cmd_up() {
   done
   names_text=$(print -rl -- $tabs | jq -r .name)
   print -r -- "opened $name: ${(j: :)${(f)names_text}}"
-  sort_spaces
+  place_space "$name" "$machine"
 }
 
 # Every configured space that sets an order, as a JSON object: {"<space>": <order>}.
@@ -304,8 +304,45 @@ sort_spaces() {
   done
 }
 
+# Put the space that up has just opened in its place on its machine: before
+# the first other open space that has no order or a higher one, else last.
+# Every other space stays where it is: sort moves them. A space with no order
+# stays where Herdr put it. place_space <name> <machine, or empty>.
+place_space() {
+  local name=$1 machine=$2 orders ls_json move
+  orders=$(space_orders)
+  ls_json=$(herdr_ls)
+  move=$(jq -c --argjson o $orders --arg n $name --arg m "$machine" '
+      def new: .name == $n and (.machine // "") == $m;
+      .spaces | group_by(.machine // "")[] | select(any(new)) | select($o[$n] != null) |
+      (map(new) | index(true)) as $at | .[$at].id as $id | del(.[$at]) as $rest |
+      ([$rest | to_entries[] | select($o[.value.name] == null or $o[.value.name] > $o[$n]) | .key + 1] | .[0]
+        // (($rest | length) + 1)) as $want |
+      select($want != $at + 1) | {id: $id, index: $want}' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
+  [[ -n $move ]] || return 0
+  herdr_do space.move --id "$(jq -r .id <<<$move)" --index "$(jq -r .index <<<$move)" >/dev/null
+  print -r -- "moved  $name to $(jq -r .index <<<$move)"
+}
+
 cmd_sort() {
   sort_spaces
+}
+
+# The tabs of an open space where Claude runs, as "<tab>: claude-code",
+# joined. Herdr's app field keeps claude-code after Claude ends, so hc, which
+# names the program that runs now, decides. A terminal that hc does not list
+# counts by Herdr's app field, on the safe side.
+claude_tabs() {
+  local space=$1 hc_json
+  hc_json=$($HC ls --json) || die "hc ls failed"
+  jq -r --argjson h "$hc_json" --arg c $CTL_CLAUDE '
+      (.machine // "") as $m |
+      ($h.terminals | map({(.address): .agent}) | add // {}) as $agent |
+      [.tabs[] | .name as $t | .terminals[] |
+        (if $m == "" then .terminal else "\($m)/\(.terminal)" end) as $a |
+        (if $agent | has($a) then $agent[$a] else .app end) as $p |
+        select($p == $c) | "\($t): \($p)"] | join(", ")' <<<$space ||
+    die "hc ls: cannot read its answer"
 }
 
 cmd_down() {
@@ -325,10 +362,10 @@ cmd_down() {
     print -r -- "closed $name (was not open)"
     return
   fi
-  agents=$(jq -r '[.tabs[] | .name as $t | .terminals[] | select(.app != null) | "\($t): \(.app)"] | join(", ")' <<<$space)
+  agents=$(claude_tabs $space)
   if [[ -n $agents && $yes == 0 ]]; then
-    [[ -t 0 ]] || die "$name has agents running ($agents); pass --yes to close it anyway"
-    read -q "?$name has agents running ($agents). Close it? [y/N] " || { print; die "left $name open"; }
+    [[ -t 0 ]] || die "$name has Claude running ($agents); pass --yes to close it anyway"
+    read -q "?$name has Claude running ($agents). Close it? [y/N] " || { print; die "left $name open"; }
     print
   fi
   id=$(jq -r .id <<<$space)
