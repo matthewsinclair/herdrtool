@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a032e0a8-20cb-43e0-9502-6482dd260c94
-heartbeat_at: 2026-12-05 04:19Z
+heartbeat_at: 2026-12-05 08:37Z
 status: active
 focus: "0.5.0 ready on branch ctl (242d701); the cut waits for the Desk's bounce"
 claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. On branch ctl (not pushed): ctl's two faults are fixed (cd36e00, 3a1e4ba), and on hv's decision 16 the two cfg faults are fixed (00e79ec, 242d701); 149 tests pass. Next, after the Desk's bounce: one live cfg up and down on 242d701, then the cut with no further ask: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3). (edited)
+- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. On branch ctl: ctl's two faults are fixed (cd36e00, 3a1e4ba), and on hv's decision 16 the two cfg faults are fixed (00e79ec, 242d701); 149 tests pass, and the live cfg check passed on 242d701 at 09:08Z on 2026-12-05. hv's decision 19 clears the cut: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3). (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv reviews the Desk's plan for 2026-12-05 and clears the cut (the Desk's bounce of fold 41, 04:45Z). hv's decision 16 then needs no further ask. (edited)
+_(none)_
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M92Q8NRZMJYTPZG2S9NJ7JXM",
+  "ts": "2026-12-05T09:06:22.111Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window at 09:05:43Z on 2026-12-05, relayed by the Desk; hv's words: \"Ok, crack on now. Leave the ZEOP work, just focus on my stuff for now.\" For Herdrtool: hv's review of the day's plan is done, vc's hold 9 is released, and vc cuts 0.5.0 under decision 16."
+  }
+}
