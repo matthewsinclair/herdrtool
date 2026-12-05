@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a032e0a8-20cb-43e0-9502-6482dd260c94",
-    "heartbeat_at": "2026-12-05T04:19:05.032Z",
+    "heartbeat_at": "2026-12-05T04:19:59.310Z",
     "status": "active",
     "focus": "0.5.0 ready on branch ctl (242d701); the cut waits for the Desk's bounce",
     "claims": [
@@ -188,9 +188,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 9,
-      "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held by the Desk's fold order 41, which allows no run and no push. Released when the Desk bounces the team.",
+      "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv reviews the Desk's plan for 2026-12-05 and clears the cut (the Desk's bounce of fold 41, 04:45Z). hv's decision 16 then needs no further ask.",
       "state": "live",
-      "recorded_at": "2026-12-05T04:18:58.737Z"
+      "recorded_at": "2026-12-05T04:18:58.737Z",
+      "edited_at": "2026-12-05T04:46:11.057Z"
     }
   ],
   "sent": [],

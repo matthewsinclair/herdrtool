@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held by the Desk's fold order 41, which allows no run and no push. Released when the Desk bounces the team.
+- The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv reviews the Desk's plan for 2026-12-05 and clears the cut (the Desk's bounce of fold 41, 04:45Z). hv's decision 16 then needs no further ask. (edited)
 
 ## Watch-outs
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M928C8KH2TRKDJYCXEAFEBMD",
+  "ts": "2026-12-05T04:46:11.057Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 9,
+    "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv reviews the Desk's plan for 2026-12-05 and clears the cut (the Desk's bounce of fold 41, 04:45Z). hv's decision 16 then needs no further ask."
+  }
+}
