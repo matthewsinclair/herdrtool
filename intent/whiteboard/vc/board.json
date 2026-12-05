@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a032e0a8-20cb-43e0-9502-6482dd260c94",
-    "heartbeat_at": "2026-12-04T14:31:17.129Z",
+    "heartbeat_at": "2026-12-05T04:19:05.032Z",
     "status": "active",
-    "focus": "cfg fixes done on branch ctl (8b04a9f, 131 tests pass); 0.4.0 window waits on devbin's cut and hv's word; 0.5.0 after it, on hv's word",
+    "focus": "0.5.0 ready on branch ctl (242d701); the cut waits for the Desk's bounce",
     "claims": [
       "ST35d95d8e3c3813ca",
       "ST7a283c58654bba54"
@@ -170,18 +170,27 @@
       "node": "vc",
       "kind": "doing",
       "seq": 5,
-      "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. ctl's two faults are fixed on branch ctl (cd36e00, 3a1e4ba; not pushed), and the live run passed on 3a1e4ba. Hold 8 holds the cut for hv's word. Then: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3).",
+      "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. On branch ctl (not pushed): ctl's two faults are fixed (cd36e00, 3a1e4ba), and on hv's decision 16 the two cfg faults are fixed (00e79ec, 242d701); 149 tests pass. Next, after the Desk's bounce: one live cfg up and down on 242d701, then the cut with no further ask: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3).",
       "state": "live",
       "recorded_at": "2026-12-04T18:29:56.585Z",
-      "edited_at": "2026-12-04T19:54:15.484Z"
+      "edited_at": "2026-12-05T04:18:58.671Z"
     },
     {
       "node": "vc",
       "kind": "hold",
       "seq": 8,
       "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held until hv rules on the cut, and on two cfg faults that 0.4.0 has too: cfg up sorts every open space, and cfg down reads Herdr's stale app field. Released by an hv decision after decision 15 that names the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T04:18:58.577Z",
       "recorded_at": "2026-12-04T19:54:15.534Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 9,
+      "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held by the Desk's fold order 41, which allows no run and no push. Released when the Desk bounces the team.",
+      "state": "live",
+      "recorded_at": "2026-12-05T04:18:58.737Z"
     }
   ],
   "sent": [],

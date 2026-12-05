@@ -1,0 +1,15 @@
+{
+  "id": "01M925JGYTSHMWFRNGR818DS03",
+  "ts": "2026-12-05T03:57:10.490Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window between 19:54Z on 2026-12-04 and 03:56Z on 2026-12-05, to vc directly, as a choice among vc's options; hv's choice: \"Remove it (Recommended)\". The question, in vc's words, asked whether to remove ~/.config/hrdrcfg.molt-backup.20261030144420, the old hrdrcfg config of 30 Oct that the Desk left during the rename. For rhadamanth: vc deletes the folder and tells the Desk."
+  }
+}

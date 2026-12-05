@@ -1,0 +1,15 @@
+{
+  "id": "01M925JGXW8TSVAZD4BD2JTJPT",
+  "ts": "2026-12-05T03:57:10.460Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window between 19:54Z on 2026-12-04 and 03:56Z on 2026-12-05, to vc directly, as a choice among vc's options; hv's choice: \"Fix cfg first, then cut\". The question, in vc's words, said that herdrtool 0.5.0's checks pass on ctl 3a1e4ba, and that the live runs found two cfg faults that 0.4.0 has too: cfg up moves every open space to its configured place, and cfg down asks for --yes after Claude has ended. The option, in vc's words: \"vc fixes both cfg faults on branch ctl, with tests: up places only the new space, and down asks only when hc names Claude. vc runs the cfg checks again, then cuts as in the first option.\" For Herdrtool: vc's hold 8 stays until the fix passes; then vc cuts 0.5.0 with no further ask."
+  }
+}

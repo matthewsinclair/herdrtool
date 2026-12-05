@@ -1,0 +1,15 @@
+{
+  "id": "01M925JGYCNWJ58EABS3Y54JKW",
+  "ts": "2026-12-05T03:57:10.476Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in vc's window between 19:54Z on 2026-12-04 and 03:56Z on 2026-12-05, to vc directly, as a choice among vc's options; hv's choice: \"Yes, I closed it\". The question, in vc's words, asked whether hv closed the first scratch space, scratch/herdrtool-live, whose shells t10b and t10c ended at 18:37:44Z and 18:37:47Z with code 0. For Herdrtool: hv closed that space, and the matter ends."
+  }
+}

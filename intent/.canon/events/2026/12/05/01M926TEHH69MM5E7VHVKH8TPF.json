@@ -1,0 +1,15 @@
+{
+  "id": "01M926TEHH69MM5E7VHVKH8TPF",
+  "ts": "2026-12-05T04:18:58.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The herdrtool 0.5.0 cut (ST7a283c58654bba54/01947802): held by the Desk's fold order 41, which allows no run and no push. Released when the Desk bounces the team."
+  }
+}

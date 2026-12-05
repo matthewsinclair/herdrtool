@@ -1,0 +1,16 @@
+{
+  "id": "01M926TEFFZWSSNEYFP49M9W2D",
+  "ts": "2026-12-05T04:18:58.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. On branch ctl (not pushed): ctl's two faults are fixed (cd36e00, 3a1e4ba), and on hv's decision 16 the two cfg faults are fixed (00e79ec, 242d701); 149 tests pass. Next, after the Desk's bounce: one live cfg up and down on 242d701, then the cut with no further ask: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3)."
+  }
+}
