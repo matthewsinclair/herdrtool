@@ -274,6 +274,12 @@ space_orders() {
   done | jq -sc 'add // {}'
 }
 
+# How spaces are ordered, for sort_spaces and place_space alike. blocks: the
+# open spaces of each machine, which Herdr keeps together. rank: the place a
+# space wants in its block; a space with an order comes before one with none,
+# and a lower order first. $o is the answer of space_orders.
+SPACE_ORDER_JQ='def blocks: group_by(.machine // ""); def rank($o): if $o[.name] == null then [1, 0] else [0, $o[.name]] end;'
+
 # Put each machine's open spaces in order: those with an order first, lowest
 # first (ties keep Herdr's order), then the rest as Herdr has them. Herdr keeps
 # each machine's spaces together, so each machine is sorted on its own.
@@ -283,10 +289,10 @@ sort_spaces() {
   local -i i j
   orders=$(space_orders)
   ls_json=$(herdr_ls)
-  blocks=$(jq -c --argjson o $orders '
-      .spaces | to_entries | map(.value + {pos: .key}) | group_by(.machine // "")[] |
+  blocks=$(jq -c --argjson o $orders "$SPACE_ORDER_JQ"'
+      .spaces | to_entries | map(.value + {pos: .key}) | blocks[] |
       {cur: map(.id),
-       want: ((map(select($o[.name] != null)) | sort_by($o[.name], .pos)) + map(select($o[.name] == null)) | map(.id)),
+       want: (sort_by(rank($o), .pos) | map(.id)),
        names: (map({(.id): .name}) | add)}' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
   for block in ${(f)blocks}; do
     cur=(${(f)"$(jq -r '.cur[]' <<<$block)"})
@@ -312,13 +318,13 @@ place_space() {
   local name=$1 machine=$2 orders ls_json move
   orders=$(space_orders)
   ls_json=$(herdr_ls)
-  move=$(jq -c --argjson o $orders --arg n $name --arg m "$machine" '
+  move=$(jq -c --argjson o $orders --arg n "$name" --arg m "$machine" "$SPACE_ORDER_JQ"'
       def new: .name == $n and (.machine // "") == $m;
-      .spaces | group_by(.machine // "")[] | select(any(new)) | select($o[$n] != null) |
-      (map(new) | index(true)) as $at | .[$at].id as $id | del(.[$at]) as $rest |
-      ([$rest | to_entries[] | select($o[.value.name] == null or $o[.value.name] > $o[$n]) | .key + 1] | .[0]
+      .spaces | blocks[] | select(any(new)) | select($o[$n] != null) |
+      (map(new) | index(true)) as $at | .[$at] as $sp | del(.[$at]) as $rest |
+      ([$rest | to_entries[] | select((.value | rank($o)) > ($sp | rank($o))) | .key + 1] | .[0]
         // (($rest | length) + 1)) as $want |
-      select($want != $at + 1) | {id: $id, index: $want}' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
+      select($want != $at + 1) | {id: $sp.id, index: $want}' <<<$ls_json) || die "herdr-app ls: cannot read its spaces"
   [[ -n $move ]] || return 0
   herdr_do space.move --id "$(jq -r .id <<<$move)" --index "$(jq -r .index <<<$move)" >/dev/null
   print -r -- "moved  $name to $(jq -r .index <<<$move)"
@@ -331,16 +337,18 @@ cmd_sort() {
 # The tabs of an open space where Claude runs, as "<tab>: claude-code",
 # joined. Herdr's app field keeps claude-code after Claude ends, so hc, which
 # names the program that runs now, decides. A terminal that hc does not list
-# counts by Herdr's app field, on the safe side.
+# counts by Herdr's app field, on the safe side, and so does one that hc
+# lists with no program. Herdr's terminal is hc's address, with the machine
+# in front for a remote space (eg gyges/t16). hc is asked only when Herdr
+# names Claude somewhere, as hc can only clear such a tab.
 claude_tabs() {
   local space=$1 hc_json
+  jq -e --arg c "$CTL_CLAUDE" 'any(.tabs[].terminals[]; .app == $c)' <<<$space >/dev/null || return 0
   hc_json=$($HC ls --json) || die "hc ls failed"
-  jq -r --argjson h "$hc_json" --arg c $CTL_CLAUDE '
-      (.machine // "") as $m |
-      ($h.terminals | map({(.address): .agent}) | add // {}) as $agent |
+  jq -r --argjson h "$hc_json" --arg c "$CTL_CLAUDE" '
+      ($h.terminals | map(select(.agent != null) | {(.address): .agent}) | add // {}) as $agent |
       [.tabs[] | .name as $t | .terminals[] |
-        (if $m == "" then .terminal else "\($m)/\(.terminal)" end) as $a |
-        (if $agent | has($a) then $agent[$a] else .app end) as $p |
+        .terminal as $a | (if $agent | has($a) then $agent[$a] else .app end) as $p |
         select($p == $c) | "\($t): \($p)"] | join(", ")' <<<$space ||
     die "hc ls: cannot read its answer"
 }

@@ -109,6 +109,18 @@ open_demo '"claude-code"'; reset
 rm -f $STUB_HC/terms/t1.json
 (cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null 2>&1)
 check "down: a terminal that hc does not list counts by Herdr's app field" "" "$(calls)"
+open_demo '"claude-code"'; reset
+term t1 '{"where": "devel/demo / vc", "agent": null, "status": null, "mode": "shell"}'
+(cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null 2>&1)
+check "down: a terminal that hc lists with no program counts by Herdr's app field" "" "$(calls)"
+# A remote space: Herdr's terminal is hc's address, with the machine in front.
+jq -n '{spaces: [{id: "box/sp-demo", name: "devel/demo", machine: "box", tabs: [
+  {name: "vc", terminals: [{terminal: "box/t1", app: "claude-code"}]}]}]}' >$STUB_LS
+reset
+term box/t1 '{"where": "devel/demo / vc", "agent": "zsh", "status": null, "mode": "shell"}'
+(cd $PROJ && $HERDRTOOL cfg down </dev/null >/dev/null)
+check "down: a remote terminal where Claude has ended closes without asking" "space.close" "$(calls)"
+rm -f $STUB_HC/terms/box+t1.json
 
 # ls: every project under the roots, open or closed.
 open_demo null
