@@ -1,9 +1,9 @@
 ---
 st_id: ST7a283c5
 title: Add ctl verb to help for LLM control of Herdr sessions
-status: WIP
+status: Completed
 created: 2026-12-04
-completed:
+completed: 2026-12-05
 ---
 
 # ST7a283c5: Add ctl verb to help for LLM control of Herdr sessions

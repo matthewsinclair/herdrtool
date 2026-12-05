@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T09:46:38Z:v0.3: matts - herdrtool 0.5.0 is out, and AC .3 is open"
+verblock: "2026-12-05T09:48:52Z:v0.4: matts - no live work after the 0.5.0 release"
 ---
 
 # Work In Progress
@@ -8,8 +8,8 @@ DOING and TODO only; finished work lives in its commit, its closed issue or its 
 
 ## DOING
 
-**ST7a283c58654bba54: herdrtool 0.5.0, with `ctl`, is out: tag v0.5.0 at 0dea524, the tap at c9162a0, and brew gives 0.5.0 here. AC .1, .2 and .4 pass. AC .3 is open.**
+None.
 
 ## TODO
 
-- ST7a283c58654bba54/01947802: when molt-vc meets AC .3 (the exclude list in Molt-matts' config.yaml, which the Desk routes), mark the package done, then the thread.
+None.

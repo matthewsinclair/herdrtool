@@ -3,6 +3,7 @@
   "text": "After 0.5.0, the user's config.yaml in Molt-matts has the exclude list [estate/*, matts@*], so that ctl leaves the estate's own windows out.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "molt-vc, Molt-matts 2998590 (local), 09:48Z on 2026-12-05: config.yaml has exclude: [estate/*, matts@*]. vc read it at 09:48Z: ctl ls --agent any lists no estate/* or matts@* row, and --terminal t3,t9 refuses both, naming the glob."
   }
 }

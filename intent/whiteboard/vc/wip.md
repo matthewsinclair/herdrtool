@@ -3,10 +3,10 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a032e0a8-20cb-43e0-9502-6482dd260c94
-heartbeat_at: 2026-12-05 08:37Z
+heartbeat_at: 2026-12-05 09:48Z
 status: active
-focus: "0.5.0 ready on branch ctl (242d701); the cut waits for the Desk's bounce"
-claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
+focus: "Herdrtool 0.5.0 is out and closed; vc holds for the Desk"
+claims: []
 ---
 
 # Validation Claude (vc)
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST7a283c58654bba54/01947802: herdrtool 0.5.0 is out (tag v0.5.0 at 0dea524, tap c9162a0, AC .1, .2 and .4 pass). Held until molt-vc meets AC .3, the exclude list in Molt-matts' config.yaml, which the Desk routes. Then vc marks the package done, then the thread.
+_(none)_
 
 ## Watch-outs
 

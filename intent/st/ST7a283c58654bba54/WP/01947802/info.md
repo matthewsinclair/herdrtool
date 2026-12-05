@@ -2,7 +2,7 @@
 wp_id: WP-0194
 title: Release herdrtool 0.5.0
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-0194: Release herdrtool 0.5.0

@@ -1,0 +1,14 @@
+{
+  "id": "01M92SP6ZDM91N8BQA6TB0SKAA",
+  "ts": "2026-12-05T09:48:42.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-01947802.3"
+  },
+  "payload": {
+    "evidence": "molt-vc, Molt-matts 2998590 (local), 09:48Z on 2026-12-05: config.yaml has exclude: [estate/*, matts@*]. vc read it at 09:48Z: ctl ls --agent any lists no estate/* or matts@* row, and --terminal t3,t9 refuses both, naming the glob."
+  }
+}
