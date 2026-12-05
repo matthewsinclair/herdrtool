@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T04:19:14Z:v0.2: matts - DOING and TODO for the 0.5.0 cut"
+verblock: "2026-12-05T09:46:38Z:v0.3: matts - herdrtool 0.5.0 is out, and AC .3 is open"
 ---
 
 # Work In Progress
@@ -8,8 +8,8 @@ DOING and TODO only; finished work lives in its commit, its closed issue or its 
 
 ## DOING
 
-**ST7a283c58654bba54: herdrtool 0.5.0, with `ctl`. Branch ctl (242d701, not pushed) holds ctl and the cfg fixes; 149 tests pass; AC .1 and AC .4 pass. The cut waits for the Desk's bounce.**
+**ST7a283c58654bba54: herdrtool 0.5.0, with `ctl`, is out: tag v0.5.0 at 0dea524, the tap at c9162a0, and brew gives 0.5.0 here. AC .1, .2 and .4 pass. AC .3 is open.**
 
 ## TODO
 
-- ST7a283c58654bba54/01947802: after the bounce, one live `cfg up` and `cfg down` on 242d701, then the cut (hv's decision 16, no further ask): VERSION 0.5.0, merge ctl, tag v0.5.0, push main and the tag, the tap formula with `lib/`, brew upgrade here (AC .2), the tag sha to the Desk, which routes AC .3.
+- ST7a283c58654bba54/01947802: when molt-vc meets AC .3 (the exclude list in Molt-matts' config.yaml, which the Desk routes), mark the package done, then the thread.

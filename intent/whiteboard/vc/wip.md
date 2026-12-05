@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: the herdrtool 0.5.0 release. AC .4 and AC .1 pass. On branch ctl: ctl's two faults are fixed (cd36e00, 3a1e4ba), and on hv's decision 16 the two cfg faults are fixed (00e79ec, 242d701); 149 tests pass, and the live cfg check passed on 242d701 at 09:08Z on 2026-12-05. hv's decision 19 clears the cut: VERSION 0.5.0, merge ctl, tag v0.5.0, push, the tap formula with lib/, brew upgrade here (AC .2), and the tag sha to the Desk (AC .3). (edited)
+- ST7a283c58654bba54/01947802: herdrtool 0.5.0 is out: tag v0.5.0 at 0dea524, pushed with main, the tap at c9162a0, and brew upgrade here gives 0.5.0 (AC .2). AC .1, .2 and .4 pass. AC .3 is open: the Desk routes the exclude list in Molt-matts' config.yaml to molt-vc. Then wp done, st done. (edited)
 
 ## TODO
 

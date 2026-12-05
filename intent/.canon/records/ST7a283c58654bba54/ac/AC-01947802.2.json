@@ -3,6 +3,7 @@
   "text": "On rhadamanth, brew installs herdrtool 0.5.0 from the tap. herdrtool --version says 0.5.0, and herdrtool ctl ls lists this machine's Claude terminals.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "brew upgrade on rhadamanth at 09:46Z on 2026-12-05: herdrtool --version prints 0.5.0, libexec holds bin, lib and VERSION, and cfg ls and ctl ls run. Tap c9162a0, tag v0.5.0 at 0dea524."
   }
 }

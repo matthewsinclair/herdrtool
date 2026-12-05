@@ -1,0 +1,14 @@
+{
+  "id": "01M92SHX2QAE5AFCBHB5RCHV2C",
+  "ts": "2026-12-05T09:46:21.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7a283c58654bba54/AC-01947802.2"
+  },
+  "payload": {
+    "evidence": "brew upgrade on rhadamanth at 09:46Z on 2026-12-05: herdrtool --version prints 0.5.0, libexec holds bin, lib and VERSION, and cfg ls and ctl ls run. Tap c9162a0, tag v0.5.0 at 0dea524."
+  }
+}
