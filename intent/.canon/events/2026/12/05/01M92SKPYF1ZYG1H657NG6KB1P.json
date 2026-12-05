@@ -1,0 +1,15 @@
+{
+  "id": "01M92SKPYF1ZYG1H657NG6KB1P",
+  "ts": "2026-12-05T09:47:20.911Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST7a283c58654bba54/01947802: herdrtool 0.5.0 is out (tag v0.5.0 at 0dea524, tap c9162a0, AC .1, .2 and .4 pass). Held until molt-vc meets AC .3, the exclude list in Molt-matts' config.yaml, which the Desk routes. Then vc marks the package done, then the thread."
+  }
+}

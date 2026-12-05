@@ -13,7 +13,7 @@ claims: [ST35d95d8e3c3813ca, ST7a283c58654bba54]
 
 ## DOING
 
-- ST7a283c58654bba54/01947802: herdrtool 0.5.0 is out: tag v0.5.0 at 0dea524, pushed with main, the tap at c9162a0, and brew upgrade here gives 0.5.0 (AC .2). AC .1, .2 and .4 pass. AC .3 is open: the Desk routes the exclude list in Molt-matts' config.yaml to molt-vc. Then wp done, st done. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST7a283c58654bba54/01947802: herdrtool 0.5.0 is out (tag v0.5.0 at 0dea524, tap c9162a0, AC .1, .2 and .4 pass). Held until molt-vc meets AC .3, the exclude list in Molt-matts' config.yaml, which the Desk routes. Then vc marks the package done, then the thread.
 
 ## Watch-outs
 
