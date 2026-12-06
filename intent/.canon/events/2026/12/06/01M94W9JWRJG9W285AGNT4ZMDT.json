@@ -1,0 +1,15 @@
+{
+  "id": "01M94W9JWRJG9W285AGNT4ZMDT",
+  "ts": "2026-12-06T05:12:43.672Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, in the Desk's window at 05:11Z on 2026-12-06, relayed by the Desk; hv's words: \"Ok. I think it's worth doing an estate sync-and-synth and getting everyone up to date with the latest status in a unified estate-wide plan (including updating the estate todo. Please do that now across all Claude teams. Then I will review the plan before we begin work.\" For Herdrtool: vc reconciles its threads, work packages and issues with Intent's verbs, and sends the Desk one SYNC reply. vc starts no new work and makes no push until hv has reviewed the estate plan."
+  }
+}
