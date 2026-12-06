@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: a032e0a8-20cb-43e0-9502-6482dd260c94
-heartbeat_at: 2026-12-05 17:12Z
+session_id: 6d625690-66eb-4e9e-bab6-f37ebd11de26
+heartbeat_at: 2026-12-06 05:03Z
 status: active
-focus: "Herdrtool 0.5.0 is out and pushed; vc holds for the Desk"
+focus: "Herdrtool 0.5.0 is out; no work is open; vc waits for hv's next scope"
 claims: []
 ---
 

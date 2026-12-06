@@ -199,6 +199,14 @@
       "state": "archived",
       "archived_at": "2026-12-05T09:47:20.878Z",
       "recorded_at": "2026-12-05T09:06:22.111Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 20,
+      "text": "hv, in vc's window just before 05:06Z on 2026-12-06, to vc directly, as a choice among vc's options; hv's choice: \"Tidy up, then wait (Recommended)\". The question, in vc's words, said that Herdrtool has no open work after 0.5.0, that main has 2 commits that change only vc's heartbeat and focus lines and are on neither remote, and that the merged branch ctl is still here and on both remotes. The other option was to push nothing and wait. It is hv's word for a push under vc's watchout 1. For Herdrtool: vc deletes branch ctl here and on both remotes, pushes main to 8781be5 on both remotes, with no tag and no brew release, and then waits for new work.",
+      "state": "live",
+      "recorded_at": "2026-12-06T05:06:52.089Z"
     }
   ],
   "sent": [],
