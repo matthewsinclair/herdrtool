@@ -34,7 +34,6 @@ _(none)_
 
 ## Decisions
 
-- hv, in vc's window just before 05:06Z on 2026-12-06, to vc directly, as a choice among vc's options; hv's choice: "Tidy up, then wait (Recommended)". The question, in vc's words, said that Herdrtool has no open work after 0.5.0, that main has 2 commits that change only vc's heartbeat and focus lines and are on neither remote, and that the merged branch ctl is still here and on both remotes. The other option was to push nothing and wait. It is hv's word for a push under vc's watchout 1. For Herdrtool: vc deletes branch ctl here and on both remotes, pushes main to 8781be5 on both remotes, with no tag and no brew release, and then waits for new work.
 - hv, in the Desk's window at 05:11Z on 2026-12-06, relayed by the Desk; hv's words: "Ok. I think it's worth doing an estate sync-and-synth and getting everyone up to date with the latest status in a unified estate-wide plan (including updating the estate todo. Please do that now across all Claude teams. Then I will review the plan before we begin work." For Herdrtool: vc reconciles its threads, work packages and issues with Intent's verbs, and sends the Desk one SYNC reply. vc starts no new work and makes no push until hv has reviewed the estate plan.
 
 ---

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 6d625690-66eb-4e9e-bab6-f37ebd11de26
-heartbeat_at: 2026-12-06 05:12Z
+heartbeat_at: 2026-12-06 14:47Z
 status: active
-focus: "No work is open; vc waits for hv's review of the estate plan"
+focus: "Folded for the day (fold 45); no work is open; vc waits for hv's review of the estate plan"
 claims: []
 ---
 
