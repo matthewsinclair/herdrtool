@@ -1,0 +1,15 @@
+{
+  "id": "01M97JVSZHJHVNPXTD9W0H56ZN",
+  "ts": "2026-12-07T06:25:38.289Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv approved the estate plan for 2026-12-07, relayed by the Desk in its BOUNCE to vc, stamped 04:49Z by the Desk's clock. hv's words: \"Plan looks ok, bounce the teams with it.\" Herdrtool's part (plan items 7 and 8): vc put three questions to hv in one round, and hv answered in vc's window by 06:03Z. (1) hv chose vc's option \"Push now\": vc commits today's records and pushes main to both remotes, with no tag and no brew release. Decision 21 is carried out, so it is archived. (2) On the next scope, hv's words: \"That's what it looks like (Image attached)\", with a screenshot of the Remote Control dialog. vc reads the screenshot as the capture, so the scratch Claude and its slot are not needed. vc asks Molt's team to add the dialogs entry to config/herdrtool/config.yaml in Molt-matts. (3) hv chose vc's option \"You run it with !\": vc puts each write as hv in a script, and hv runs it with the ! prefix in vc's window."
+  }
+}

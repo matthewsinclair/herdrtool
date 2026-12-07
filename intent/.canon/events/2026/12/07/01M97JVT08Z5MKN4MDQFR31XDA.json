@@ -1,0 +1,15 @@
+{
+  "id": "01M97JVT08Z5MKN4MDQFR31XDA",
+  "ts": "2026-12-07T06:25:38.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv ordered B, Remote Control for the two sysadm windows (kovacs t18, gyges t16), relayed by the Desk to vc and read by 06:21Z on 2026-12-07 by the Desk's clock. hv's words: \"Ok, do A and B now.\" ctl refuses those windows by the exclude glob matts@*, and the Desk's permission check refused its raw keys for /rc. In vc's window by 06:25Z, hv chose vc's option \"You type /rc\", then said: \"I have already done that.\" So B is done by hv's hand. herdrtool, the exclude list and every permission stay as they are."
+  }
+}

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 6d625690-66eb-4e9e-bab6-f37ebd11de26
-heartbeat_at: 2026-12-06 14:47Z
+session_id: 113ae0ff-15f6-40fc-9484-feab9c3096e9
+heartbeat_at: 2026-12-07 06:12Z
 status: active
-focus: "Folded for the day (fold 45); no work is open; vc waits for hv's review of the estate plan"
+focus: "The RC dialogs entry passes live (Molt-matts 53da934). Next: commit and push today's records once hv has run the board script."
 claims: []
 ---
 
