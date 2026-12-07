@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 113ae0ff-15f6-40fc-9484-feab9c3096e9
-heartbeat_at: 2026-12-07 06:12Z
+heartbeat_at: 2026-12-07 06:41Z
 status: active
-focus: "The RC dialogs entry passes live (Molt-matts 53da934). Next: commit and push today's records once hv has run the board script."
+focus: "Folded for a compact on hv's word: bank, fold, hold. No work is open. hv's decisions 22 and 23 are carried out; their archive waits for hv's ! run (watchout 3). The fold commit is not pushed."
 claims: []
 ---
 
@@ -26,6 +26,7 @@ _(none)_
 ## Watch-outs
 
 - No push, no tag and no brew release without hv's word (gladstone-desk's handover, section 6).
+- Writes as hv: auto mode refuses vc's intent wb writes with --node hv. vc puts each one in a script, and hv runs it with the ! prefix in vc's window (hv's decision 22, 2026-12-07).
 
 ## Decisions
 

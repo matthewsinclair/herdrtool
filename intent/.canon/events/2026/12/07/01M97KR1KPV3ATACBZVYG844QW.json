@@ -1,0 +1,15 @@
+{
+  "id": "01M97KR1KPV3ATACBZVYG844QW",
+  "ts": "2026-12-07T06:41:03.606Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Writes as hv: auto mode refuses vc's intent wb writes with --node hv. vc puts each one in a script, and hv runs it with the ! prefix in vc's window (hv's decision 22, 2026-12-07)."
+  }
+}
