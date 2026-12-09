@@ -5,7 +5,7 @@
   },
   "created": "2026-12-04T07:56:17.668Z",
   "intent_dir": "intent",
-  "intent_version": "3.6.3",
+  "intent_version": "3.7.0",
   "languages": [
     "shell"
   ],
