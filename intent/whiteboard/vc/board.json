@@ -506,6 +506,11 @@
       "id": "01MA45CZV9MZM1H1EHWNHV7BA7",
       "sender": "dc",
       "handled_at": "2026-12-18T08:51:17.698Z"
+    },
+    {
+      "id": "01MA4AJ6SBZWMQC96SMGV2D8KA",
+      "sender": "cc",
+      "handled_at": "2026-12-18T10:19:53.722Z"
     }
   ]
 }
