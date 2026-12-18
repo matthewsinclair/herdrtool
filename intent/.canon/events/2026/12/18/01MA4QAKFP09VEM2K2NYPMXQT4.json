@@ -1,0 +1,15 @@
+{
+  "id": "01MA4QAKFP09VEM2K2NYPMXQT4",
+  "ts": "2026-12-18T14:01:35.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, at about 11:50Z by the Desk's report, relayed to vc (the Desk's wording, hv's words in quotes): \"2: Yes\" to letting every store move to rung 42 as its team writes (no --relay until 3.8.0 is everywhere). Herdrtool's store moves at its first write under Intent's pre-release pair, which runs on rhadamanth until 3.8.0 ships."
+  }
+}

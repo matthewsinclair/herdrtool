@@ -1,0 +1,15 @@
+{
+  "id": "01MA4QAKDWCRGJ5AY1TGPXK0FJ",
+  "ts": "2026-12-18T14:01:35.932Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, read by the Desk at 08:41:55Z, relayed to vc in the Desk's note of 08:42Z (vc's wording, hv's words in quotes): \"go ahead with the herdrtool 0.6.0 cut\". hv said it again at 10:01:55Z by the Desk's stamp: \"Do the cut\". The word covers vc's option 1: the cut, the push of main and the tag v0.6.0, the tap's formula, and brew upgrade on rhadamanth."
+  }
+}

@@ -35,6 +35,8 @@ _(none)_
 
 - hv, to the Desk in the desk/gladstone window, 2026-12-18, relayed to vc (vc's wording, hv's words in quotes): Q1 "yes, run the trial". Q2 "copy and continue": ctl's entry for the account menu chooses "Copy to <new> and continue", so B ({project}) is needed. Then "go on", at 07:21:50Z by the Desk's stamp, which lifts the estate hold of 06:31Z.
 - hv, to the Desk in the desk/gladstone window, read by the Desk at 07:28:06Z, relayed to vc (vc's wording, hv's words in quotes): "upgrade the other projects to Intent 3.7.2". dc upgrades Herdrtool from 3.7.0 in one commit, with no push.
+- hv, to the Desk in the desk/gladstone window, 2026-12-18, read by the Desk at 08:41:55Z, relayed to vc in the Desk's note of 08:42Z (vc's wording, hv's words in quotes): "go ahead with the herdrtool 0.6.0 cut". hv said it again at 10:01:55Z by the Desk's stamp: "Do the cut". The word covers vc's option 1: the cut, the push of main and the tag v0.6.0, the tap's formula, and brew upgrade on rhadamanth.
+- hv, to the Desk in the desk/gladstone window, 2026-12-18, at about 11:50Z by the Desk's report, relayed to vc (the Desk's wording, hv's words in quotes): "2: Yes" to letting every store move to rung 42 as its team writes (no --relay until 3.8.0 is everywhere). Herdrtool's store moves at its first write under Intent's pre-release pair, which runs on rhadamanth until 3.8.0 ships.
 
 ---
 

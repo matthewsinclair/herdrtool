@@ -252,6 +252,22 @@
       "text": "hv, to the Desk in the desk/gladstone window, read by the Desk at 07:28:06Z, relayed to vc (vc's wording, hv's words in quotes): \"upgrade the other projects to Intent 3.7.2\". dc upgrades Herdrtool from 3.7.0 in one commit, with no push.",
       "state": "live",
       "recorded_at": "2026-12-18T07:30:22.831Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 26,
+      "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, read by the Desk at 08:41:55Z, relayed to vc in the Desk's note of 08:42Z (vc's wording, hv's words in quotes): \"go ahead with the herdrtool 0.6.0 cut\". hv said it again at 10:01:55Z by the Desk's stamp: \"Do the cut\". The word covers vc's option 1: the cut, the push of main and the tag v0.6.0, the tap's formula, and brew upgrade on rhadamanth.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:01:35.932Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 27,
+      "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, at about 11:50Z by the Desk's report, relayed to vc (the Desk's wording, hv's words in quotes): \"2: Yes\" to letting every store move to rung 42 as its team writes (no --relay until 3.8.0 is everywhere). Herdrtool's store moves at its first write under Intent's pre-release pair, which runs on rhadamanth until 3.8.0 ships.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:01:35.990Z"
     }
   ],
   "sent": [],
