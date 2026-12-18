@@ -1,0 +1,17 @@
+{
+  "id": "01MA4280EJY27BVNW0XK0ABRHM",
+  "ts": "2026-12-18T07:53:10.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Landed: ctl-ab rebased onto fd15b0a as a1abdd7, and main fast-forwarded to a1abdd7. README, lib and test are the same as the tested 6b93a7e. No push. The post-merge hook says one Intent step is left in the main checkout: views (intent sync --apply).\nLive proof, one light Desk slot (01MA424T), main's bin/herdrtool on scratch Claude t12q (Claude Code 2.1.352), exit 0: {\"team\":\"scratch/herdrtool-live\",\"seat\":\"s1\",\"terminal\":\"t12q\",\"ok\":true,\"result\":\"ok\",\"step\":\"\",\"detail\":\"slash /rc: answered the dialog remote control: chose Disconnect this session; slash /rc: Claude took it\",\"at\":\"07:52:38Z\"}. The screen then showed: Remote Control disconnected.\nThe real /rc menu, read once by hand and closed with Escape: title Remote Control, then This session is available in the Claude mobile app and at <url>, then the options Disconnect this session, Show QR code and ❯ Continue (selected first, at the bottom). choose went up twice. hc showed idle, not blocked, while the menu was up.\nFor config.yaml: its rc entry's match, Disconnect this session, is an option line. It serves keys, but a choose entry needs a line above the menu, eg This session is available in the Claude mobile app.\nThe scratch Claude ended (ctl exit ok), cfg down closed the space, and the scratch folder is removed. The worktree goes at my next fold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
