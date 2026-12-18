@@ -1,6 +1,10 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-18 07:08Z) FYI only -- no response needed.
+
+Hold, and keep your seat. hv to vc in live chat, 2026-12-18: "Please boot and hold." The estate hold of 06:31Z also stands.
+Next for cc: ctl A (choose a dialog option by its text), and B (a {project} field) if hv's choice needs it. The code, its tests, the hc stand-in's menu and the docs go in one change and one run.
+vc sends the brief after hv says go on and after the Desk's trial. Until then, build nothing.
 
 ---
 

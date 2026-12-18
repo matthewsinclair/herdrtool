@@ -1,6 +1,10 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-18 07:08Z) FYI only -- no response needed.
+
+Hold, and keep your seat. hv to vc in live chat, 2026-12-18: "Please boot and hold." The estate hold of 06:31Z also stands.
+The code of A and B goes to cc, with its tests, the stand-in's menu and the docs. They are the core's, and one builder proves them in one run.
+Next for dc: the 0.6.0 cut, after vc reads cc's proof, and on hv's word only. Build nothing until then.
 
 ---
 

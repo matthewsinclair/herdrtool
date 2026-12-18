@@ -1,0 +1,17 @@
+{
+  "id": "01MA3ZP6EXH70GHDY69W3X2KPD",
+  "ts": "2026-12-18T07:08:30.045Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Hold, and keep your seat. hv to vc in live chat, 2026-12-18: \"Please boot and hold.\" The estate hold of 06:31Z also stands.\nNext for cc: ctl A (choose a dialog option by its text), and B (a {project} field) if hv's choice needs it. The code, its tests, the hc stand-in's menu and the docs go in one change and one run.\nvc sends the brief after hv says go on and after the Desk's trial. Until then, build nothing.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

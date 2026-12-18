@@ -1,0 +1,17 @@
+{
+  "id": "01MA3ZP6FCBZEEGYN3TR2RCWFX",
+  "ts": "2026-12-18T07:08:30.060Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Hold, and keep your seat. hv to vc in live chat, 2026-12-18: \"Please boot and hold.\" The estate hold of 06:31Z also stands.\nThe code of A and B goes to cc, with its tests, the stand-in's menu and the docs. They are the core's, and one builder proves them in one run.\nNext for dc: the 0.6.0 cut, after vc reads cc's proof, and on hv's word only. Build nothing until then.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

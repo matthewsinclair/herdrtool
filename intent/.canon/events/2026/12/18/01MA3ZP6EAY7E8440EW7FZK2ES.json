@@ -1,0 +1,15 @@
+{
+  "id": "01MA3ZP6EAY7E8440EW7FZK2ES",
+  "ts": "2026-12-18T07:08:30.026Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ctl A (choose a dialog option by its text) and B (a {project} field), from the Desk's request of 2026-12-18 07:02Z. Released when hv says go on (the estate hold of 06:31Z, and hv to vc in live chat, 2026-12-18: \"Please boot and hold.\"), and when hv chooses the account menu's option after the Desk's trial."
+  }
+}
