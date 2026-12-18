@@ -1,0 +1,15 @@
+{
+  "id": "01MA42JVWWBTJT5104FGMWPPMV",
+  "ts": "2026-12-18T07:59:06.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the next fold, remove the worktree ~/Devel/scratch/herdrtool-ctl-ab (branch ctl-ab, landed on main as a1abdd7), on vc's word. Check it from outside first: clean, nothing stashed, its base on main. Never use the force flag."
+  }
+}

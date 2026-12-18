@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At the next fold, remove the worktree ~/Devel/scratch/herdrtool-ctl-ab (branch ctl-ab, landed on main as a1abdd7), on vc's word. Check it from outside first: clean, nothing stashed, its base on main. Never use the force flag.
 
 ## Holds
 

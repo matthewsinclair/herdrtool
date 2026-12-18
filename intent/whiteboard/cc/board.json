@@ -12,7 +12,16 @@
     "recorded_at": "2026-12-04T07:56:32.933Z",
     "migrated_at": "2026-12-04T07:56:32.933Z"
   },
-  "items": [],
+  "items": [
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 1,
+      "text": "At the next fold, remove the worktree ~/Devel/scratch/herdrtool-ctl-ab (branch ctl-ab, landed on main as a1abdd7), on vc's word. Check it from outside first: clean, nothing stashed, its base on main. Never use the force flag.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:59:06.652Z"
+    }
+  ],
   "sent": [
     {
       "id": "01MA3ZBHV27YX1081MNG4GWP0T",
@@ -56,6 +65,11 @@
       "id": "01MA41ZNWY35HQSXPMWEVCE618",
       "sender": "vc",
       "handled_at": "2026-12-18T07:54:26.565Z"
+    },
+    {
+      "id": "01MA42D7696G6E4WMMNJ13EH8A",
+      "sender": "vc",
+      "handled_at": "2026-12-18T07:59:08.385Z"
     }
   ]
 }
