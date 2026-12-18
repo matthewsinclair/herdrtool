@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ca73f115-0a32-4b82-adc9-284ecca905ae
-heartbeat_at: 2026-12-18 10:16Z
+heartbeat_at: 2026-12-18 10:22Z
 status: active
-focus: "herdrtool 0.6.0 is released and checked, 2026-12-18. dc takes the post-release intent sync (todo 4), and cc folds. hv's board script for the cut's ruling waits for hv."
+focus: "Folded for the day, 2026-12-18. herdrtool 0.6.0 is released and checked, and cc and dc have folded. Hold 14 waits for hv's choice on the board script for the 0.6.0 ruling."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the release: intent sync --apply in the main checkout, as the post-merge hook asks. Its views step takes the realised trees of the two completed threads, ST35d95d8 and ST7a283c5 (one design.md each), off disk. dc checks that the store holds each design.md first, then applies, and commits what the verb lists.
+_(none)_
 
 ## Holds
 

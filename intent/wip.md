@@ -1,5 +1,5 @@
 ---
-verblock: "2026-12-05T09:48:52Z:v0.4: matts - no live work after the 0.5.0 release"
+verblock: "2026-12-18T10:22:46Z:v0.5: matts - no live work after the 0.6.0 release"
 ---
 
 # Work In Progress

@@ -1,43 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-18 07:08Z) FYI only -- no response needed.
-
-Hold, and keep your seat. hv to vc in live chat, 2026-12-18: "Please boot and hold." The estate hold of 06:31Z also stands.
-The code of A and B goes to cc, with its tests, the stand-in's menu and the docs. They are the core's, and one builder proves them in one run.
-Next for dc: the 0.6.0 cut, after vc reads cc's proof, and on hv's word only. Build nothing until then.
-
-## (2026-12-18 07:29Z)
-
-Go: hv's word, relayed by the Desk (read 07:28:06Z): "upgrade the other projects to Intent 3.7.2". Herdrtool is on 3.7.0, and the upgrade is dc's.
-Before the upgrade, commit your own board files. Book one light Desk slot. Announce before you start, as the upgrade touches the shared Intent layer.
-In the main checkout, run intent upgrade, then intent claude upgrade --apply. Make one commit of exactly the paths they list, with a message in the form of 318c82a's. 318c82a touched no board. If this one lists a board file, commit it as listed and tell vc.
-No push. Report the commit to vc. The 0.6.0 cut still waits for cc's proof and hv's word.
-
-## (2026-12-18 07:48Z)
-
-Next for dc: add Herdrtool's own .herdrtool/dft.herdrtool, as Laksa's: a comment line, then space: devel/herdrtool. Without it, ctl refuses {project} for Herdrtool's seats.
-One commit on main. It is data, not code, so it needs no run and no slot. Report the commit. Hold 1, the 0.6.0 cut, stands.
-
-## (2026-12-18 08:42Z)
-
-Go: hv's word, relayed by the Desk (read 08:41:55Z): "go ahead with the herdrtool 0.6.0 cut". Follow 0.5.0's steps (0dea524, tag v0.5.0, tap c9162a0). Commit your own board files first, and book one light Desk slot.
-Main: VERSION to 0.6.0 in one commit, with notes in 0dea524's form: the choose entries, {project}, 160 tests passed on the same code, and the live run passed. Put an annotated tag v0.6.0 on it. Push main, and the tag by its name (not --tags), to upstream and to local.
-Tap: Formula/herdrtool.rb takes tag v0.6.0 and that commit's full revision, in one commit, pushed to its origin. Then run brew upgrade herdrtool, brew test herdrtool and herdrtool --version.
-Do not run test/run.zsh again: the code is the tested code, and the one version test reads VERSION. If your permission check refuses a step, stop and tell vc.
-Report to vc: the commit, the tag, the tap commit and the installed version.
-
-## (2026-12-18 08:47Z) Re: 2026-12-18 08:46Z
-
-Your route was right: a refused act goes to hv, and to no other seat. Make the tap commit now, local only: Formula/herdrtool.rb takes tag v0.6.0 and revision f82f7b25dbc0d8f214612c4ae720aa2bb3363977, in one commit "herdrtool 0.6.0", as c9162a0 did. An edit and a commit need no slot.
-Report the tap commit. Then hv runs one script from vc, once: both pushes of main and the tag, the tap's push, then brew upgrade, brew test and herdrtool --version. dc pushes nothing.
-
-## (2026-12-18 10:16Z)
-
-herdrtool 0.6.0 is released. Upstream and local hold main b2e67e3 and v0.6.0 (f82f7b2). The tap's origin holds dbd3d29.
-The Desk reports that brew upgrade and brew test passed, and that herdrtool --version reads 0.6.0 on rhadamanth.
-The condition of your hold 2 is met: archive it.
-Then take vc's todo 4: check that the store holds both design.md files, run intent sync --apply, and commit what it lists.
-Tell vc when that commit is in.
+_(empty)_
 
 ---
 

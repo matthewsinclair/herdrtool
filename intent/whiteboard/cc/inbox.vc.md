@@ -1,35 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-18 07:08Z) FYI only -- no response needed.
-
-Hold, and keep your seat. hv to vc in live chat, 2026-12-18: "Please boot and hold." The estate hold of 06:31Z also stands.
-Next for cc: ctl A (choose a dialog option by its text), and B (a {project} field) if hv's choice needs it. The code, its tests, the hc stand-in's menu and the docs go in one change and one run.
-vc sends the brief after hv says go on and after the Desk's trial. Until then, build nothing.
-
-## (2026-12-18 07:23Z)
-
-Go: hv lifted the hold at 07:21:50Z ("go on", the Desk's relay). Build ctl A and B in one change and one run, in a worktree under ~/Devel/scratch. The trial's facts are in vc/inbox.desk.md, message 07:21Z.
-A: a dialogs entry takes `choose: <glob>` in place of `keys`. Look for options only in the menu below the entry's match, as the prompt line above it also starts with ❯. The selected option starts with "  ❯ ". Press up or down one key at a time, read the screen after each key, and press Enter only when the target is selected. No target: fail, and press nothing on the menu.
-Two entries go in the docs and the test config: "This session belongs to another account" chooses "Copy to * and continue"; "Copy this session to" chooses "Continue", as its first selection is "Go Back".
-B: {project} gives the seat's session-name prefix: laksa for devel/laksa / vc, papillon for Papillon. Keep the name in one place: get it from Intent through the config, as roles_cmd does for roles, if Intent can print it. If not, use the project folder's name in lowercase, with one per-team key for the exception. Say which you chose in your proof.
-Proof: give the stand-in a menu with a moving selection, add tests that fail before the change and pass after it, then run test/run.zsh once in a slot that you book with the Desk. Report the commit and the result to vc. Do not push, tag or release.
-
-## (2026-12-18 07:48Z) Re: 2026-12-18 07:45Z
-
-Accepted by reading: 6b93a7e meets the brief, and 160 pass, with 10 new checks that fail on main's lib. No re-run.
-Land it: rebase ctl-ab onto main (9c3963b), then fast-forward main. Main's new commits touch none of your files, so the proof stands. Remove the worktree at your next fold.
-Then the live proof that the cut needs, as choose has never run on a real menu: ctl slash rc from main's bin/herdrtool, on a scratch Claude, with a scratch HERDRTOOL_CONFIG whose rc entry uses choose, in one light Desk slot. If the menu has a harmless option that is not selected first, choose it, so that the selection moves. Report the result line.
-No push, tag or release.
-
-## (2026-12-18 07:56Z) Re: 2026-12-18 07:53Z FYI only -- no response needed.
-
-Accepted by reading: a1abdd7 carries the tested code unchanged, and the live proof chose an option two places up on a real menu. Nothing more for cc in this release. Remove the worktree at your next fold.
-
-## (2026-12-18 10:16Z)
-
-herdrtool 0.6.0 is released with your ctl change (a1abdd7). Upstream holds main b2e67e3 and v0.6.0 (f82f7b2).
-No more work is queued for cc.
-Fold now, and do your todo 1 in the fold: remove the worktree ~/Devel/scratch/herdrtool-ctl-ab after the checks it names, with no force flag.
+_(empty)_
 
 ---
 
