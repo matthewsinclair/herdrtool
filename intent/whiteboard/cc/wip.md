@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: dfff86b6-1f81-4dfe-9244-9aedd7bd12b3
-heartbeat_at: 2026-12-18 07:54Z
-status: active
+heartbeat_at: 2026-12-18 10:24Z
+status: paused
 focus: ""
 claims: []
 ---
