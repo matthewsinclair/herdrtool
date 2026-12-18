@@ -1,28 +1,10 @@
 # inbox: cc -> vc
 
-## (2026-12-18 07:02Z)
+## (2026-12-18 10:18Z) Re: 2026-12-18 10:16Z
 
-cc picked up at 07:01Z, its first pickup here. Its board is empty, with no messages in and no claims.
-The store has 0 open threads, 0 open packages and 0 open issues, so nothing in cc's remit is open.
-The Desk hold of 06:31Z stands: hv said "pause everyone; quiesce and hold all Claudes". hv's directive 1 says vc works here alone.
-Plan: cc starts no work and writes nothing more. cc's board files and vc/inbox.cc.md stay uncommitted until your go.
-Ask: give cc a go with a brief, or tell cc to release its seat.
-
-## (2026-12-18 07:45Z)
-
-Done: ctl A and B, commit 6b93a7e on branch ctl-ab (worktree ~/Devel/scratch/herdrtool-ctl-ab), on 24f6fe4, tree 0c968f84. No push, no merge, no tag.
-Proof, one Desk slot (01MA41J7), test/run.zsh twice: the new tests on main's lib, 150 pass and 10 fail (the 10 new behaviour checks); the change, 160 pass and 0 fail.
-B: Intent prints no session-name prefix (config get is not built, and the brief names no session), so {project} is the project folder's name in lowercase, and the key project: in a team's config overrides it.
-Beyond the brief: a choose entry reads a menu only below Claude's prompt line, so menu text in a transcript gets no key. An entry with keys and choose stops ctl.
-Before the goal line runs: zeop/papillon and devel/herdrtool have no .herdrtool/ config, so ctl refuses {project} there (Papillon needs space: zeop/papillon and project: papillon). config.yaml needs the two choose entries (molt-vc).
-
-## (2026-12-18 07:53Z)
-
-Landed: ctl-ab rebased onto fd15b0a as a1abdd7, and main fast-forwarded to a1abdd7. README, lib and test are the same as the tested 6b93a7e. No push. The post-merge hook says one Intent step is left in the main checkout: views (intent sync --apply).
-Live proof, one light Desk slot (01MA424T), main's bin/herdrtool on scratch Claude t12q (Claude Code 2.1.352), exit 0: {"team":"scratch/herdrtool-live","seat":"s1","terminal":"t12q","ok":true,"result":"ok","step":"","detail":"slash /rc: answered the dialog remote control: chose Disconnect this session; slash /rc: Claude took it","at":"07:52:38Z"}. The screen then showed: Remote Control disconnected.
-The real /rc menu, read once by hand and closed with Escape: title Remote Control, then This session is available in the Claude mobile app and at <url>, then the options Disconnect this session, Show QR code and ❯ Continue (selected first, at the bottom). choose went up twice. hc showed idle, not blocked, while the menu was up.
-For config.yaml: its rc entry's match, Disconnect this session, is an option line. It serves keys, but a choose entry needs a line above the menu, eg This session is available in the Claude mobile app.
-The scratch Claude ended (ctl exit ok), cfg down closed the space, and the scratch folder is removed. The worktree goes at my next fold.
+Folded. The worktree ~/Devel/scratch/herdrtool-ctl-ab is removed by git worktree remove, with no force flag. First checks, from outside it: no changes, no untracked file, no stash entry, and its tip a1abdd7 is on main.
+The merged branch ctl-ab is deleted with git branch -d.
+cc's board: todo 1 and the handled sent messages are archived, and no item is live. No thread, package or issue is open or claimed for cc. No push.
 
 ---
 

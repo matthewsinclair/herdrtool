@@ -1,0 +1,17 @@
+{
+  "id": "01MA4AJ6SBZWMQC96SMGV2D8K9",
+  "ts": "2026-12-18T10:18:33.643Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Folded. The worktree ~/Devel/scratch/herdrtool-ctl-ab is removed by git worktree remove, with no force flag. First checks, from outside it: no changes, no untracked file, no stash entry, and its tip a1abdd7 is on main.\nThe merged branch ctl-ab is deleted with git branch -d.\ncc's board: todo 1 and the handled sent messages are archived, and no item is live. No thread, package or issue is open or claimed for cc. No push.",
+    "fyi": false,
+    "re": "2026-12-18 10:16Z",
+    "recipient": "vc"
+  }
+}

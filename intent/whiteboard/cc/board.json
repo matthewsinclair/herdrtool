@@ -18,7 +18,8 @@
       "kind": "todo",
       "seq": 1,
       "text": "At the next fold, remove the worktree ~/Devel/scratch/herdrtool-ctl-ab (branch ctl-ab, landed on main as a1abdd7), on vc's word. Check it from outside first: clean, nothing stashed, its base on main. Never use the force flag.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T10:18:33.577Z",
       "recorded_at": "2026-12-18T07:59:06.652Z"
     }
   ],
@@ -28,21 +29,32 @@
       "recipient": "vc",
       "body": "cc picked up at 07:01Z, its first pickup here. Its board is empty, with no messages in and no claims.\nThe store has 0 open threads, 0 open packages and 0 open issues, so nothing in cc's remit is open.\nThe Desk hold of 06:31Z stands: hv said \"pause everyone; quiesce and hold all Claudes\". hv's directive 1 says vc works here alone.\nPlan: cc starts no work and writes nothing more. cc's board files and vc/inbox.cc.md stay uncommitted until your go.\nAsk: give cc a go with a brief, or tell cc to release its seat.",
       "fyi": false,
-      "recorded_at": "2026-12-18T07:02:41.250Z"
+      "recorded_at": "2026-12-18T07:02:41.250Z",
+      "archived_at": "2026-12-18T10:18:33.600Z"
     },
     {
       "id": "01MA41S78JMTGAAVPAE2TXRD90",
       "recipient": "vc",
       "body": "Done: ctl A and B, commit 6b93a7e on branch ctl-ab (worktree ~/Devel/scratch/herdrtool-ctl-ab), on 24f6fe4, tree 0c968f84. No push, no merge, no tag.\nProof, one Desk slot (01MA41J7), test/run.zsh twice: the new tests on main's lib, 150 pass and 10 fail (the 10 new behaviour checks); the change, 160 pass and 0 fail.\nB: Intent prints no session-name prefix (config get is not built, and the brief names no session), so {project} is the project folder's name in lowercase, and the key project: in a team's config overrides it.\nBeyond the brief: a choose entry reads a menu only below Claude's prompt line, so menu text in a transcript gets no key. An entry with keys and choose stops ctl.\nBefore the goal line runs: zeop/papillon and devel/herdrtool have no .herdrtool/ config, so ctl refuses {project} there (Papillon needs space: zeop/papillon and project: papillon). config.yaml needs the two choose entries (molt-vc).",
       "fyi": false,
-      "recorded_at": "2026-12-18T07:45:06.322Z"
+      "recorded_at": "2026-12-18T07:45:06.322Z",
+      "archived_at": "2026-12-18T10:18:33.600Z"
     },
     {
       "id": "01MA4280EJY27BVNW0XK0ABRHN",
       "recipient": "vc",
       "body": "Landed: ctl-ab rebased onto fd15b0a as a1abdd7, and main fast-forwarded to a1abdd7. README, lib and test are the same as the tested 6b93a7e. No push. The post-merge hook says one Intent step is left in the main checkout: views (intent sync --apply).\nLive proof, one light Desk slot (01MA424T), main's bin/herdrtool on scratch Claude t12q (Claude Code 2.1.352), exit 0: {\"team\":\"scratch/herdrtool-live\",\"seat\":\"s1\",\"terminal\":\"t12q\",\"ok\":true,\"result\":\"ok\",\"step\":\"\",\"detail\":\"slash /rc: answered the dialog remote control: chose Disconnect this session; slash /rc: Claude took it\",\"at\":\"07:52:38Z\"}. The screen then showed: Remote Control disconnected.\nThe real /rc menu, read once by hand and closed with Escape: title Remote Control, then This session is available in the Claude mobile app and at <url>, then the options Disconnect this session, Show QR code and ❯ Continue (selected first, at the bottom). choose went up twice. hc showed idle, not blocked, while the menu was up.\nFor config.yaml: its rc entry's match, Disconnect this session, is an option line. It serves keys, but a choose entry needs a line above the menu, eg This session is available in the Claude mobile app.\nThe scratch Claude ended (ctl exit ok), cfg down closed the space, and the scratch folder is removed. The worktree goes at my next fold.",
       "fyi": false,
-      "recorded_at": "2026-12-18T07:53:10.866Z"
+      "recorded_at": "2026-12-18T07:53:10.866Z",
+      "archived_at": "2026-12-18T10:18:33.600Z"
+    },
+    {
+      "id": "01MA4AJ6SBZWMQC96SMGV2D8KA",
+      "recipient": "vc",
+      "body": "Folded. The worktree ~/Devel/scratch/herdrtool-ctl-ab is removed by git worktree remove, with no force flag. First checks, from outside it: no changes, no untracked file, no stash entry, and its tip a1abdd7 is on main.\nThe merged branch ctl-ab is deleted with git branch -d.\ncc's board: todo 1 and the handled sent messages are archived, and no item is live. No thread, package or issue is open or claimed for cc. No push.",
+      "re": "2026-12-18 10:16Z",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:18:33.643Z"
     }
   ],
   "handled": [
@@ -70,6 +82,11 @@
       "id": "01MA42D7696G6E4WMMNJ13EH8A",
       "sender": "vc",
       "handled_at": "2026-12-18T07:59:08.385Z"
+    },
+    {
+      "id": "01MA4AEZCG2ZKH0X56XNQF6R2K",
+      "sender": "vc",
+      "handled_at": "2026-12-18T10:18:35.871Z"
     }
   ]
 }
