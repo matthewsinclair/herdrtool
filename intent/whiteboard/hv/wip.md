@@ -25,7 +25,6 @@ _(none)_
 
 ## Standing directives
 
-- hv, to vc in live chat, 2026-12-04: "It'll be just you working here for now."
 - hv, to vc in live chat, 2026-12-04: "We're building some utilities to make it easier for an LLM to work with Herdr." Then: "This used to be "hrdrcfg" but it's now "herdrtool", with a slightly wider remit."
 
 ## Watch-outs
@@ -34,7 +33,8 @@ _(none)_
 
 ## Decisions
 
-_(none)_
+- hv, to the Desk in the desk/gladstone window, 2026-12-18, relayed to vc (vc's wording, hv's words in quotes): Q1 "yes, run the trial". Q2 "copy and continue": ctl's entry for the account menu chooses "Copy to <new> and continue", so B ({project}) is needed. Then "go on", at 07:21:50Z by the Desk's stamp, which lifts the estate hold of 06:31Z.
+- hv, to the Desk in the desk/gladstone window, read by the Desk at 07:28:06Z, relayed to vc (vc's wording, hv's words in quotes): "upgrade the other projects to Intent 3.7.2". dc upgrades Herdrtool from 3.7.0 in one commit, with no push.
 
 ---
 

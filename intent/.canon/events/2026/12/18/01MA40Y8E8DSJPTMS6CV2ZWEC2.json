@@ -1,0 +1,15 @@
+{
+  "id": "01MA40Y8E8DSJPTMS6CV2ZWEC2",
+  "ts": "2026-12-18T07:30:22.793Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, relayed to vc (vc's wording, hv's words in quotes): Q1 \"yes, run the trial\". Q2 \"copy and continue\": ctl's entry for the account menu chooses \"Copy to <new> and continue\", so B ({project}) is needed. Then \"go on\", at 07:21:50Z by the Desk's stamp, which lifts the estate hold of 06:31Z."
+  }
+}

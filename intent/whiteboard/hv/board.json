@@ -17,7 +17,8 @@
       "kind": "directive",
       "seq": 1,
       "text": "hv, to vc in live chat, 2026-12-04: \"It'll be just you working here for now.\"",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T07:30:22.867Z",
       "recorded_at": "2026-12-04T07:59:48.510Z"
     },
     {
@@ -235,6 +236,22 @@
       "state": "archived",
       "archived_at": "2026-12-07T06:41:59.448Z",
       "recorded_at": "2026-12-07T06:25:38.312Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 24,
+      "text": "hv, to the Desk in the desk/gladstone window, 2026-12-18, relayed to vc (vc's wording, hv's words in quotes): Q1 \"yes, run the trial\". Q2 \"copy and continue\": ctl's entry for the account menu chooses \"Copy to <new> and continue\", so B ({project}) is needed. Then \"go on\", at 07:21:50Z by the Desk's stamp, which lifts the estate hold of 06:31Z.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:30:22.792Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 25,
+      "text": "hv, to the Desk in the desk/gladstone window, read by the Desk at 07:28:06Z, relayed to vc (vc's wording, hv's words in quotes): \"upgrade the other projects to Intent 3.7.2\". dc upgrades Herdrtool from 3.7.0 in one commit, with no push.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:30:22.831Z"
     }
   ],
   "sent": [],
