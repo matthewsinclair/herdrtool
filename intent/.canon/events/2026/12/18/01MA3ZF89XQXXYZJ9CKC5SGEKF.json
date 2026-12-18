@@ -1,0 +1,17 @@
+{
+  "id": "01MA3ZF89XQXXYZJ9CKC5SGEKF",
+  "ts": "2026-12-18T07:04:42.557Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc picked up: board empty, no claims, no messages in. I read the Desk's request to you: ctl A (choose a dialog option by its text) and B (a {project} field).\nIn my remit I offer: (1) test/stub-hc.zsh gets a menu with a moving selection, so a test fails before A and passes after; (2) the README for A and B; (3) the 0.6.0 cut (VERSION, tag, tap formula, brew upgrade), on hv's word only.\nI can also build A and B in lib/ctl*.zsh, if you give the code to dc and not to cc: one seat for code and tests saves a handoff. Size: A is S to M, B is S, the cut is S.\nA is needed for every option hv can choose, as the first selection differs between seats. B is needed only if the chosen option renames the session, so B can wait for the Desk's trial.\nUntil your go, dc writes nothing more, and its board files stay uncommitted.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

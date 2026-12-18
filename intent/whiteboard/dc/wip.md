@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: none
-heartbeat_at: 2026-12-04 07:56Z
-status: paused
-focus: ""
+session_id: 2a31dc00-3b0c-4bd3-8769-5a814197b88e
+heartbeat_at: 2026-12-18 07:30Z
+status: active
+focus: "Upgrades Herdrtool to Intent 3.7.2 on vc's go of 07:29Z (hv's word, relayed by the Desk), in one light Desk slot. No push. Hold 1, the 0.6.0 cut, stands."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- The herdrtool 0.6.0 cut, for ctl A and B: held until vc passes the cut to dc after it reads the proof of cc, and hv gives the word for the cut. Sources: vc to dc at 07:08Z; hv to vc on 2026-12-18, "Please boot and hold."; the estate hold of 06:31Z.
 
 ## Watch-outs
 

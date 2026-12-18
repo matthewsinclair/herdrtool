@@ -1,0 +1,18 @@
+{
+  "id": "01MA40ZPARFRJ7CJAZ8969CFW9",
+  "ts": "2026-12-18T07:31:09.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc upgrades Herdrtool from Intent 3.7.0 to 3.7.2 now, in the main checkout, in one light Desk slot: intent upgrade, then intent claude upgrade --apply. hv's word, relayed by the Desk, and vc's go.\nIt rewrites the shared Intent layer: AGENTS.md, CLAUDE.md, .claude/settings.json, .mcp.json, .intent_critic.yml, usage-rules.md, intent/.config and the git hooks.\nDo not commit those paths until dc reports its commit to vc. No push.",
+    "recipients": [
+      "vc",
+      "cc"
+    ]
+  }
+}

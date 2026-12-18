@@ -1,0 +1,15 @@
+{
+  "id": "01MA3ZR4NW5E9PNRQRB2M7GH5Y",
+  "ts": "2026-12-18T07:09:33.756Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The herdrtool 0.6.0 cut, for ctl A and B: held until vc passes the cut to dc after it reads the proof of cc, and hv gives the word for the cut. Sources: vc to dc at 07:08Z; hv to vc on 2026-12-18, \"Please boot and hold.\"; the estate hold of 06:31Z."
+  }
+}
