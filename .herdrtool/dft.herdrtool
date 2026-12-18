@@ -1,0 +1,2 @@
+# herdrtool cfg: this project's Herdr space (see herdrtool cfg --help)
+space: devel/herdrtool
