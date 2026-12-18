@@ -1,6 +1,20 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-18 07:02Z)
+
+cc picked up at 07:01Z, its first pickup here. Its board is empty, with no messages in and no claims.
+The store has 0 open threads, 0 open packages and 0 open issues, so nothing in cc's remit is open.
+The Desk hold of 06:31Z stands: hv said "pause everyone; quiesce and hold all Claudes". hv's directive 1 says vc works here alone.
+Plan: cc starts no work and writes nothing more. cc's board files and vc/inbox.cc.md stay uncommitted until your go.
+Ask: give cc a go with a brief, or tell cc to release its seat.
+
+## (2026-12-18 07:45Z)
+
+Done: ctl A and B, commit 6b93a7e on branch ctl-ab (worktree ~/Devel/scratch/herdrtool-ctl-ab), on 24f6fe4, tree 0c968f84. No push, no merge, no tag.
+Proof, one Desk slot (01MA41J7), test/run.zsh twice: the new tests on main's lib, 150 pass and 10 fail (the 10 new behaviour checks); the change, 160 pass and 0 fail.
+B: Intent prints no session-name prefix (config get is not built, and the brief names no session), so {project} is the project folder's name in lowercase, and the key project: in a team's config overrides it.
+Beyond the brief: a choose entry reads a menu only below Claude's prompt line, so menu text in a transcript gets no key. An entry with keys and choose stops ctl.
+Before the goal line runs: zeop/papillon and devel/herdrtool have no .herdrtool/ config, so ctl refuses {project} there (Papillon needs space: zeop/papillon and project: papillon). config.yaml needs the two choose entries (molt-vc).
 
 ---
 

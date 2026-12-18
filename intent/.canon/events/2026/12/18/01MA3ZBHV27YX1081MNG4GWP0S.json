@@ -1,0 +1,17 @@
+{
+  "id": "01MA3ZBHV27YX1081MNG4GWP0S",
+  "ts": "2026-12-18T07:02:41.250Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc picked up at 07:01Z, its first pickup here. Its board is empty, with no messages in and no claims.\nThe store has 0 open threads, 0 open packages and 0 open issues, so nothing in cc's remit is open.\nThe Desk hold of 06:31Z stands: hv said \"pause everyone; quiesce and hold all Claudes\". hv's directive 1 says vc works here alone.\nPlan: cc starts no work and writes nothing more. cc's board files and vc/inbox.cc.md stay uncommitted until your go.\nAsk: give cc a go with a brief, or tell cc to release its seat.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
