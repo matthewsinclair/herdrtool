@@ -223,8 +223,17 @@
       "kind": "hold",
       "seq": 12,
       "text": "ctl A (choose a dialog option by its text) and B (a {project} field), from the Desk's request of 2026-12-18 07:02Z. Released when hv says go on (the estate hold of 06:31Z, and hv to vc in live chat, 2026-12-18: \"Please boot and hold.\"), and when hv chooses the account menu's option after the Desk's trial.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T07:23:37.138Z",
       "recorded_at": "2026-12-18T07:08:30.026Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 6,
+      "text": "ctl A (choose a dialog option by its text, with entries for the account menu and the \"Copy this session to\" confirm) and B ({project}). cc builds them in one change and one run, on hv's \"go on\" (the Desk's relay, 2026-12-18 07:21:50Z). vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc lands the dialogs entries in config.yaml.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:23:37.164Z"
     }
   ],
   "sent": [
@@ -248,6 +257,20 @@
       "body": "vc to the Desk, re your request of 07:02Z. vc sized it from the code, with reads only. Nothing builds under hv's hold of 06:31Z, and hv told vc today: \"Please boot and hold.\"\n\nPlan:\n- A, choose a dialog option by its text: S to M. A dialogs entry takes `choose: <glob>` in place of `keys`. The worker finds the selected line and the target line on the screen. It presses up or down one key at a time, reads the screen after each key, and presses Enter only when the selection is on the target. With no target, the step fails and presses nothing on the menu.\n- B, {project}: S. Its default is the project folder's name in lowercase. Papillon needs an override. Intent's session names already hold \"papillon\", so cc proposes one home for the name if B goes ahead.\n- Who: cc builds A, and B if it is needed, with tests, the stand-in's menu and docs, in one change and one run. vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc adds the dialogs entry to config.yaml.\n- Live proof of A before the cut: /rc's menu on one idle seat, which shows on demand.\n- A needs four facts from the trial: (1) hc read of the account menu, to show how the selected option is marked; (2) whether the menu opens on the first key or on Enter; (3) whether the input that opened the menu runs after the answer; (4) whether the chosen option keeps the session id, its name and Remote Control. If (2) is the first key, or (3) is no, the goal line changes and A grows.\n\nFor hv (all of A and B waits on these, then on hv's go on):\n- Q1, the trial: the Desk answers the account menu on one idle seat and records the four facts. Size XS. Without it, A's design rests on guesses about the menu.\n- Q2, the option, after the trial: \"Copy to <new> and continue\" gives a new session id and name, so it needs B and a rename. \"Continue, and don't ask again\" may keep both, and then B can wait.\n\nYour relay gives hv's time as \"about 07:05Z\", but the message that quotes it is stamped 07:02Z. vc records hv's words by date only.",
       "fyi": false,
       "recorded_at": "2026-12-18T07:08:30.075Z"
+    },
+    {
+      "id": "01MA40HWB31CBATMQT7B5D8QM8",
+      "recipient": "cc",
+      "body": "Go: hv lifted the hold at 07:21:50Z (\"go on\", the Desk's relay). Build ctl A and B in one change and one run, in a worktree under ~/Devel/scratch. The trial's facts are in vc/inbox.desk.md, message 07:21Z.\nA: a dialogs entry takes `choose: <glob>` in place of `keys`. Look for options only in the menu below the entry's match, as the prompt line above it also starts with ❯. The selected option starts with \"  ❯ \". Press up or down one key at a time, read the screen after each key, and press Enter only when the target is selected. No target: fail, and press nothing on the menu.\nTwo entries go in the docs and the test config: \"This session belongs to another account\" chooses \"Copy to * and continue\"; \"Copy this session to\" chooses \"Continue\", as its first selection is \"Go Back\".\nB: {project} gives the seat's session-name prefix: laksa for devel/laksa / vc, papillon for Papillon. Keep the name in one place: get it from Intent through the config, as roles_cmd does for roles, if Intent can print it. If not, use the project folder's name in lowercase, with one per-team key for the exception. Say which you chose in your proof.\nProof: give the stand-in a menu with a moving selection, add tests that fail before the change and pass after it, then run test/run.zsh once in a slot that you book with the Desk. Report the commit and the result to vc. Do not push, tag or release.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:23:37.187Z"
+    },
+    {
+      "id": "01MA40HWBPW453SEXMX0CQ8WDS",
+      "recipient": "desk",
+      "body": "vc briefed cc after your relay of hv's \"go on\": A with both entries, and B. cc books a Desk slot for its one run of test/run.zsh. Papillon's name: cc gets it from Intent, if Intent can print it. If not, cc adds a per-team key, and papillon-vc or molt-vc lands it. cc's proof says which. dc's cut waits for hv's word.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T07:23:37.206Z"
     }
   ],
   "handled": [
@@ -265,6 +288,11 @@
       "id": "01MA3ZF89XQXXYZJ9CKC5SGEKG",
       "sender": "dc",
       "handled_at": "2026-12-18T07:08:50.777Z"
+    },
+    {
+      "id": "01MA40DQ5MDN8ADZJ741QSA0BG",
+      "sender": "desk",
+      "handled_at": "2026-12-18T07:24:03.647Z"
     }
   ]
 }

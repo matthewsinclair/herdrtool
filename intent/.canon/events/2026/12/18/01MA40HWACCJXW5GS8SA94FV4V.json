@@ -1,0 +1,15 @@
+{
+  "id": "01MA40HWACCJXW5GS8SA94FV4V",
+  "ts": "2026-12-18T07:23:37.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ctl A (choose a dialog option by its text, with entries for the account menu and the \"Copy this session to\" confirm) and B ({project}). cc builds them in one change and one run, on hv's \"go on\" (the Desk's relay, 2026-12-18 07:21:50Z). vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc lands the dialogs entries in config.yaml."
+  }
+}

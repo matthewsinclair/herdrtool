@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ctl A (choose a dialog option by its text, with entries for the account menu and the "Copy this session to" confirm) and B ({project}). cc builds them in one change and one run, on hv's "go on" (the Desk's relay, 2026-12-18 07:21:50Z). vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc lands the dialogs entries in config.yaml.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ctl A (choose a dialog option by its text) and B (a {project} field), from the Desk's request of 2026-12-18 07:02Z. Released when hv says go on (the estate hold of 06:31Z, and hv to vc in live chat, 2026-12-18: "Please boot and hold."), and when hv chooses the account menu's option after the Desk's trial.
+_(none)_
 
 ## Watch-outs
 

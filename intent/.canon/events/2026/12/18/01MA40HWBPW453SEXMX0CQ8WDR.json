@@ -1,0 +1,17 @@
+{
+  "id": "01MA40HWBPW453SEXMX0CQ8WDR",
+  "ts": "2026-12-18T07:23:37.206Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc briefed cc after your relay of hv's \"go on\": A with both entries, and B. cc books a Desk slot for its one run of test/run.zsh. Papillon's name: cc gets it from Intent, if Intent can print it. If not, cc adds a per-team key, and papillon-vc or molt-vc lands it. cc's proof says which. dc's cut waits for hv's word.",
+    "fyi": true,
+    "re": null,
+    "recipient": "desk"
+  }
+}

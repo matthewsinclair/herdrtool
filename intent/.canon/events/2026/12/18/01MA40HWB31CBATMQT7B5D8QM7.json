@@ -1,0 +1,17 @@
+{
+  "id": "01MA40HWB31CBATMQT7B5D8QM7",
+  "ts": "2026-12-18T07:23:37.187Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go: hv lifted the hold at 07:21:50Z (\"go on\", the Desk's relay). Build ctl A and B in one change and one run, in a worktree under ~/Devel/scratch. The trial's facts are in vc/inbox.desk.md, message 07:21Z.\nA: a dialogs entry takes `choose: <glob>` in place of `keys`. Look for options only in the menu below the entry's match, as the prompt line above it also starts with ❯. The selected option starts with \"  ❯ \". Press up or down one key at a time, read the screen after each key, and press Enter only when the target is selected. No target: fail, and press nothing on the menu.\nTwo entries go in the docs and the test config: \"This session belongs to another account\" chooses \"Copy to * and continue\"; \"Copy this session to\" chooses \"Continue\", as its first selection is \"Go Back\".\nB: {project} gives the seat's session-name prefix: laksa for devel/laksa / vc, papillon for Papillon. Keep the name in one place: get it from Intent through the config, as roles_cmd does for roles, if Intent can print it. If not, use the project folder's name in lowercase, with one per-team key for the exception. Say which you chose in your proof.\nProof: give the stand-in a menu with a moving selection, add tests that fail before the change and pass after it, then run test/run.zsh once in a slot that you book with the Desk. Report the commit and the result to vc. Do not push, tag or release.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
