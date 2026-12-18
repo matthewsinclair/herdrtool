@@ -44,7 +44,8 @@ Keys:
 - `tabs`: tabs after the roles. Each is a name (a shell in the root), or `{name, run, folder}`: `run` is a command line (split as the shell splits words; no pipes) or a list of words; `folder` is relative to the root, absolute, or `~/...`.
 - `roots`: in `config.yaml` only. The folders that `ls` and `discover --all` search for projects: each folder itself, and its children, that hold `.herdrtool/`.
 - `exclude`: for ctl, in `config.yaml` only. zsh globs that ctl matches against a terminal's place in Herdr, `<team> / <seat>`. ctl never acts on a terminal whose place matches one.
-- `dialogs`: for ctl, in `config.yaml` only. The dialogs that ctl may answer, as a list of `{name, match, keys}`. When the screen holds an entry's `match` text, ctl presses its `keys` (`hc keys` names, eg `enter`). Default: none.
+- `dialogs`: for ctl, in `config.yaml` only. The dialogs that ctl may answer, as a list of `{name, match, keys}` or `{name, match, choose}`. When the screen holds an entry's `match` text, ctl presses its `keys` (`hc keys` names, eg `enter`), or chooses the option of the dialog's menu that the zsh glob `choose` matches. Default: none.
+- `project`: for ctl, in a team's config. The value of the field `{project}`. Default: a project's folder name, lowercased. A `spaces/` file has none unless it sets one.
 
 On another machine, a folder is the same path under that machine's home, so it must sit under `$HOME` here.
 
@@ -75,7 +76,10 @@ $ herdrtool ctl exit then stage 'intent claude start {role}' --where 'devel/molt
 $ herdrtool ctl start                             # press Enter where stage left a line
 $ herdrtool ctl message 'fold now' --where 'devel/molt / *' --when idle
 $ herdrtool ctl compact --dry-run                 # say what would happen; act on nothing
+$ herdrtool ctl slash in-session then slash 'rename {project}-{seat}' then slash rc
 ```
+
+The last line is for a change of the claude.ai account that Claude Code is signed in with. The first input to each session then opens a menu, which two `dialogs` entries answer (see Safety). The copy gives the session a new name and turns Remote Control off, so the line names the session again and starts Remote Control.
 
 ### Teams and seats
 
@@ -115,7 +119,9 @@ A recipe is one act on a terminal. Join recipes with `then`: each terminal runs 
 
 Ready means that `hc ls` shows `idle` or `done`. ctl refuses a Claude that is not ready. With `--when idle`, it waits up to 900 s for Claude to be ready before each act. `--timeout <s>` sets every limit.
 
-A `<cmd>`, `<line>` or `<text>` can hold the fields `{terminal}`, `{team}`, `{seat}` and `{role}`. `{role}` is the seat, and ctl fills it in only where the team's config lists the seat as a role. So `stage 'intent claude start {role}'` stages each seat's own start line.
+A `<cmd>`, `<line>` or `<text>` can hold the fields `{terminal}`, `{team}`, `{seat}`, `{role}` and `{project}`. `{role}` is the seat, and ctl fills it in only where the team's config lists the seat as a role. So `stage 'intent claude start {role}'` stages each seat's own start line.
+
+`{project}` is the team's project folder's name in lowercase: `laksa` for `devel/laksa`. Where a team's sessions take another name, the team's config sets it with the key `project`, eg `project: papillon` in the project's `.herdrtool/dft.herdrtool`. ctl refuses a terminal whose team no config describes, and a terminal whose team is a `spaces/` file with no `project` key. So `slash 'rename {project}-{seat}'` gives each seat its session's name, eg `laksa-vc`.
 
 `slash`, `compact`, `exit` and `stage` type with `hc keys`, which types only letters, digits, spaces and the marks `` - = [ ] \ ; ' , . / ` ``. ctl refuses a text with another character before it presses a key.
 
@@ -133,14 +139,24 @@ Text in Claude's prompt line can be a person's draft, or Claude Code's greyed-ou
 
 Before it presses Enter, ctl checks that the prompt line holds exactly the text it typed. If it does not, ctl does not press Enter, and the step fails.
 
-ctl answers a dialog only when the screen holds the `match` text of an entry in `dialogs`. It then presses that entry's keys, at most once in each step. An entry has this shape:
+ctl answers a dialog only when the screen holds the `match` text of an entry in `dialogs`, at most once in each step. An entry presses its `keys`, or chooses an option of the dialog's menu by its text with `choose`, a zsh glob. An entry takes one of the two, not both:
 
 ```yaml
 dialogs:
   - name: a name for the result's detail
     match: the exact words the dialog shows
     keys: [enter]
+  - name: another account
+    match: This session belongs to another account
+    choose: Copy to * and continue
+  - name: copy this session
+    match: Copy this session to
+    choose: Continue
 ```
+
+Claude Code shows the last two dialogs at the first input to a session that another claude.ai account started. The first entry copies the session to the account that is signed in now. The second confirms the copy, as its menu selects "Go Back" first. The first selection of the account menu differs from session to session, and can be "Exit Claude Code", so a fixed Enter does not serve.
+
+For a `choose` entry, ctl reads the menu below the last line that holds the `match` text, and only where that line is below Claude's prompt line: the prompt line starts with `❯` too, and text above it is on the screen, not in a dialog. Claude marks the selected option with `❯`. ctl presses up or down one key at a time, reads the menu after each key, and presses Enter only when the option that the glob matches is selected. When no option matches, or more than one, the step fails and ctl presses nothing on the menu. When the selection does not move after a key, the step fails and ctl presses nothing more.
 
 ctl never answers a permission prompt. `--dry-run` checks what each terminal needs first, and says what ctl would do. It presses no key.
 

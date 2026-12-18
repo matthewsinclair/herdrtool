@@ -24,6 +24,17 @@
 # key then (^C, ^L or ^U for those keys, a new line for Enter), and the key
 # is lost: its hc name goes in the list lost. With respawn "claude", Claude
 # takes the terminal when the shell wakes, as a program that starts there.
+#
+# menus and menu_on_submit: Claude's next Enter opens the menu of menus that
+# menu_on_submit names, as Claude Code does when another claude.ai account
+# started the session. The input waits in the prompt line above the menu.
+# A menu has head lines, options, the option it selects first (at) and foot
+# lines. The selected option shows as "  ❯ <text>", each other option as
+# "    <text>". up and down move the selection one option, and stop at the
+# ends; with stuck_menu, they change nothing. Enter picks the selected
+# option and adds its text to the list picked. The option's then opens
+# another menu, runs the input that waits (run), ends Claude (exit), or
+# closes the menu. Escape closes the menu, and the menu takes no other key.
 
 emulate -R zsh
 setopt no_unset pipe_fail extended_glob
@@ -93,21 +104,54 @@ open_term() {
 }
 
 # The screen: the lines, then a dialog, a shell prompt, or Claude's prompt box.
-# A shell that has not woken shows the echo, and no prompt.
+# A shell that has not woken shows the echo, and no prompt. A menu shows
+# below Claude's prompt box, whose line holds the input that waits.
 render() {
   jq -r '
-    if .dialog then .lines + [.dialog]
+    def box($text): ["──── " + .address + " ──", "❯\u00a0" + $text, "────"];
+    if .menu then
+      .menu_at as $at | .menus[.menu] as $m |
+      .lines + box(.pending // "") + ($m.head | map("  " + .))
+        + [$m.options | to_entries[] | (if .key == $at then "  ❯ " else "    " end) + .value.text]
+        + ($m.foot | map("  " + .))
+    elif .dialog then .lines + [.dialog]
     elif .mode == "shell" and .wake_at != null then .lines + '"$ECHO_LINES"'
     elif .mode == "shell" then .lines + ["% " + .input]
-    else .lines + ["──── " + .address + " ──", "❯ " + (if .input == "" then .placeholder // "" else .input end), "────"] end | .[]' $1
+    else .lines + box(if .input == "" then .placeholder // "" else .input end) end | .[]' $1
+}
+
+# Enter on a menu: pick its selected option, and do what the option's then says.
+pick() {
+  jqw $1 '.menus[.menu].options[.menu_at] as $o | .picked += [$o.text] |
+    if $o.then == "run" then
+      .menu = null | .lines += ["❯ " + .pending] | .stream += ["❯ " + .pending] | .pending = ""
+        | .turn += 1 | .status = "done"
+    elif $o.then == "exit" then .menu = null | .pending = "" | .mode = "shell" | .agent = "zsh" | .status = null
+    elif .menus[$o.then // ""] then .menu = $o.then | .menu_at = .menus[$o.then].at
+    else .menu = null | .pending = "" | .status = "idle" end'
+}
+
+# A key on a menu.
+menu_key() {
+  local f=$1 k=$2
+  case $k in
+    up)     jqw $f 'if .stuck_menu then . else .menu_at = ([.menu_at - 1, 0] | max) end' ;;
+    down)   jqw $f 'if .stuck_menu then . else .menu_at = ([.menu_at + 1, (.menus[.menu].options | length) - 1] | min) end' ;;
+    enter)  pick $f ;;
+    escape) jqw $f '.menu = null | .pending = "" | .status = "idle"' ;;
+  esac
 }
 
 # Enter: a dialog takes it; else Claude or the shell takes the prompt's text.
+# Claude's input waits instead when menu_on_submit names a menu to open.
 submit() {
   local f=$1 input
   input=$(jq -r .input $f)
   if [[ $(jq -r '.dialog // ""' $f) != "" ]]; then
     jqw $f '.dialog = null | .status = "idle" | .lines += ["(answered)"] | .stream += ["(answered)"]'
+  elif [[ $(jq -r .mode $f) == claude && $(jq -r '.menu_on_submit // ""' $f) != "" ]]; then
+    jqw $f '.menu = .menu_on_submit | .menu_on_submit = null | .menu_at = .menus[.menu].at
+      | .pending = .input | .input = "" | .status = "blocked"'
   elif [[ $(jq -r .mode $f) == claude ]]; then
     case $input in
       /compact) jqw $f '.lines = ["⎿  Compacted (ctrl+o to see full summary)"] | .stream += .lines | .input = "" | .status = "idle"' ;;
@@ -131,7 +175,7 @@ MARKS=(- = '[' ']' '\' ';' "'" , . / '`')
 
 # The keys of hc keys that the stand-in acts out.
 known_key() {
-  [[ $1 == (enter|escape|backspace|space|ctrl+[celu]|shift+[a-z]|[a-z0-9]) ]] || (( ${MARKS[(Ie)$1]} ))
+  [[ $1 == (enter|escape|backspace|space|up|down|ctrl+[celu]|shift+[a-z]|[a-z0-9]) ]] || (( ${MARKS[(Ie)$1]} ))
 }
 
 # A key that a shell that has not woken gets: the terminal echoes it, and
@@ -150,7 +194,8 @@ echo_key() {
 }
 
 # One key that known_key passed. The stand-in keeps the cursor at the end of
-# the input, so Ctrl+E changes nothing.
+# the input, so Ctrl+E changes nothing, and up and down change nothing but
+# a menu.
 key() {
   local f=$1 k=$2
   [[ $(jq -r '.deaf // false' $f) == true ]] && return 0
@@ -158,7 +203,12 @@ key() {
     echo_key $f $k
     return
   fi
+  if [[ $(jq -r '.menu // ""' $f) != "" ]]; then
+    menu_key $f $k
+    return
+  fi
   case $k in
+    up|down)   ;;
     enter)     submit $f ;;
     escape)    jqw $f 'if .dialog then .dialog = null | .status = "idle" elif .status == "working" then .status = "idle" else . end' ;;
     ctrl+c)    jqw $f 'if .mode == "shell" then .lines += ["% " + .input + "^C"] else . end | .input = ""' ;;

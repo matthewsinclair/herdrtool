@@ -34,11 +34,12 @@ ERR=${OUT%.json}.err
 
 # What the run knows now: its step, the passed steps, the terminal's hc ls
 # line, its screen, hc's last answer, hc's answer to the last keys, the keys
-# for a text, and the prompt line that prompt_is read last (SEEN is 0 when
-# there was none).
+# for a text, the prompt line that prompt_is read last (SEEN is 0 when there
+# was none), and the options of the menu that read_menu read last, with the
+# place of the selected one in AT.
 STEP= ROW= SCREEN= ANSWER= PRESSED= WAIT_JOB= WAIT_FILE= SHOWN=
-typeset -i SEEN=0 FINISHED=0
-typeset -a DONE KEYS ANSWERED
+typeset -i SEEN=0 FINISHED=0 AT=0
+typeset -a DONE KEYS ANSWERED MENU
 
 # Write the result to OUT: write_result <result> [why]. The detail is each
 # step that passed, then the reason, with its step.
@@ -108,23 +109,81 @@ press() {
 
 # --- what the screen shows -----------------------------------------------------
 
-# The text in Claude's prompt: what follows ❯ on the last line whose line
-# above starts with a rule of ─ (the rule can end with the session's name).
-# Claude puts a no-break space after ❯; it counts as a space. The patterns
-# are byte sequences, so they work in any locale. It fails when the screen
+# The place of Claude's prompt line among a screen's lines, in REPLY: the
+# last line that starts with ❯ and whose line above starts with a rule of ─
+# (the rule can end with the session's name). The patterns are byte
+# sequences, so they work in any locale. REPLY is 0 when the screen shows no
+# prompt line.
+prompt_line() {
+  local -a lines=("${(@f)1}")
+  local -i i
+  REPLY=0
+  for (( i = 2; i <= $#lines; i++ )); do
+    [[ $lines[i] == [[:space:]]#❯* && $lines[i-1] == [[:space:]]#(─)(─)##* ]] && REPLY=$i
+  done
+  return 0
+}
+
+# The text in Claude's prompt: what follows ❯ on its prompt line. Claude puts
+# a no-break space after ❯; it counts as a space. It fails when the screen
 # shows no prompt line.
 prompt_text() {
   local -a lines=("${(@f)1}")
-  local text= i found=0
-  for (( i = 2; i <= $#lines; i++ )); do
-    [[ $lines[i] == [[:space:]]#❯* && $lines[i-1] == [[:space:]]#(─)(─)##* ]] || continue
-    found=1
-    text=${lines[i]#*❯}
-  done
-  (( found )) || return 1
+  local text
+  prompt_line $1
+  (( REPLY )) || return 1
+  text=${lines[REPLY]#*❯}
   text=${text//$'\xc2\xa0'/ }
   text=${text##[[:space:]]#}
   print -r -- ${text%%[[:space:]]#}
+}
+
+# The menu of a dialog on the screen: the options below the last line that
+# holds the dialog's text, in MENU, and the place of the selected one in AT.
+# read_menu <text>. Claude marks the selected option with ❯, and puts two
+# spaces in place of ❯ and its space on each other option. So the options
+# are the selected one and the lines next to it that start with its indent
+# and two spaces. Claude's prompt line above a dialog starts with ❯ too, so
+# ctl looks only below the dialog's text. And it takes the text only below
+# the prompt line: text above it is on the screen, not in a dialog. It fails
+# when there is no such menu.
+read_menu() {
+  local want=$1 indent line
+  local -a lines
+  local -i i top=0 sel=0 first last
+  lines=("${(@f)${SCREEN//$'\xc2\xa0'/ }}")
+  for (( i = 1; i <= $#lines; i++ )); do
+    [[ $lines[i] == *"$want"* ]] && top=$i
+  done
+  (( top )) || return 1
+  prompt_line $SCREEN
+  (( REPLY < top )) || return 1
+  for (( i = top + 1; i <= $#lines; i++ )); do
+    if [[ $lines[i] == [[:space:]]#❯[[:space:]]* ]]; then
+      sel=$i
+      break
+    fi
+  done
+  (( sel )) || return 1
+  indent=${lines[sel]%%❯*}
+  first=$sel last=$sel
+  while (( first - 1 > top )) && [[ $lines[first-1] == "$indent  "[^[:space:]]* ]]; do
+    first=$(( first - 1 ))
+  done
+  while (( last < $#lines )) && [[ $lines[last+1] == "$indent  "[^[:space:]]* ]]; do
+    last=$(( last + 1 ))
+  done
+  MENU=()
+  for (( i = first; i <= last; i++ )); do
+    if (( i == sel )); then
+      line=${lines[i]#*❯}
+      line=${line##[[:space:]]#}
+    else
+      line=${lines[i]#"$indent  "}
+    fi
+    MENU+=("${line%%[[:space:]]#}")
+  done
+  AT=$(( sel - first + 1 ))
 }
 
 # Read the screen until Claude's prompt line passes a test, for up to
@@ -216,31 +275,94 @@ can_type() {
 cannot_type() { print -r -- "cannot type '$1' by keys: only letters, digits, spaces and ${(j: :)CTL_MARKS}"; }
 
 # Answer a dialog on the screen when config.yaml's dialogs list holds its
-# exact text, at most once in a step. ctl waits CTL_DIALOG_WAIT seconds
-# first, and answers only if the dialog is still there. It returns 0 when
-# the caller must read the screen again: it answered the dialog, or the
-# dialog went while it waited. It fails when there is no dialog to answer.
+# exact text, at most once in a step. An entry presses its keys, or chooses
+# an option of the dialog's menu by its text (choose_option). ctl waits
+# CTL_DIALOG_WAIT seconds first, and answers only if the dialog is still
+# there. It returns 0 when the caller must read the screen again: it
+# answered the dialog, or the dialog went while it waited. It fails when
+# there is no dialog to answer.
 answer_dialog() {
   local -i i n
-  local match name
+  local text glob name
   local -a keys
   n=$(jq length <<<$DIALOGS)
   for (( i = 0; i < n; i++ )); do
     (( ${ANSWERED[(Ie)$i]} )) && continue
-    match=$(jq -r --argjson i $i '.[$i].match // ""' <<<$DIALOGS)
-    [[ -n $match && $SCREEN == *"$match"* ]] || continue
+    text=$(jq -r --argjson i $i '.[$i].match // ""' <<<$DIALOGS)
+    glob=$(jq -r --argjson i $i '.[$i].choose // ""' <<<$DIALOGS)
     keys=(${(f)"$(jq -r --argjson i $i '.[$i].keys // [] | .[]' <<<$DIALOGS)"})
-    (( $#keys )) || continue
+    [[ -n $glob ]] || (( $#keys )) || continue
+    dialog_shows "$text" "$glob" || continue
     name=$(jq -r --argjson i $i '.[$i].name // ""' <<<$DIALOGS)
     sleep $CTL_DIALOG_WAIT
     read_screen
-    [[ $SCREEN == *"$match"* ]] || return 0
+    dialog_shows "$text" "$glob" || return 0
     ANSWERED+=$i
-    press $keys
-    passed "answered the dialog ${name:-$match}"
+    if [[ -n $glob ]]; then
+      choose_option "$text" "$glob" "${name:-$text}"
+    else
+      press $keys
+      passed "answered the dialog ${name:-$text}"
+    fi
     return 0
   done
   return 1
+}
+
+# The screen shows the dialog of an entry: dialog_shows <text> <glob>. The
+# screen holds its text, and for an entry that chooses, read_menu also finds
+# a menu below that text.
+dialog_shows() {
+  [[ -n $1 && $SCREEN == *"$1"* ]] || return 1
+  [[ -z $2 ]] || read_menu "$1"
+}
+
+# Choose the one option of a dialog's menu that a glob matches:
+# choose_option <text> <glob> <name>, after read_menu has read the menu.
+# ctl presses up or down one key at a time, reads the menu after each key,
+# and presses Enter only when that option is selected. When no option
+# matches, or more than one, the step fails, and no key goes to the menu.
+# When the selection does not move after a key, the step fails, and no more
+# keys go in.
+choose_option() {
+  local text=$1 glob=$2 name=$3 want key
+  local -a hits
+  local -i presses=0 to
+  hits=(${(M)MENU:#${~glob}})
+  (( $#hits )) || fail "the dialog $name has no option that matches '$glob' (${(j:, :)MENU}); pressed nothing on it"
+  (( $#hits == 1 )) || fail "more than one option of the dialog $name matches '$glob' (${(j:, :)hits}); pressed nothing on it"
+  want=$hits[1]
+  while [[ $MENU[AT] != "$want" ]]; do
+    to=${MENU[(ie)$want]}
+    (( to <= $#MENU )) || fail "the dialog $name no longer shows '$want'; pressed nothing more"
+    (( presses < $#MENU )) || fail "pressed up or down $presses times, and '$want' is not selected; pressed nothing more"
+    if (( to > AT )); then key=down; else key=up; fi
+    press $key
+    presses=$(( presses + 1 ))
+    menu_moved "$text" $key
+  done
+  press enter
+  passed "answered the dialog $name: chose $want"
+}
+
+# Read the screen after a key on a menu until its selection moves, for up to
+# CTL_SETTLE seconds: menu_moved <text> <key>. It fails the step when the
+# selection has not moved in time, or the menu has left the screen.
+menu_moved() {
+  local text=$1 key=$2 why
+  local -i before=$AT
+  local -F deadline=$(( EPOCHREALTIME + CTL_SETTLE ))
+  while :; do
+    read_screen
+    if read_menu "$text"; then
+      (( AT != before )) && return 0
+      why="the selection did not move"
+    else
+      why="the menu is not on the screen"
+    fi
+    (( EPOCHREALTIME < deadline )) || fail "pressed $key, and $why in ${CTL_SETTLE}s; pressed nothing more"
+    sleep 0.1
+  done
 }
 
 # --- preconditions -------------------------------------------------------------

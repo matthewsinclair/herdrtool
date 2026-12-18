@@ -66,10 +66,11 @@ Recipes: what each needs first, what it does, and what it checks after.
 
 Ready means hc ls shows idle or done. Each terminal runs the recipes in
 order, and stops at the first one that is refused or fails. A <cmd>, <line>
-or <text> can hold the fields {terminal}, {team}, {seat} and {role}. {role}
-is the seat, and only where the team's config lists the seat as a role.
-slash and stage type by keys: their text can hold only letters, digits,
-spaces and the marks - = [ ] \ ; ' , . / `
+or <text> can hold the fields {terminal}, {team}, {seat}, {role} and
+{project}. {role} is the seat, and only where the team's config lists the
+seat as a role. {project} is the team's project folder's name in lowercase,
+or the project key of the team's config. slash and stage type by keys: their
+text can hold only letters, digits, spaces and the marks - = [ ] \ ; ' , . / `
 
 Selectors: a terminal must match every one that is given.
   --terminal <t>[,<t>...]      these terminals: t4q, or kovacs/t12
@@ -106,7 +107,10 @@ fails, or when no terminal matches a recipe that acts. 2 for a usage error.
 
 ctl never answers a permission prompt, never types /exit into a shell and
 never types a line into a running Claude. It answers a dialog only when the
-screen shows the exact text of an entry in config.yaml's dialogs list.
+screen shows the exact text of an entry in config.yaml's dialogs list. The
+entry presses its keys, or chooses the option of the dialog's menu that its
+choose glob matches: ctl presses up or down one key at a time, and presses
+Enter only when that option is selected.
 
 When Claude's prompt line holds text, ctl tests it with one key before it
 acts. The text can be a person's draft, or Claude Code's greyed-out
@@ -121,6 +125,7 @@ Examples:
   herdrtool ctl compact then slash in-session --seat laksa/vc
   herdrtool ctl exit then stage 'intent claude start {role}' --where 'devel/*'
   herdrtool ctl start --dry-run
+  herdrtool ctl slash in-session then slash 'rename {project}-{seat}' then slash rc
 EOF
 }
 
@@ -138,12 +143,16 @@ read_globs() {
 # A team is a Herdr space that a config describes. ctl maps each one to its
 # target once, and reads a team's roles only when it needs them.
 
-typeset -gA CTL_TEAM_ITEM CTL_TEAM_MACHINE CTL_TEAM_ROLES CTL_SHORT_TEAM
+typeset -gA CTL_TEAM_ITEM CTL_TEAM_MACHINE CTL_TEAM_PROJECT CTL_TEAM_ROLES CTL_SHORT_TEAM
 typeset -gi CTL_MAPPED=0
 
+# Each team's target, machine and project, and the team for each short name.
+# A project's short name is its folder's name in lowercase, and it is the
+# team's project unless the team's config sets the key project. A spaces/
+# file has a project only when it sets that key.
 ctl_map_teams() {
   (( CTL_MAPPED )) && return 0
-  local items item cfg team short
+  local items item cfg team short project
   items=$(all_targets) || die "cannot list the targets that the config describes"
   for item in ${(f)items}; do
     load_listed $item
@@ -152,13 +161,31 @@ ctl_map_teams() {
     [[ -n ${CTL_TEAM_ITEM[$team]:-} ]] && continue
     CTL_TEAM_ITEM[$team]=$item
     CTL_TEAM_MACHINE[$team]=$(jq -r '.machine // ""' <<<$cfg) || die "cannot read the machine of $item"
+    project=$(jq -r '.project // ""' <<<$cfg) || die "cannot read the project key of $item"
     case $item in
       project:*) short=${(L)${item#project:}:t} ;;
       space:*)   short=${${item#space:}:t:r} ;;
     esac
     [[ -n ${CTL_SHORT_TEAM[$short]:-} ]] || CTL_SHORT_TEAM[$short]=$team
+    [[ -n $project || $item != project:* ]] || project=$short
+    CTL_TEAM_PROJECT[$team]=$project
   done
   CTL_MAPPED=1
+}
+
+# The value of {project} for a team, in REPLY. It fails, with the reason in
+# REPLY, when no config describes the team, or when the team has no project.
+team_project() {
+  local team=$1
+  ctl_map_teams
+  if [[ -z ${CTL_TEAM_ITEM[$team]:-} ]]; then
+    REPLY="no config describes the team $team"
+    return 1
+  fi
+  REPLY=$CTL_TEAM_PROJECT[$team]
+  [[ -z $REPLY ]] || return 0
+  REPLY="the team $team is not a project, and its config sets no project key"
+  return 1
 }
 
 # Set reply to the roles a team's config lists. It fails when no config
@@ -281,7 +308,8 @@ ctl_parse() {
 }
 
 # From the user's config, before any target is loaded: the places to leave
-# out, which join each --exclude-file's, and the dialogs ctl may answer. Sets
+# out, which join each --exclude-file's, and the dialogs ctl may answer. An
+# entry of the dialogs list takes keys, or a choose glob, and not both. Sets
 # excludes and dialogs.
 ctl_user_config() {
   local user_cfg globs
@@ -289,6 +317,9 @@ ctl_user_config() {
   globs=$(jq -r '.exclude // [] | .[]' <<<$user_cfg) || die "config.yaml: exclude must be a list of globs"
   excludes+=(${(f)globs})
   dialogs=$(jq -c '.dialogs // []' <<<$user_cfg) || die "config.yaml: cannot read its dialogs list"
+  jq -e 'type == "array" and all(.[]; type == "object" and ((has("keys") and has("choose")) | not)
+      and ((has("choose") | not) or (.choose | type == "string" and . != "")))' <<<$dialogs >/dev/null ||
+    die "config.yaml: dialogs must be a list of entries, each with keys or a choose glob, not both"
 }
 
 # Herdr's terminals, from one hc ls. Sets live: for each address, its agent,
@@ -442,22 +473,23 @@ ctl_list() {
 }
 
 # A recipe's word with its fields filled in, in REPLY: ctl_fill <word>
-# <terminal> <team> <seat> <role>.
+# <terminal> <team> <seat> <role> <project>.
 ctl_fill() {
   REPLY=$1
   REPLY=${REPLY//\{terminal\}/$2}
   REPLY=${REPLY//\{team\}/$3}
   REPLY=${REPLY//\{seat\}/$4}
   REPLY=${REPLY//\{role\}/$5}
+  REPLY=${REPLY//\{project\}/$6}
   return 0
 }
 
 # One job for each picked terminal, with the fields filled in each recipe's
-# word. ctl refuses a terminal whose {role} it cannot fill in. Sets run (a
-# new folder for the results), jobs_in, and job_team, job_seat and job_term
-# for each job.
+# word. ctl refuses a terminal whose {role} or {project} it cannot fill in.
+# Sets run (a new folder for the results), jobs_in, and job_team, job_seat
+# and job_term for each job.
 ctl_jobs() {
-  local t team seat where step arg role why
+  local t team seat where step arg role project why
   local -a fields filled
   local -i i=0
   run=$(mktemp -d "${TMPDIR:-/tmp}/$TOOL-ctl.XXXXXX") || die "cannot make a folder for the results"
@@ -465,7 +497,7 @@ ctl_jobs() {
     fields=("${(@ps:\x1f:)live[$t]}")
     team=${fields[3]:-} seat=${fields[4]:-} where=${fields[5]:-}
     filled=()
-    role= why=
+    role= project= why=
     for step in $steps; do
       arg=$(jq -r .arg <<<$step)
       if [[ $arg == *'{role}'* ]]; then
@@ -482,7 +514,20 @@ ctl_jobs() {
           break
         fi
       fi
-      ctl_fill "$arg" "$t" "$team" "$seat" "$role"
+      if [[ $arg == *'{project}'* ]]; then
+        if [[ -z $where ]]; then
+          why="{project}: $t is in no Herdr space"
+          break
+        elif [[ -z $team ]]; then
+          why="{project}: $t has no team in its Herdr place, $where"
+          break
+        elif ! team_project "$team"; then
+          why="{project}: $REPLY"
+          break
+        fi
+        project=$REPLY
+      fi
+      ctl_fill "$arg" "$t" "$team" "$seat" "$role" "$project"
       filled+=("$(jq -c --arg a "$REPLY" '.arg = $a' <<<$step)")
     done
     if [[ -n $why ]]; then

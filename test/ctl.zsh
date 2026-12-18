@@ -5,10 +5,11 @@
 # The caller's own terminal, so that no test depends on where it runs.
 export HC_TERMINAL_ID=t0
 
-# A config of its own: roles vc, cc and dc; one project; an exclude glob; and
-# one dialog that ctl may answer.
+# A config of its own: roles vc, cc and dc; two projects, one of which sets
+# the project key; an exclude glob; and three dialogs that ctl may answer:
+# one by keys, and two by choose.
 C=$TMP/ctl
-mkdir -p $C/prj/Demo/.herdrtool $C/spaces
+mkdir -p $C/prj/Demo/.herdrtool $C/prj/Zeop-Cordee-Papillon/.herdrtool $C/spaces
 export HERDRTOOL_CONFIG=$C/config.yaml HERDRTOOL_SPACES=$C/spaces
 cat >$HERDRTOOL_CONFIG <<EOF
 roles_cmd: printf 'vc\ncc\ndc\n'
@@ -18,8 +19,15 @@ dialogs:
   - name: remote control
     match: Connect this session to Remote Control?
     keys: [enter]
+  - name: another account
+    match: This session belongs to another account
+    choose: Copy to * and continue
+  - name: copy this session
+    match: Copy this session to
+    choose: Continue
 EOF
 print -r -- 'space: devel/demo' >$C/prj/Demo/.herdrtool/dft.herdrtool
+print -r -- $'space: zeop/papillon\nproject: papillon' >$C/prj/Zeop-Cordee-Papillon/.herdrtool/dft.herdrtool
 print -r -- $'space: me@box\nmachine: box\nroles_cmd: ""\ntabs: [box-sysadm]' >$C/spaces/box.herdrtool
 
 # Claude at the seats vc, cc, dc and ic of devel/demo (ic is not a role in the
@@ -57,6 +65,41 @@ plain_waits() {
 }
 # A run's JSON lines as "<terminal> <result>", joined.
 results() { jq -r '.terminal + " " + .result' | paste -sd '|' -; }
+# The options that Enter picked on a stand-in terminal's menus, in order.
+picked_of() { jq -r '.picked // [] | join("|")' $STUB_HC/terms/${1//\//+}.json; }
+
+# The menus that Claude Code 2.1.352 shows at the first input to a session
+# that another claude.ai account started: the account menu, then the confirm
+# of the copy. Each option's then is what Enter on it does in the stand-in.
+ACCOUNT_MENUS=$(cat <<'EOF'
+{
+  "account": {
+    "head": ["This session belongs to another account", "Started as    old@example.com", "Logged in as  new@example.com"],
+    "options": [
+      {"text": "Exit Claude Code", "then": "exit"},
+      {"text": "Change login", "then": "close"},
+      {"text": "Copy to new@example.com and continue", "then": "copy"},
+      {"text": "Continue, and don't ask again for old@example.com → new@example.com", "then": "run"}
+    ],
+    "at": 0,
+    "foot": ["enter to confirm · esc to exit"]
+  },
+  "copy": {
+    "head": ["Copy this session to new@example.com?",
+      "Continuing this conversation in a new account shares its history, including the files that Claude read, with that account."],
+    "options": [{"text": "Continue", "then": "run"}, {"text": "Go Back", "then": "account"}],
+    "at": 1,
+    "foot": ["enter to confirm · esc to cancel"]
+  }
+}
+EOF
+)
+# account <terminal> <place> [patch]: a stand-in Claude whose next input
+# opens those menus, with the patch laid over them.
+account() {
+  term $1 "$(jq -cn --arg w $2 --argjson m $ACCOUNT_MENUS --argjson p ${3:-'{}'} \
+    '{where: $w, menus: $m, menu_on_submit: "account"} * $p')"
+}
 
 # --- the verb ----------------------------------------------------------------
 
@@ -210,6 +253,61 @@ yq 'del(.dialogs)' $HERDRTOOL_CONFIG >$C/no-dialogs.yaml
 out=$(HERDRTOOL_CONFIG=$C/no-dialogs.yaml $HERDRTOOL ctl slash rc --terminal t1 --timeout 1 --json)
 check "slash: a dialog that config.yaml does not list is left alone, and the step fails" \
   "failed|keys / r c|keys enter" "$(jq -r .result <<<$out)|$(acts t1)"
+
+# --- dialogs that ctl answers by choose ----------------------------------------
+# Claude Code asks at the first input to a session that another claude.ai
+# account started. Its menu's first selection differs from seat to seat. The
+# test config's two choose entries answer it: copy the session, then confirm
+# the copy, whose first selection is Go Back.
+
+demo
+account t1 'devel/demo / vc'
+out=$($HERDRTOOL ctl slash in-session then slash 'rename {project}-{seat}' then slash rc --terminal t1 --json); rc=$?
+check "choose: the line for a new account copies the session, renames it and starts Remote Control, exit 0" \
+  "ok, exit 0" "$(jq -r .result <<<$out), exit $rc"
+check "choose: down to the copy, Enter; up to Continue, Enter; then the rename and /rc" \
+  "keys / i n - s e s s i o n|keys enter|keys down|keys down|keys enter|keys up|keys enter|keys / r e n a m e space d e m o - v c|keys enter|keys / r c|keys enter|keys enter" \
+  "$(acts t1)"
+check "choose: Enter picked the copy, then Continue" "Copy to new@example.com and continue|Continue" "$(picked_of t1)"
+check "choose: the result names each option that ctl chose" \
+  "slash /in-session: answered the dialog another account: chose Copy to new@example.com and continue; slash /in-session: answered the dialog copy this session: chose Continue" \
+  "$(jq -r '.detail | split("; ")[:2] | join("; ")' <<<$out)"
+account t2 'devel/demo / cc' '{"menus": {"account": {"at": 2}}}'
+out=$($HERDRTOOL ctl slash in-session --terminal t2 --json)
+check "choose: an option that is selected already takes Enter alone" \
+  "ok|keys / i n - s e s s i o n|keys enter|keys enter|keys up|keys enter" "$(jq -r .result <<<$out)|$(acts t2)"
+account t3 'devel/demo / dc' '{"menus": {"account": {"options": [{"text": "Exit Claude Code", "then": "exit"}, {"text": "Change login", "then": "close"}]}}}'
+out=$($HERDRTOOL ctl slash in-session --terminal t3 --json)
+check "choose: no option that the glob matches fails the step, and no key goes to the menu" \
+  "failed: slash /in-session: the dialog another account has no option that matches 'Copy to * and continue' (Exit Claude Code, Change login); pressed nothing on it|keys / i n - s e s s i o n|keys enter" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t3)"
+account t4 'devel/demo / ic' '{"stuck_menu": true}'
+out=$($HERDRTOOL ctl slash in-session --terminal t4 --json)
+check "choose: a selection that does not move fails the step, and no more keys go in" \
+  "failed: slash /in-session: pressed down, and the selection did not move in 2s; pressed nothing more|keys / i n - s e s s i o n|keys enter|keys down" \
+  "$(jq -r '.result + ": " + .detail' <<<$out)|$(acts t4)"
+demo
+term t2 '{"where": "devel/demo / cc", "lines": ["This session belongs to another account", "  ❯ Exit Claude Code", "    Copy to new@example.com and continue"]}'
+out=$($HERDRTOOL ctl slash in-session --terminal t2 --json)
+check "choose: a dialog's text above Claude's prompt line is not a dialog, and no key goes to it" \
+  "ok|keys / i n - s e s s i o n|keys enter" "$(jq -r .result <<<$out)|$(acts t2)"
+yq '.dialogs[1].keys = ["enter"]' $HERDRTOOL_CONFIG >$C/both.yaml
+got=$(HERDRTOOL_CONFIG=$C/both.yaml $HERDRTOOL ctl ls 2>&1 >/dev/null); rc=$?
+check "choose: an entry with keys and choose stops ctl, exit 1" \
+  "herdrtool: config.yaml: dialogs must be a list of entries, each with keys or a choose glob, not both, exit 1" "$got, exit $rc"
+
+# --- {project} -----------------------------------------------------------------
+
+demo
+term t11 '{"where": "zeop/papillon / vc"}'
+out=$($HERDRTOOL ctl message 'you are {project}-{seat}' --terminal t2,t11 --json)
+check "{project}: the project folder's name in lowercase, or the project key of the team's config" \
+  "send you are demo-cc|send you are papillon-vc" "$(acts t2)|$(acts t11)"
+term t12 '{"where": "other/team / vc"}'
+out=$($HERDRTOOL ctl message 'you are {project}' --terminal t12,box/t7 --json)
+check "{project}: a team that no config describes, or that is not a project, is refused, and nothing is sent" \
+  "box/t7 refused: {project}: the team me@box is not a project, and its config sets no project key|t12 refused: {project}: no config describes the team other/team|" \
+  "$(jq -r '.terminal + " " + .result + ": " + .detail' <<<$out | paste -sd '|' -)|$(acts t12)$(acts box/t7)"
 
 # --- exit, stage and start -----------------------------------------------------
 
