@@ -1,0 +1,17 @@
+{
+  "id": "01MA451E7F12JTY4YPP1XVSHC3",
+  "ts": "2026-12-18T08:42:01.327Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "desk"
+  },
+  "payload": {
+    "body": "Desk: hv's word in the Desk window, read 08:41:55Z: \"go ahead with the herdrtool 0.6.0 cut\". It covers the cut, its push and tag, and the tap's formula. dc asks the Desk for its slot. Tell the Desk when 0.6.0 is installed on rhadamanth.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

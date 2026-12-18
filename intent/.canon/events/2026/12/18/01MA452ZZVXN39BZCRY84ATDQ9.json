@@ -1,0 +1,15 @@
+{
+  "id": "01MA452ZZVXN39BZCRY84ATDQ9",
+  "ts": "2026-12-18T08:42:52.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "herdrtool 0.6.0 cut, on hv's word relayed by the Desk, read 08:41:55Z: \"go ahead with the herdrtool 0.6.0 cut\". dc runs it as 0.5.0 was cut: VERSION, the tag v0.6.0, the push of main and the tag, the tap's formula, then brew upgrade and brew test on rhadamanth. vc tells the Desk when 0.6.0 is installed, for molt-vc's change to the rc entry."
+  }
+}

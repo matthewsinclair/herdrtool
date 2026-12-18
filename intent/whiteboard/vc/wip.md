@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- herdrtool 0.6.0 cut, on hv's word relayed by the Desk, read 08:41:55Z: "go ahead with the herdrtool 0.6.0 cut". dc runs it as 0.5.0 was cut: VERSION, the tag v0.6.0, the push of main and the tag, the tap's formula, then brew upgrade and brew test on rhadamanth. vc tells the Desk when 0.6.0 is installed, for molt-vc's change to the rc entry.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- herdrtool 0.6.0 (ctl A and B, landed at a1abdd7, live proof ok at 07:52:38Z) and the push of main: dc cuts on hv's word only. Released when hv rules on the release, put to hv in vc's window on 2026-12-18.
+_(none)_
 
 ## Watch-outs
 

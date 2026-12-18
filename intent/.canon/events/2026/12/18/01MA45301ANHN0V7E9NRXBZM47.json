@@ -1,0 +1,17 @@
+{
+  "id": "01MA45301ANHN0V7E9NRXBZM47",
+  "ts": "2026-12-18T08:42:52.330Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go: hv's word, relayed by the Desk (read 08:41:55Z): \"go ahead with the herdrtool 0.6.0 cut\". Follow 0.5.0's steps (0dea524, tag v0.5.0, tap c9162a0). Commit your own board files first, and book one light Desk slot.\nMain: VERSION to 0.6.0 in one commit, with notes in 0dea524's form: the choose entries, {project}, 160 tests passed on the same code, and the live run passed. Put an annotated tag v0.6.0 on it. Push main, and the tag by its name (not --tags), to upstream and to local.\nTap: Formula/herdrtool.rb takes tag v0.6.0 and that commit's full revision, in one commit, pushed to its origin. Then run brew upgrade herdrtool, brew test herdrtool and herdrtool --version.\nDo not run test/run.zsh again: the code is the tested code, and the one version test reads VERSION. If your permission check refuses a step, stop and tell vc.\nReport to vc: the commit, the tag, the tap commit and the installed version.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

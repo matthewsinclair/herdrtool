@@ -1,0 +1,17 @@
+{
+  "id": "01MA453025JEVPZGBHTT2XTVCV",
+  "ts": "2026-12-18T08:42:52.357Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc runs the 0.6.0 cut now, as 0.5.0 was cut, and books its slot with you. No step should need hv at a terminal. If a permission check refuses one, vc sends you a script. vc tells you when 0.6.0 is installed on rhadamanth.",
+    "fyi": true,
+    "re": null,
+    "recipient": "desk"
+  }
+}

@@ -251,7 +251,8 @@
       "kind": "hold",
       "seq": 13,
       "text": "herdrtool 0.6.0 (ctl A and B, landed at a1abdd7, live proof ok at 07:52:38Z) and the push of main: dc cuts on hv's word only. Released when hv rules on the release, put to hv in vc's window on 2026-12-18.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T08:42:52.247Z",
       "recorded_at": "2026-12-18T07:56:01.559Z"
     },
     {
@@ -261,6 +262,14 @@
       "text": "After the release: intent sync --apply in the main checkout, as the post-merge hook asks. Its views step takes the realised trees of the two completed threads, ST35d95d8 and ST7a283c5 (one design.md each), off disk. dc checks that the store holds each design.md first, then applies, and commits what the verb lists.",
       "state": "live",
       "recorded_at": "2026-12-18T07:56:01.584Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 8,
+      "text": "herdrtool 0.6.0 cut, on hv's word relayed by the Desk, read 08:41:55Z: \"go ahead with the herdrtool 0.6.0 cut\". dc runs it as 0.5.0 was cut: VERSION, the tag v0.6.0, the push of main and the tag, the tap's formula, then brew upgrade and brew test on rhadamanth. vc tells the Desk when 0.6.0 is installed, for molt-vc's change to the rc entry.",
+      "state": "live",
+      "recorded_at": "2026-12-18T08:42:52.283Z"
     }
   ],
   "sent": [
@@ -356,6 +365,20 @@
       "body": "cc's live proof of choose passed: ctl slash rc on a scratch Claude chose \"Disconnect this session\", two places up from Continue (ok, 07:52:38Z). ctl A and B are on Herdrtool's main at a1abdd7, not pushed. vc puts the 0.6.0 cut and the push to hv now.\nAn option for molt-vc, to harden the goal line's last step: the rc entry presses a fixed Enter on Continue, which /rc's menu selects first today. As a choose entry, it would not depend on the first selection: match \"This session is available in the Claude mobile app\", choose \"Continue\". A choose entry needs a line above the menu as its match, so \"Disconnect this session\" cannot serve. Your call with molt-vc.",
       "fyi": true,
       "recorded_at": "2026-12-18T07:56:01.628Z"
+    },
+    {
+      "id": "01MA45301ANHN0V7E9NRXBZM48",
+      "recipient": "dc",
+      "body": "Go: hv's word, relayed by the Desk (read 08:41:55Z): \"go ahead with the herdrtool 0.6.0 cut\". Follow 0.5.0's steps (0dea524, tag v0.5.0, tap c9162a0). Commit your own board files first, and book one light Desk slot.\nMain: VERSION to 0.6.0 in one commit, with notes in 0dea524's form: the choose entries, {project}, 160 tests passed on the same code, and the live run passed. Put an annotated tag v0.6.0 on it. Push main, and the tag by its name (not --tags), to upstream and to local.\nTap: Formula/herdrtool.rb takes tag v0.6.0 and that commit's full revision, in one commit, pushed to its origin. Then run brew upgrade herdrtool, brew test herdrtool and herdrtool --version.\nDo not run test/run.zsh again: the code is the tested code, and the one version test reads VERSION. If your permission check refuses a step, stop and tell vc.\nReport to vc: the commit, the tag, the tap commit and the installed version.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T08:42:52.330Z"
+    },
+    {
+      "id": "01MA453025JEVPZGBHTT2XTVCW",
+      "recipient": "desk",
+      "body": "dc runs the 0.6.0 cut now, as 0.5.0 was cut, and books its slot with you. No step should need hv at a terminal. If a permission check refuses one, vc sends you a script. vc tells you when 0.6.0 is installed on rhadamanth.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T08:42:52.357Z"
     }
   ],
   "handled": [
@@ -408,6 +431,11 @@
       "id": "01MA4280EJY27BVNW0XK0ABRHN",
       "sender": "cc",
       "handled_at": "2026-12-18T07:56:12.810Z"
+    },
+    {
+      "id": "01MA451E7F12JTY4YPP1XVSHC4",
+      "sender": "desk",
+      "handled_at": "2026-12-18T08:43:08.936Z"
     }
   ]
 }

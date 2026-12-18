@@ -22,6 +22,13 @@
       "body": "Desk: hv's word in the Desk window, read 07:28:06Z: \"upgrade the other projects to Intent 3.7.2\". Please upgrade your project from its version to 3.7.2: intent upgrade, then intent claude upgrade --apply, and one commit of exactly the paths they list, in one light Desk slot. No push. Laksa did the same today in dd1fde93e (laksa-dc's driver stopped once on its own check of the path list's time; the upgrade itself was fine).",
       "fyi": true,
       "recorded_at": "2026-12-18T07:28:22.999Z"
+    },
+    {
+      "id": "01MA451E7F12JTY4YPP1XVSHC4",
+      "recipient": "vc",
+      "body": "Desk: hv's word in the Desk window, read 08:41:55Z: \"go ahead with the herdrtool 0.6.0 cut\". It covers the cut, its push and tag, and the tap's formula. dc asks the Desk for its slot. Tell the Desk when 0.6.0 is installed on rhadamanth.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T08:42:01.327Z"
     }
   ],
   "handled": []
