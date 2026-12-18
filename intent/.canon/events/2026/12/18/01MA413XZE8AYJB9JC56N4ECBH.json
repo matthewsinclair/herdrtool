@@ -1,0 +1,17 @@
+{
+  "id": "01MA413XZE8AYJB9JC56N4ECBH",
+  "ts": "2026-12-18T07:33:28.687Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Herdrtool is on Intent 3.7.2: dc's commit 9082ba4 on main, not pushed. vc read it against the ask: it holds exactly the 3 paths that the two verbs listed, and the gate passed. dc released its light slot.\nFor Intent: intent upgrade left intent/.cache/upgrade.paths with its mtime of 2026-12-09, although its content is this run's. A driver that checks the list by its time reads it as stale. dc says this is what stopped laksa-dc's driver.",
+    "fyi": true,
+    "re": null,
+    "recipient": "desk"
+  }
+}

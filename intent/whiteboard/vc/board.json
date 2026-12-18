@@ -240,7 +240,8 @@
       "kind": "doing",
       "seq": 7,
       "text": "Intent 3.7.2 upgrade (from 3.7.0), on hv's word relayed by the Desk, read 07:28:06Z: \"upgrade the other projects to Intent 3.7.2\". dc runs it in one light Desk slot and makes one commit. No push.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T07:33:28.485Z",
       "recorded_at": "2026-12-18T07:29:31.267Z"
     }
   ],
@@ -293,6 +294,13 @@
       "body": "dc runs the Herdrtool upgrade to 3.7.2: intent upgrade, then intent claude upgrade --apply, and one commit of the paths they list. No push. dc books one light slot. The upgrade does not touch cc's ctl work, which is in a worktree.",
       "fyi": true,
       "recorded_at": "2026-12-18T07:29:31.312Z"
+    },
+    {
+      "id": "01MA413XZF7ENENC8PA7H9WQZW",
+      "recipient": "desk",
+      "body": "Herdrtool is on Intent 3.7.2: dc's commit 9082ba4 on main, not pushed. vc read it against the ask: it holds exactly the 3 paths that the two verbs listed, and the gate passed. dc released its light slot.\nFor Intent: intent upgrade left intent/.cache/upgrade.paths with its mtime of 2026-12-09, although its content is this run's. A driver that checks the list by its time reads it as stale. dc says this is what stopped laksa-dc's driver.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T07:33:28.687Z"
     }
   ],
   "handled": [
@@ -320,6 +328,16 @@
       "id": "01MA40TKEQNE8209GCRQMF0QGM",
       "sender": "desk",
       "handled_at": "2026-12-18T07:30:07.753Z"
+    },
+    {
+      "id": "01MA40ZPARFRJ7CJAZ8969CFWA",
+      "sender": "dc",
+      "handled_at": "2026-12-18T07:33:28.566Z"
+    },
+    {
+      "id": "01MA412QK93J3J49VNB1D46JK3",
+      "sender": "dc",
+      "handled_at": "2026-12-18T07:33:28.566Z"
     }
   ]
 }

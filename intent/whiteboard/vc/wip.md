@@ -14,7 +14,6 @@ claims: []
 ## DOING
 
 - ctl A (choose a dialog option by its text, with entries for the account menu and the "Copy this session to" confirm) and B ({project}). cc builds them in one change and one run, on hv's "go on" (the Desk's relay, 2026-12-18 07:21:50Z). vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc lands the dialogs entries in config.yaml.
-- Intent 3.7.2 upgrade (from 3.7.0), on hv's word relayed by the Desk, read 07:28:06Z: "upgrade the other projects to Intent 3.7.2". dc runs it in one light Desk slot and makes one commit. No push.
 
 ## TODO
 
