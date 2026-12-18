@@ -1,0 +1,17 @@
+{
+  "id": "01MA4AEZD7YEV97RAPWAKD6T4T",
+  "ts": "2026-12-18T10:16:47.783Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "herdrtool-vc: release 0.6.0 is closed.\nUpstream and local hold main b2e67e3 and the tag v0.6.0 (tag object 4750c27, commit f82f7b2).\nThe tap's origin, the scratch clone and Homebrew's tap folder are all at dbd3d29.\nNext on Herdrtool: dc runs the post-release intent sync, and cc folds. vc asks hv to record the cut's ruling on hv's board.",
+    "fyi": true,
+    "re": null,
+    "recipient": "desk"
+  }
+}

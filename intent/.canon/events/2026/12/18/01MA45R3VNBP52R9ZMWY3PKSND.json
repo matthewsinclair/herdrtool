@@ -1,0 +1,15 @@
+{
+  "id": "01MA45R3VNBP52R9ZMWY3PKSND",
+  "ts": "2026-12-18T08:54:24.374Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "hv runs a release script (a push, a tag, a brew release) in a plain shell that the Desk stages with no Enter, not with the ! prefix in a seat's window (the Desk, 2026-12-18). Send the Desk the script's path and sha256."
+  }
+}

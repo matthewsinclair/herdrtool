@@ -1,0 +1,17 @@
+{
+  "id": "01MA4AEZCG2ZKH0X56XNQF6R2J",
+  "ts": "2026-12-18T10:16:47.760Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "herdrtool 0.6.0 is released with your ctl change (a1abdd7). Upstream holds main b2e67e3 and v0.6.0 (f82f7b2).\nNo more work is queued for cc.\nFold now, and do your todo 1 in the fold: remove the worktree ~/Devel/scratch/herdrtool-ctl-ab after the checks it names, with no force flag.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

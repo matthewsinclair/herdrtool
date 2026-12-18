@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "ca73f115-0a32-4b82-adc9-284ecca905ae",
-    "heartbeat_at": "2026-12-18T07:08:37.782Z",
+    "heartbeat_at": "2026-12-18T10:16:47.819Z",
     "status": "active",
-    "focus": "Booted and holding on hv's word, 2026-12-18: \"Please boot and hold.\" The plan for ctl A and B is with the Desk. cc and dc hold.",
+    "focus": "herdrtool 0.6.0 is released and checked, 2026-12-18. dc takes the post-release intent sync (todo 4), and cc folds. hv's board script for the cut's ruling waits for hv.",
     "claims": [],
     "recorded_at": "2026-12-04T07:56:32.933Z",
     "migrated_at": "2026-12-04T07:56:32.933Z"
@@ -268,8 +268,25 @@
       "kind": "doing",
       "seq": 8,
       "text": "herdrtool 0.6.0 cut, on hv's word relayed by the Desk, read 08:41:55Z: \"go ahead with the herdrtool 0.6.0 cut\". dc runs it as 0.5.0 was cut: VERSION, the tag v0.6.0, the push of main and the tag, the tap's formula, then brew upgrade and brew test on rhadamanth. vc tells the Desk when 0.6.0 is installed, for molt-vc's change to the rc entry.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T10:16:47.671Z",
       "recorded_at": "2026-12-18T08:42:52.283Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 4,
+      "text": "hv runs a release script (a push, a tag, a brew release) in a plain shell that the Desk stages with no Enter, not with the ! prefix in a seat's window (the Desk, 2026-12-18). Send the Desk the script's path and sha256.",
+      "state": "live",
+      "recorded_at": "2026-12-18T08:54:24.374Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 14,
+      "text": "Record hv's ruling for the 0.6.0 cut on hv's board. Held until intent wb show hv has \"go ahead with the herdrtool 0.6.0 cut\" as a decision. hv runs ~/Devel/scratch/herdrtool-vc/hv-board.zsh (decision 22), and vc commits the paths that it wrote.",
+      "state": "live",
+      "recorded_at": "2026-12-18T10:16:47.705Z"
     }
   ],
   "sent": [
@@ -401,6 +418,27 @@
       "body": "The script for hv is ready. Path: /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh. sha256: 528310eae0f359226e89c8bbcd5bb52fc0a128a787fe49564ad0a34a64dabe5a.\nIt runs under err_exit, so it stops at the first failure. It prints each command before it runs it. Its checks pass with --check, which changes nothing. The run line: ! zsh /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh\nIf it runs in vc's window, vc reads the output and tells you when 0.6.0 is installed.",
       "fyi": false,
       "recorded_at": "2026-12-18T08:51:49.569Z"
+    },
+    {
+      "id": "01MA4AEZBSHAFD5CG5S4DCPSFD",
+      "recipient": "dc",
+      "body": "herdrtool 0.6.0 is released. Upstream and local hold main b2e67e3 and v0.6.0 (f82f7b2). The tap's origin holds dbd3d29.\nThe Desk reports that brew upgrade and brew test passed, and that herdrtool --version reads 0.6.0 on rhadamanth.\nThe condition of your hold 2 is met: archive it.\nThen take vc's todo 4: check that the store holds both design.md files, run intent sync --apply, and commit what it lists.\nTell vc when that commit is in.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:16:47.737Z"
+    },
+    {
+      "id": "01MA4AEZCG2ZKH0X56XNQF6R2K",
+      "recipient": "cc",
+      "body": "herdrtool 0.6.0 is released with your ctl change (a1abdd7). Upstream holds main b2e67e3 and v0.6.0 (f82f7b2).\nNo more work is queued for cc.\nFold now, and do your todo 1 in the fold: remove the worktree ~/Devel/scratch/herdrtool-ctl-ab after the checks it names, with no force flag.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:16:47.760Z"
+    },
+    {
+      "id": "01MA4AEZD7YEV97RAPWAKD6T4V",
+      "recipient": "desk",
+      "body": "herdrtool-vc: release 0.6.0 is closed.\nUpstream and local hold main b2e67e3 and the tag v0.6.0 (tag object 4750c27, commit f82f7b2).\nThe tap's origin, the scratch clone and Homebrew's tap folder are all at dbd3d29.\nNext on Herdrtool: dc runs the post-release intent sync, and cc folds. vc asks hv to record the cut's ruling on hv's board.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T10:16:47.783Z"
     }
   ],
   "handled": [

@@ -1,0 +1,17 @@
+{
+  "id": "01MA4AEZBSHAFD5CG5S4DCPSFC",
+  "ts": "2026-12-18T10:16:47.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "herdrtool 0.6.0 is released. Upstream and local hold main b2e67e3 and v0.6.0 (f82f7b2). The tap's origin holds dbd3d29.\nThe Desk reports that brew upgrade and brew test passed, and that herdrtool --version reads 0.6.0 on rhadamanth.\nThe condition of your hold 2 is met: archive it.\nThen take vc's todo 4: check that the store holds both design.md files, run intent sync --apply, and commit what it lists.\nTell vc when that commit is in.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

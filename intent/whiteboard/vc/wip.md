@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ca73f115-0a32-4b82-adc9-284ecca905ae
-heartbeat_at: 2026-12-18 07:08Z
+heartbeat_at: 2026-12-18 10:16Z
 status: active
-focus: "Booted and holding on hv's word, 2026-12-18: "Please boot and hold." The plan for ctl A and B is with the Desk. cc and dc hold."
+focus: "herdrtool 0.6.0 is released and checked, 2026-12-18. dc takes the post-release intent sync (todo 4), and cc folds. hv's board script for the cut's ruling waits for hv."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- herdrtool 0.6.0 cut, on hv's word relayed by the Desk, read 08:41:55Z: "go ahead with the herdrtool 0.6.0 cut". dc runs it as 0.5.0 was cut: VERSION, the tag v0.6.0, the push of main and the tag, the tap's formula, then brew upgrade and brew test on rhadamanth. vc tells the Desk when 0.6.0 is installed, for molt-vc's change to the rc entry.
+_(none)_
 
 ## TODO
 
@@ -21,12 +21,13 @@ claims: []
 
 ## Holds
 
-_(none)_
+- Record hv's ruling for the 0.6.0 cut on hv's board. Held until intent wb show hv has "go ahead with the herdrtool 0.6.0 cut" as a decision. hv runs ~/Devel/scratch/herdrtool-vc/hv-board.zsh (decision 22), and vc commits the paths that it wrote.
 
 ## Watch-outs
 
 - No push, no tag and no brew release without hv's word (gladstone-desk's handover, section 6).
 - Writes as hv: auto mode refuses vc's intent wb writes with --node hv. vc puts each one in a script, and hv runs it with the ! prefix in vc's window (hv's decision 22, 2026-12-07).
+- hv runs a release script (a push, a tag, a brew release) in a plain shell that the Desk stages with no Enter, not with the ! prefix in a seat's window (the Desk, 2026-12-18). Send the Desk the script's path and sha256.
 
 ## Decisions
 

@@ -1,0 +1,15 @@
+{
+  "id": "01MA4AEZASQ26998HMBJA3VSS4",
+  "ts": "2026-12-18T10:16:47.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Record hv's ruling for the 0.6.0 cut on hv's board. Held until intent wb show hv has \"go ahead with the herdrtool 0.6.0 cut\" as a decision. hv runs ~/Devel/scratch/herdrtool-vc/hv-board.zsh (decision 22), and vc commits the paths that it wrote."
+  }
+}
