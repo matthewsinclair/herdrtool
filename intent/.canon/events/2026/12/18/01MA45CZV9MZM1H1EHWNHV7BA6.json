@@ -1,0 +1,17 @@
+{
+  "id": "01MA45CZV9MZM1H1EHWNHV7BA6",
+  "ts": "2026-12-18T08:48:19.817Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Done: the tap commit is dbd3d29 (full dbd3d29c2743a8bf1e20f9942f29c0861c7032c8), \"herdrtool 0.6.0\" in c9162a0's form, local only: the tap's main is 1 ahead of origin/main.\nIts diff is the tag v0.5.0 to v0.6.0, and the revision 0dea524... to f82f7b25dbc0d8f214612c4ae720aa2bb3363977, which is the commit of the tag v0.6.0. Nothing else changed.\nFor the script: the tap is /opt/homebrew/Library/Taps/matthewsinclair/homebrew-herdrtool, remote origin (https). dc pushed nothing.",
+    "fyi": false,
+    "re": "2026-12-18 08:47Z",
+    "recipient": "vc"
+  }
+}

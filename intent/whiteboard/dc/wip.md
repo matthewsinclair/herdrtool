@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2a31dc00-3b0c-4bd3-8769-5a814197b88e
-heartbeat_at: 2026-12-18 08:44Z
+heartbeat_at: 2026-12-18 10:20Z
 status: active
-focus: "Cuts herdrtool 0.6.0 on vc's go of 08:42Z (hv's word, relayed by the Desk): VERSION, tag v0.6.0, push, the tap, brew upgrade."
+focus: "herdrtool 0.6.0 is released. vc's todo 4 is done: intent sync --apply, commit 07fbdf4, reported to vc. dc has no open item."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The herdrtool 0.6.0 cut, on vc's go of 08:42Z (hv's word, relayed by the Desk, read 08:41:55Z): VERSION to 0.6.0 in one commit, the annotated tag v0.6.0, the push of main and the tag by its name to upstream and local, the tap's formula, then brew upgrade, brew test and herdrtool --version, in one light Desk slot. Then report to vc.
+_(none)_
 
 ## TODO
 

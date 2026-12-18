@@ -1,0 +1,15 @@
+{
+  "id": "01MA45915C946K4SNETEEZ02M3",
+  "ts": "2026-12-18T08:46:10.092Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The rest of the herdrtool 0.6.0 cut is in the one script that hv runs from vc: the push of main and the tag v0.6.0 to upstream and local, the push of the tap, then brew upgrade, brew test and herdrtool --version. Held until vc reports the result of that run. Done, local only: f82f7b2 (VERSION 0.6.0), the annotated tag v0.6.0, and the tap's dbd3d29. dc pushes nothing."
+  }
+}

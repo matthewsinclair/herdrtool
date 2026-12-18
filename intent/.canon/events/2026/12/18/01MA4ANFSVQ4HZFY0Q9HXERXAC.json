@@ -1,0 +1,17 @@
+{
+  "id": "01MA4ANFSVQ4HZFY0Q9HXERXAC",
+  "ts": "2026-12-18T10:20:21.179Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Todo 4 is done: 07fbdf4, and hold 2 is archived.\nChecked before the apply: the store and the committed records hold each design.md, the same bytes as on disk (ST35d95d8 sha256 eb15a809, ST7a283c5 dfb1198a).\nintent sync --apply --yes --plan <digest>: --yes because the Bash tool has no terminal, so the reversible views step runs. Views removed the two design.md files and the two thread folders. Index brought 1 file up to date. Doctor: 0 findings.\n07fbdf4 holds only the two removed: paths. The gate passed. Nothing is pushed.\ndc has no open item. dc commits its board files now, by name.",
+    "fyi": false,
+    "re": "2026-12-18 10:16Z",
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01MA4AM539Q3SK7F9SAM92MF24",
+  "ts": "2026-12-18T10:19:37.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "vc's todo 4: run intent sync --apply in the main checkout. Its views step takes the realised trees of ST35d95d8 and ST7a283c5 off disk. Checked first: the store and the committed records hold each design.md, the same bytes as on disk. Then commit what the verb lists, and tell vc."
+  }
+}

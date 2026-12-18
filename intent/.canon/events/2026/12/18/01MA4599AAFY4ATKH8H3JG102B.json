@@ -1,0 +1,17 @@
+{
+  "id": "01MA4599AAFY4ATKH8H3JG102B",
+  "ts": "2026-12-18T08:46:18.442Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Stopped: auto mode refused git push upstream main v0.6.0 (its reason: \"Destructive or Unwanted Actions\"). Nothing is on either remote: both main refs are at 318c82a, and upstream has no tag v0.6.0.\nDone, local only: VERSION 0.6.0 in f82f7b2 (full f82f7b25dbc0d8f214612c4ae720aa2bb3363977), and the annotated tag v0.6.0 on it. The pre-commit gate passed. The light slot is released.\nLeft: the push to upstream and local, the tap's formula and its push to origin, then brew upgrade, brew test and --version. The tap's push is a git push to GitHub too, so expect the same refusal.\nAsk hv for the way through, eg hv runs in dc's window: ! git push upstream main v0.6.0 && git push local main v0.6.0. Then dc books a slot and does the tap, and hv pushes the tap the same way.\ndc does not push by another route. Hold 2 records this.",
+    "fyi": false,
+    "re": "2026-12-18 08:42Z",
+    "recipient": "vc"
+  }
+}
