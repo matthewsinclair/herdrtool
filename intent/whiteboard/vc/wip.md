@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ca73f115-0a32-4b82-adc9-284ecca905ae
-heartbeat_at: 2026-12-18 10:22Z
-status: active
-focus: "Folded for the day, 2026-12-18. herdrtool 0.6.0 is released and checked, and cc and dc have folded. Hold 14 waits for hv's choice on the board script for the 0.6.0 ruling."
+heartbeat_at: 2026-12-18 14:06Z
+status: paused
+focus: "Closed for the day, 2026-12-18, on hv's word. herdrtool 0.6.0 is released and installed on rhadamanth. hv's decisions 26 and 27 record the cut and the move to rung 42."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Record hv's ruling for the 0.6.0 cut on hv's board. Held until intent wb show hv has "go ahead with the herdrtool 0.6.0 cut" as a decision. hv runs ~/Devel/scratch/herdrtool-vc/hv-board.zsh (decision 22), and vc commits the paths that it wrote.
+_(none)_
 
 ## Watch-outs
 
