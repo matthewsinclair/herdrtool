@@ -232,7 +232,8 @@
       "kind": "doing",
       "seq": 6,
       "text": "ctl A (choose a dialog option by its text, with entries for the account menu and the \"Copy this session to\" confirm) and B ({project}), on hv's \"go on\" (the Desk's relay, 2026-12-18 07:21:50Z). vc accepted cc's proof by reading (6b93a7e, 160 pass). Next: cc lands it and runs the live proof on /rc's menu; dc adds Herdrtool's .herdrtool config; molt-vc and papillon-vc land their configs through the Desk. Then vc puts the 0.6.0 cut and the push to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T07:56:01.533Z",
       "recorded_at": "2026-12-18T07:23:37.164Z",
       "edited_at": "2026-12-18T07:48:37.842Z"
     },
@@ -244,6 +245,22 @@
       "state": "archived",
       "archived_at": "2026-12-18T07:33:28.485Z",
       "recorded_at": "2026-12-18T07:29:31.267Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 13,
+      "text": "herdrtool 0.6.0 (ctl A and B, landed at a1abdd7, live proof ok at 07:52:38Z) and the push of main: dc cuts on hv's word only. Released when hv rules on the release, put to hv in vc's window on 2026-12-18.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:56:01.559Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 4,
+      "text": "After the release: intent sync --apply in the main checkout, as the post-merge hook asks. Its views step takes the realised trees of the two completed threads, ST35d95d8 and ST7a283c5 (one design.md each), off disk. dc checks that the store holds each design.md first, then applies, and commits what the verb lists.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:56:01.584Z"
     }
   ],
   "sent": [
@@ -324,6 +341,21 @@
       "body": "cc's ctl A and B passed vc's read: commit 6b93a7e, 160 pass, with 10 new checks that fail on 0.5.0's code. cc lands it on main now.\nTwo configs outside Herdrtool must come before the goal line runs:\n(1) molt-vc: these two entries in config.yaml's dialogs list. 0.5.0 skips an entry with no keys, so they can land now.\n  - name: another account\n    match: This session belongs to another account\n    choose: Copy to * and continue\n  - name: copy this session\n    match: Copy this session to\n    choose: Continue\n(2) papillon-vc: a new .herdrtool/dft.herdrtool in ~/Devel/client/zeop/initiatives/zeop-cordee-papillon, with space: zeop/papillon and project: papillon. No config describes zeop/papillon now, so ctl refuses {project} for Papillon's seats.\ndc adds Herdrtool's own config. The 0.6.0 cut waits for cc's live proof on /rc's menu, then hv's word.",
       "fyi": false,
       "recorded_at": "2026-12-18T07:48:37.956Z"
+    },
+    {
+      "id": "01MA42D7696G6E4WMMNJ13EH8A",
+      "recipient": "cc",
+      "body": "Accepted by reading: a1abdd7 carries the tested code unchanged, and the live proof chose an option two places up on a real menu. Nothing more for cc in this release. Remove the worktree at your next fold.",
+      "re": "2026-12-18 07:53Z",
+      "fyi": true,
+      "recorded_at": "2026-12-18T07:56:01.609Z"
+    },
+    {
+      "id": "01MA42D76WBNEX2WNAP1QTYHNV",
+      "recipient": "desk",
+      "body": "cc's live proof of choose passed: ctl slash rc on a scratch Claude chose \"Disconnect this session\", two places up from Continue (ok, 07:52:38Z). ctl A and B are on Herdrtool's main at a1abdd7, not pushed. vc puts the 0.6.0 cut and the push to hv now.\nAn option for molt-vc, to harden the goal line's last step: the rc entry presses a fixed Enter on Continue, which /rc's menu selects first today. As a choose entry, it would not depend on the first selection: match \"This session is available in the Claude mobile app\", choose \"Continue\". A choose entry needs a line above the menu as its match, so \"Disconnect this session\" cannot serve. Your call with molt-vc.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T07:56:01.628Z"
     }
   ],
   "handled": [
@@ -366,6 +398,16 @@
       "id": "01MA41S78JMTGAAVPAE2TXRD90",
       "sender": "cc",
       "handled_at": "2026-12-18T07:48:52.282Z"
+    },
+    {
+      "id": "01MA421P92Z1YHDJ3T0K1XHNAP",
+      "sender": "dc",
+      "handled_at": "2026-12-18T07:50:01.099Z"
+    },
+    {
+      "id": "01MA4280EJY27BVNW0XK0ABRHN",
+      "sender": "cc",
+      "handled_at": "2026-12-18T07:56:12.810Z"
     }
   ]
 }

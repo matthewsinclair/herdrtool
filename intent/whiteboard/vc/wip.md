@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-- ctl A (choose a dialog option by its text, with entries for the account menu and the "Copy this session to" confirm) and B ({project}), on hv's "go on" (the Desk's relay, 2026-12-18 07:21:50Z). vc accepted cc's proof by reading (6b93a7e, 160 pass). Next: cc lands it and runs the live proof on /rc's menu; dc adds Herdrtool's .herdrtool config; molt-vc and papillon-vc land their configs through the Desk. Then vc puts the 0.6.0 cut and the push to hv. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- After the release: intent sync --apply in the main checkout, as the post-merge hook asks. Its views step takes the realised trees of the two completed threads, ST35d95d8 and ST7a283c5 (one design.md each), off disk. dc checks that the store holds each design.md first, then applies, and commits what the verb lists.
 
 ## Holds
 
-_(none)_
+- herdrtool 0.6.0 (ctl A and B, landed at a1abdd7, live proof ok at 07:52:38Z) and the push of main: dc cuts on hv's word only. Released when hv rules on the release, put to hv in vc's window on 2026-12-18.
 
 ## Watch-outs
 

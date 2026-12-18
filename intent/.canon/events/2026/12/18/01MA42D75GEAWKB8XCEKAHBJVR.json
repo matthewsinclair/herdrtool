@@ -1,0 +1,15 @@
+{
+  "id": "01MA42D75GEAWKB8XCEKAHBJVR",
+  "ts": "2026-12-18T07:56:01.584Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the release: intent sync --apply in the main checkout, as the post-merge hook asks. Its views step takes the realised trees of the two completed threads, ST35d95d8 and ST7a283c5 (one design.md each), off disk. dc checks that the store holds each design.md first, then applies, and commits what the verb lists."
+  }
+}

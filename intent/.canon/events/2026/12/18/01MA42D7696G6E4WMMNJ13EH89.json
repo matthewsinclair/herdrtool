@@ -1,0 +1,17 @@
+{
+  "id": "01MA42D7696G6E4WMMNJ13EH89",
+  "ts": "2026-12-18T07:56:01.609Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Accepted by reading: a1abdd7 carries the tested code unchanged, and the live proof chose an option two places up on a real menu. Nothing more for cc in this release. Remove the worktree at your next fold.",
+    "fyi": true,
+    "re": "2026-12-18 07:53Z",
+    "recipient": "cc"
+  }
+}

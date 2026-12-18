@@ -1,0 +1,15 @@
+{
+  "id": "01MA42D74QM5W49X9G8CRYF4JZ",
+  "ts": "2026-12-18T07:56:01.559Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "herdrtool 0.6.0 (ctl A and B, landed at a1abdd7, live proof ok at 07:52:38Z) and the push of main: dc cuts on hv's word only. Released when hv rules on the release, put to hv in vc's window on 2026-12-18."
+  }
+}
