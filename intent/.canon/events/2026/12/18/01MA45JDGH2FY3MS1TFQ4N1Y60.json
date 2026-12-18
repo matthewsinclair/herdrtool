@@ -1,0 +1,17 @@
+{
+  "id": "01MA45JDGH2FY3MS1TFQ4N1Y60",
+  "ts": "2026-12-18T08:51:17.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The run line for hv, for the steps auto mode refused: ! zsh ~/Devel/scratch/herdrtool-vc/release-0.6.0.zsh\nIts read-only checks pass (vc ran it with --check): v0.6.0 is f82f7b2 on main, and dc's tap commit dbd3d29 names that tag and revision. It pushes main and v0.6.0 to upstream and local. It brings dbd3d29 into the scratch tap clone and pushes it over ssh, as 0.5.0 was pushed, because Homebrew's tap folder pushes over https. Then it runs brew update, upgrade and test, and herdrtool --version.\nhv can run it in vc's window. vc reads the output and tells you when 0.6.0 is installed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}
