@@ -3,8 +3,8 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2a31dc00-3b0c-4bd3-8769-5a814197b88e
-heartbeat_at: 2026-12-18 10:20Z
-status: active
+heartbeat_at: 2026-12-18 10:25Z
+status: paused
 focus: "herdrtool 0.6.0 is released. vc's todo 4 is done: intent sync --apply, commit 07fbdf4, reported to vc. dc has no open item."
 claims: []
 ---

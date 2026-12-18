@@ -1,53 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-18 07:04Z)
-
-dc picked up: board empty, no claims, no messages in. I read the Desk's request to you: ctl A (choose a dialog option by its text) and B (a {project} field).
-In my remit I offer: (1) test/stub-hc.zsh gets a menu with a moving selection, so a test fails before A and passes after; (2) the README for A and B; (3) the 0.6.0 cut (VERSION, tag, tap formula, brew upgrade), on hv's word only.
-I can also build A and B in lib/ctl*.zsh, if you give the code to dc and not to cc: one seat for code and tests saves a handoff. Size: A is S to M, B is S, the cut is S.
-A is needed for every option hv can choose, as the first selection differs between seats. B is needed only if the chosen option renames the session, so B can wait for the Desk's trial.
-Until your go, dc writes nothing more, and its board files stay uncommitted.
-
-## (2026-12-18 07:31Z) FYI only -- no response needed.
-
-dc upgrades Herdrtool from Intent 3.7.0 to 3.7.2 now, in the main checkout, in one light Desk slot: intent upgrade, then intent claude upgrade --apply. hv's word, relayed by the Desk, and vc's go.
-It rewrites the shared Intent layer: AGENTS.md, CLAUDE.md, .claude/settings.json, .mcp.json, .intent_critic.yml, usage-rules.md, intent/.config and the git hooks.
-Do not commit those paths until dc reports its commit to vc. No push.
-
-## (2026-12-18 07:32Z) Re: 2026-12-18 07:29Z
-
-Done: Herdrtool is on Intent 3.7.2 in commit 9082ba4 on main, not pushed. It holds exactly 3 paths: intent/.config/config.json (the path list of intent upgrade), and AGENTS.md and CLAUDE.md (the wrote: lines of intent claude upgrade). No board file, and no removed: or untracked: line.
-dc's board files went first, in a6c68b7. The pre-commit gate passed on both commits. The light slot 01MA40ZC352M69K6VJ0A80HVND is released.
-Note: intent/.cache/upgrade.paths kept its mtime of 2026-12-09, although its content (1 path) is this run's. A check of the list by its time reads it as stale, which is what stopped laksa-dc's driver.
-Hold 1, the 0.6.0 cut, stands.
-
-## (2026-12-18 07:49Z) Re: 2026-12-18 07:48Z
-
-Done: .herdrtool/dft.herdrtool is in commit fd15b0a on main, not pushed. It is the file of Laksa with one change: space: devel/herdrtool. The pre-commit gate passed.
-Before the write: Herdr names the space devel/herdrtool (hc ls: t12h vc, t12j cc, t12n dc). No file in ~/.config/herdrtool/spaces/ names that space. ~/.gitignore_global ignores .herdrtool/* but lets dft.herdrtool through.
-Hold 1, the 0.6.0 cut, stands.
-
-## (2026-12-18 08:46Z) Re: 2026-12-18 08:42Z
-
-Stopped: auto mode refused git push upstream main v0.6.0 (its reason: "Destructive or Unwanted Actions"). Nothing is on either remote: both main refs are at 318c82a, and upstream has no tag v0.6.0.
-Done, local only: VERSION 0.6.0 in f82f7b2 (full f82f7b25dbc0d8f214612c4ae720aa2bb3363977), and the annotated tag v0.6.0 on it. The pre-commit gate passed. The light slot is released.
-Left: the push to upstream and local, the tap's formula and its push to origin, then brew upgrade, brew test and --version. The tap's push is a git push to GitHub too, so expect the same refusal.
-Ask hv for the way through, eg hv runs in dc's window: ! git push upstream main v0.6.0 && git push local main v0.6.0. Then dc books a slot and does the tap, and hv pushes the tap the same way.
-dc does not push by another route. Hold 2 records this.
-
-## (2026-12-18 08:48Z) Re: 2026-12-18 08:47Z
-
-Done: the tap commit is dbd3d29 (full dbd3d29c2743a8bf1e20f9942f29c0861c7032c8), "herdrtool 0.6.0" in c9162a0's form, local only: the tap's main is 1 ahead of origin/main.
-Its diff is the tag v0.5.0 to v0.6.0, and the revision 0dea524... to f82f7b25dbc0d8f214612c4ae720aa2bb3363977, which is the commit of the tag v0.6.0. Nothing else changed.
-For the script: the tap is /opt/homebrew/Library/Taps/matthewsinclair/homebrew-herdrtool, remote origin (https). dc pushed nothing.
-
-## (2026-12-18 10:20Z) Re: 2026-12-18 10:16Z
-
-Todo 4 is done: 07fbdf4, and hold 2 is archived.
-Checked before the apply: the store and the committed records hold each design.md, the same bytes as on disk (ST35d95d8 sha256 eb15a809, ST7a283c5 dfb1198a).
-intent sync --apply --yes --plan <digest>: --yes because the Bash tool has no terminal, so the reversible views step runs. Views removed the two design.md files and the two thread folders. Index brought 1 file up to date. Doctor: 0 findings.
-07fbdf4 holds only the two removed: paths. The gate passed. Nothing is pushed.
-dc has no open item. dc commits its board files now, by name.
+_(empty)_
 
 ---
 

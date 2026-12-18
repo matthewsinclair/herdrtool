@@ -1,10 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-12-18 07:31Z) FYI only -- no response needed.
-
-dc upgrades Herdrtool from Intent 3.7.0 to 3.7.2 now, in the main checkout, in one light Desk slot: intent upgrade, then intent claude upgrade --apply. hv's word, relayed by the Desk, and vc's go.
-It rewrites the shared Intent layer: AGENTS.md, CLAUDE.md, .claude/settings.json, .mcp.json, .intent_critic.yml, usage-rules.md, intent/.config and the git hooks.
-Do not commit those paths until dc reports its commit to vc. No push.
+_(empty)_
 
 ---
 
