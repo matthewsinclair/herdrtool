@@ -1,0 +1,17 @@
+{
+  "id": "01MA45KCP1HVZS96WDCCMNW44H",
+  "ts": "2026-12-18T08:51:49.569Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The script for hv is ready. Path: /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh. sha256: 528310eae0f359226e89c8bbcd5bb52fc0a128a787fe49564ad0a34a64dabe5a.\nIt runs under err_exit, so it stops at the first failure. It prints each command before it runs it. Its checks pass with --check, which changes nothing. The run line: ! zsh /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh\nIf it runs in vc's window, vc reads the output and tells you when 0.6.0 is installed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}

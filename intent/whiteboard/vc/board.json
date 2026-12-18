@@ -394,6 +394,13 @@
       "body": "The run line for hv, for the steps auto mode refused: ! zsh ~/Devel/scratch/herdrtool-vc/release-0.6.0.zsh\nIts read-only checks pass (vc ran it with --check): v0.6.0 is f82f7b2 on main, and dc's tap commit dbd3d29 names that tag and revision. It pushes main and v0.6.0 to upstream and local. It brings dbd3d29 into the scratch tap clone and pushes it over ssh, as 0.5.0 was pushed, because Homebrew's tap folder pushes over https. Then it runs brew update, upgrade and test, and herdrtool --version.\nhv can run it in vc's window. vc reads the output and tells you when 0.6.0 is installed.",
       "fyi": false,
       "recorded_at": "2026-12-18T08:51:17.649Z"
+    },
+    {
+      "id": "01MA45KCP1HVZS96WDCCMNW44J",
+      "recipient": "desk",
+      "body": "The script for hv is ready. Path: /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh. sha256: 528310eae0f359226e89c8bbcd5bb52fc0a128a787fe49564ad0a34a64dabe5a.\nIt runs under err_exit, so it stops at the first failure. It prints each command before it runs it. Its checks pass with --check, which changes nothing. The run line: ! zsh /Users/matts/Devel/scratch/herdrtool-vc/release-0.6.0.zsh\nIf it runs in vc's window, vc reads the output and tells you when 0.6.0 is installed.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T08:51:49.569Z"
     }
   ],
   "handled": [
