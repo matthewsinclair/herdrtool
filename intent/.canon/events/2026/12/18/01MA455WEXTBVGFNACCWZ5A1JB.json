@@ -1,0 +1,15 @@
+{
+  "id": "01MA455WEXTBVGFNACCWZ5A1JB",
+  "ts": "2026-12-18T08:44:26.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The herdrtool 0.6.0 cut, on vc's go of 08:42Z (hv's word, relayed by the Desk, read 08:41:55Z): VERSION to 0.6.0 in one commit, the annotated tag v0.6.0, the push of main and the tag by its name to upstream and local, the tap's formula, then brew upgrade, brew test and herdrtool --version, in one light Desk slot. Then report to vc."
+  }
+}

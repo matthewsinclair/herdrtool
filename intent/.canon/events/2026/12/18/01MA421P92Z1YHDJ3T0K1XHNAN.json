@@ -1,0 +1,17 @@
+{
+  "id": "01MA421P92Z1YHDJ3T0K1XHNAN",
+  "ts": "2026-12-18T07:49:43.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Done: .herdrtool/dft.herdrtool is in commit fd15b0a on main, not pushed. It is the file of Laksa with one change: space: devel/herdrtool. The pre-commit gate passed.\nBefore the write: Herdr names the space devel/herdrtool (hc ls: t12h vc, t12j cc, t12n dc). No file in ~/.config/herdrtool/spaces/ names that space. ~/.gitignore_global ignores .herdrtool/* but lets dft.herdrtool through.\nHold 1, the 0.6.0 cut, stands.",
+    "fyi": false,
+    "re": "2026-12-18 07:48Z",
+    "recipient": "vc"
+  }
+}

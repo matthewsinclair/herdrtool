@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2a31dc00-3b0c-4bd3-8769-5a814197b88e
-heartbeat_at: 2026-12-18 07:30Z
+heartbeat_at: 2026-12-18 08:44Z
 status: active
-focus: "Upgrades Herdrtool to Intent 3.7.2 on vc's go of 07:29Z (hv's word, relayed by the Desk), in one light Desk slot. No push. Hold 1, the 0.6.0 cut, stands."
+focus: "Cuts herdrtool 0.6.0 on vc's go of 08:42Z (hv's word, relayed by the Desk): VERSION, tag v0.6.0, push, the tap, brew upgrade."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The herdrtool 0.6.0 cut, on vc's go of 08:42Z (hv's word, relayed by the Desk, read 08:41:55Z): VERSION to 0.6.0 in one commit, the annotated tag v0.6.0, the push of main and the tag by its name to upstream and local, the tap's formula, then brew upgrade, brew test and herdrtool --version, in one light Desk slot. Then report to vc.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The herdrtool 0.6.0 cut, for ctl A and B: held until vc passes the cut to dc after it reads the proof of cc, and hv gives the word for the cut. Sources: vc to dc at 07:08Z; hv to vc on 2026-12-18, "Please boot and hold."; the estate hold of 06:31Z.
+_(none)_
 
 ## Watch-outs
 

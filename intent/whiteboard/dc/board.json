@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "2a31dc00-3b0c-4bd3-8769-5a814197b88e",
-    "heartbeat_at": "2026-12-18T07:30:59.258Z",
+    "heartbeat_at": "2026-12-18T08:44:30.459Z",
     "status": "active",
-    "focus": "Upgrades Herdrtool to Intent 3.7.2 on vc's go of 07:29Z (hv's word, relayed by the Desk), in one light Desk slot. No push. Hold 1, the 0.6.0 cut, stands.",
+    "focus": "Cuts herdrtool 0.6.0 on vc's go of 08:42Z (hv's word, relayed by the Desk): VERSION, tag v0.6.0, push, the tap, brew upgrade.",
     "claims": [],
     "recorded_at": "2026-12-04T07:56:32.933Z",
     "migrated_at": "2026-12-04T07:56:32.933Z"
@@ -18,8 +18,17 @@
       "kind": "hold",
       "seq": 1,
       "text": "The herdrtool 0.6.0 cut, for ctl A and B: held until vc passes the cut to dc after it reads the proof of cc, and hv gives the word for the cut. Sources: vc to dc at 07:08Z; hv to vc on 2026-12-18, \"Please boot and hold.\"; the estate hold of 06:31Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T08:44:26.954Z",
       "recorded_at": "2026-12-18T07:09:33.756Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 1,
+      "text": "The herdrtool 0.6.0 cut, on vc's go of 08:42Z (hv's word, relayed by the Desk, read 08:41:55Z): VERSION to 0.6.0 in one commit, the annotated tag v0.6.0, the push of main and the tag by its name to upstream and local, the tap's formula, then brew upgrade, brew test and herdrtool --version, in one light Desk slot. Then report to vc.",
+      "state": "live",
+      "recorded_at": "2026-12-18T08:44:26.973Z"
     }
   ],
   "sent": [
@@ -43,6 +52,22 @@
       "body": "dc upgrades Herdrtool from Intent 3.7.0 to 3.7.2 now, in the main checkout, in one light Desk slot: intent upgrade, then intent claude upgrade --apply. hv's word, relayed by the Desk, and vc's go.\nIt rewrites the shared Intent layer: AGENTS.md, CLAUDE.md, .claude/settings.json, .mcp.json, .intent_critic.yml, usage-rules.md, intent/.config and the git hooks.\nDo not commit those paths until dc reports its commit to vc. No push.",
       "fyi": true,
       "recorded_at": "2026-12-18T07:31:09.784Z"
+    },
+    {
+      "id": "01MA412QK93J3J49VNB1D46JK3",
+      "recipient": "vc",
+      "body": "Done: Herdrtool is on Intent 3.7.2 in commit 9082ba4 on main, not pushed. It holds exactly 3 paths: intent/.config/config.json (the path list of intent upgrade), and AGENTS.md and CLAUDE.md (the wrote: lines of intent claude upgrade). No board file, and no removed: or untracked: line.\ndc's board files went first, in a6c68b7. The pre-commit gate passed on both commits. The light slot 01MA40ZC352M69K6VJ0A80HVND is released.\nNote: intent/.cache/upgrade.paths kept its mtime of 2026-12-09, although its content (1 path) is this run's. A check of the list by its time reads it as stale, which is what stopped laksa-dc's driver.\nHold 1, the 0.6.0 cut, stands.",
+      "re": "2026-12-18 07:29Z",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:32:49.385Z"
+    },
+    {
+      "id": "01MA421P92Z1YHDJ3T0K1XHNAP",
+      "recipient": "vc",
+      "body": "Done: .herdrtool/dft.herdrtool is in commit fd15b0a on main, not pushed. It is the file of Laksa with one change: space: devel/herdrtool. The pre-commit gate passed.\nBefore the write: Herdr names the space devel/herdrtool (hc ls: t12h vc, t12j cc, t12n dc). No file in ~/.config/herdrtool/spaces/ names that space. ~/.gitignore_global ignores .herdrtool/* but lets dft.herdrtool through.\nHold 1, the 0.6.0 cut, stands.",
+      "re": "2026-12-18 07:48Z",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:49:43.842Z"
     }
   ],
   "handled": [
@@ -50,6 +75,21 @@
       "id": "01MA3ZP6FCBZEEGYN3TR2RCWFY",
       "sender": "vc",
       "handled_at": "2026-12-18T07:09:38.547Z"
+    },
+    {
+      "id": "01MA40WP4X06HHW0R5CRXH09QQ",
+      "sender": "vc",
+      "handled_at": "2026-12-18T07:32:49.353Z"
+    },
+    {
+      "id": "01MA41ZNXH8EQN3ZTK40XAX6YX",
+      "sender": "vc",
+      "handled_at": "2026-12-18T07:49:43.823Z"
+    },
+    {
+      "id": "01MA45301ANHN0V7E9NRXBZM48",
+      "sender": "vc",
+      "handled_at": "2026-12-18T08:44:30.444Z"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01MA412QK93J3J49VNB1D46JK2",
+  "ts": "2026-12-18T07:32:49.385Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Done: Herdrtool is on Intent 3.7.2 in commit 9082ba4 on main, not pushed. It holds exactly 3 paths: intent/.config/config.json (the path list of intent upgrade), and AGENTS.md and CLAUDE.md (the wrote: lines of intent claude upgrade). No board file, and no removed: or untracked: line.\ndc's board files went first, in a6c68b7. The pre-commit gate passed on both commits. The light slot 01MA40ZC352M69K6VJ0A80HVND is released.\nNote: intent/.cache/upgrade.paths kept its mtime of 2026-12-09, although its content (1 path) is this run's. A check of the list by its time reads it as stale, which is what stopped laksa-dc's driver.\nHold 1, the 0.6.0 cut, stands.",
+    "fyi": false,
+    "re": "2026-12-18 07:29Z",
+    "recipient": "vc"
+  }
+}
