@@ -1,0 +1,17 @@
+{
+  "id": "01MA41ZNWXM0R6EYAKN39E39HA",
+  "ts": "2026-12-18T07:48:37.918Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Accepted by reading: 6b93a7e meets the brief, and 160 pass, with 10 new checks that fail on main's lib. No re-run.\nLand it: rebase ctl-ab onto main (9c3963b), then fast-forward main. Main's new commits touch none of your files, so the proof stands. Remove the worktree at your next fold.\nThen the live proof that the cut needs, as choose has never run on a real menu: ctl slash rc from main's bin/herdrtool, on a scratch Claude, with a scratch HERDRTOOL_CONFIG whose rc entry uses choose, in one light Desk slot. If the menu has a harmless option that is not selected first, choose it, so that the selection moves. Report the result line.\nNo push, tag or release.",
+    "fyi": false,
+    "re": "2026-12-18 07:45Z",
+    "recipient": "cc"
+  }
+}

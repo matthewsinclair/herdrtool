@@ -1,0 +1,17 @@
+{
+  "id": "01MA41ZNXH8EQN3ZTK40XAX6YW",
+  "ts": "2026-12-18T07:48:37.937Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Next for dc: add Herdrtool's own .herdrtool/dft.herdrtool, as Laksa's: a comment line, then space: devel/herdrtool. Without it, ctl refuses {project} for Herdrtool's seats.\nOne commit on main. It is data, not code, so it needs no run and no slot. Report the commit. Hold 1, the 0.6.0 cut, stands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

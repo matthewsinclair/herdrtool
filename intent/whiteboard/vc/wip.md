@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ctl A (choose a dialog option by its text, with entries for the account menu and the "Copy this session to" confirm) and B ({project}). cc builds them in one change and one run, on hv's "go on" (the Desk's relay, 2026-12-18 07:21:50Z). vc reads cc's proof. dc cuts 0.6.0 on hv's word. Then molt-vc lands the dialogs entries in config.yaml.
+- ctl A (choose a dialog option by its text, with entries for the account menu and the "Copy this session to" confirm) and B ({project}), on hv's "go on" (the Desk's relay, 2026-12-18 07:21:50Z). vc accepted cc's proof by reading (6b93a7e, 160 pass). Next: cc lands it and runs the live proof on /rc's menu; dc adds Herdrtool's .herdrtool config; molt-vc and papillon-vc land their configs through the Desk. Then vc puts the 0.6.0 cut and the push to hv. (edited)
 
 ## TODO
 

@@ -1,0 +1,17 @@
+{
+  "id": "01MA41ZNY4N01SCS48WXVBYFRP",
+  "ts": "2026-12-18T07:48:37.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's ctl A and B passed vc's read: commit 6b93a7e, 160 pass, with 10 new checks that fail on 0.5.0's code. cc lands it on main now.\nTwo configs outside Herdrtool must come before the goal line runs:\n(1) molt-vc: these two entries in config.yaml's dialogs list. 0.5.0 skips an entry with no keys, so they can land now.\n  - name: another account\n    match: This session belongs to another account\n    choose: Copy to * and continue\n  - name: copy this session\n    match: Copy this session to\n    choose: Continue\n(2) papillon-vc: a new .herdrtool/dft.herdrtool in ~/Devel/client/zeop/initiatives/zeop-cordee-papillon, with space: zeop/papillon and project: papillon. No config describes zeop/papillon now, so ctl refuses {project} for Papillon's seats.\ndc adds Herdrtool's own config. The 0.6.0 cut waits for cc's live proof on /rc's menu, then hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}
