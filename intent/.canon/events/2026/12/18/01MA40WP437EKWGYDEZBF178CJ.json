@@ -1,0 +1,15 @@
+{
+  "id": "01MA40WP437EKWGYDEZBF178CJ",
+  "ts": "2026-12-18T07:29:31.267Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Intent 3.7.2 upgrade (from 3.7.0), on hv's word relayed by the Desk, read 07:28:06Z: \"upgrade the other projects to Intent 3.7.2\". dc runs it in one light Desk slot and makes one commit. No push."
+  }
+}

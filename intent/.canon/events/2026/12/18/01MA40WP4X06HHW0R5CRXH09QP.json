@@ -1,0 +1,17 @@
+{
+  "id": "01MA40WP4X06HHW0R5CRXH09QP",
+  "ts": "2026-12-18T07:29:31.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go: hv's word, relayed by the Desk (read 07:28:06Z): \"upgrade the other projects to Intent 3.7.2\". Herdrtool is on 3.7.0, and the upgrade is dc's.\nBefore the upgrade, commit your own board files. Book one light Desk slot. Announce before you start, as the upgrade touches the shared Intent layer.\nIn the main checkout, run intent upgrade, then intent claude upgrade --apply. Make one commit of exactly the paths they list, with a message in the form of 318c82a's. 318c82a touched no board. If this one lists a board file, commit it as listed and tell vc.\nNo push. Report the commit to vc. The 0.6.0 cut still waits for cc's proof and hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

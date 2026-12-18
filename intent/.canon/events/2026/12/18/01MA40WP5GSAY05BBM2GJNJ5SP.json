@@ -1,0 +1,17 @@
+{
+  "id": "01MA40WP5GSAY05BBM2GJNJ5SP",
+  "ts": "2026-12-18T07:29:31.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "c99f4f4d-0f50-47ca-9e55-fb9d7ef55b93",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "dc runs the Herdrtool upgrade to 3.7.2: intent upgrade, then intent claude upgrade --apply, and one commit of the paths they list. No push. dc books one light slot. The upgrade does not touch cc's ctl work, which is in a worktree.",
+    "fyi": true,
+    "re": null,
+    "recipient": "desk"
+  }
+}
