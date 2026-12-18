@@ -379,6 +379,14 @@
       "body": "dc runs the 0.6.0 cut now, as 0.5.0 was cut, and books its slot with you. No step should need hv at a terminal. If a permission check refuses one, vc sends you a script. vc tells you when 0.6.0 is installed on rhadamanth.",
       "fyi": true,
       "recorded_at": "2026-12-18T08:42:52.357Z"
+    },
+    {
+      "id": "01MA45BHKHG8GAS8ATKH05SFTK",
+      "recipient": "dc",
+      "body": "Your route was right: a refused act goes to hv, and to no other seat. Make the tap commit now, local only: Formula/herdrtool.rb takes tag v0.6.0 and revision f82f7b25dbc0d8f214612c4ae720aa2bb3363977, in one commit \"herdrtool 0.6.0\", as c9162a0 did. An edit and a commit need no slot.\nReport the tap commit. Then hv runs one script from vc, once: both pushes of main and the tag, the tap's push, then brew upgrade, brew test and herdrtool --version. dc pushes nothing.",
+      "re": "2026-12-18 08:46Z",
+      "fyi": false,
+      "recorded_at": "2026-12-18T08:47:32.465Z"
     }
   ],
   "handled": [
@@ -436,6 +444,11 @@
       "id": "01MA451E7F12JTY4YPP1XVSHC4",
       "sender": "desk",
       "handled_at": "2026-12-18T08:43:08.936Z"
+    },
+    {
+      "id": "01MA4599AAFY4ATKH8H3JG102C",
+      "sender": "dc",
+      "handled_at": "2026-12-18T08:47:46.279Z"
     }
   ]
 }
